@@ -126,7 +126,9 @@
   },
   "sandbox_restore": {
     "local_git": "/workspace/.git（D-024 建立，本地主线真相与提交历史）",
-    "remote_git": "未启用且已升级为 B3 闭环验收前置条件（D-026 决定④）：gh 未登录且无远端 URL；用户提供仓库地址或授权后执行 bash /workspace/scripts/push_remote.sh",
-    "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁"
+    "remote_git": "origin 已配置（D-026 决定④，2026-12-29 用户提供 URL）；推送授权待解决：gh 未登录、沙箱无凭据，ls-remote 提示需 Username、网页 HTTP 404（私有或未公开创建）；凭据不落明文，路径 A1 由用户下载含 .git 的交接包在本机推送，或 A2 平台安全凭据通道；推送成功后执行 bash /workspace/scripts/push_remote.sh 验证",
+    "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁",
+    "remote_git_url": "https://github.com/bluecloud19/ETF-radar.git",
+    "remote_git_ready": false
   }
 }

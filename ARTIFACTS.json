@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T12:34:28+08:00",
+  "generated_at": "2026-12-29T16:35:59+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -25,16 +25,16 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "a8b6a8c81c4a2ed149cd5bf1ca8fd1d5d4495b394abfa056d9d9785d371ee242",
-      "bytes": 7125,
-      "mtime": "2026-12-29 12:06:17"
+      "sha256": "b45e509b9124074e13146dc33c4c27a69e618b7eea50b6b9ed16c5197ba8dfc2",
+      "bytes": 7671,
+      "mtime": "2026-12-29 16:35:59"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
-      "sha256": "26f1958ec22e3906cb5336972f479d451d2efed9f15fa8a00c0f1e451dae03f2",
-      "bytes": 6004,
-      "mtime": "2026-12-29 12:06:17"
+      "sha256": "ade6d5603b5d6761ce810fe1ebd2003a4bf873333107cd347ca048cc1a4d806c",
+      "bytes": 6309,
+      "mtime": "2026-12-29 16:35:59"
     },
     {
       "path": "requirements.lock",

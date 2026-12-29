@@ -61,12 +61,12 @@
     "以 check_consistency.py --library 扫描本地 + 资料库 + 三条自动化引用点",
     "按 D-026 路径 A 人工回写兜底读取/更新账号级运行态文档；#1/#4 已实证未通过，待主线载体统一后重验 B3 闭环",
     "推进 #5 数据源稳定性试验 E1–E6，首批靶点纳入 Wind 17009 OAuth、PITFALL-17、BT-10 与两沙箱工作区分叉；候选主源影子运行须先经 D-027 起新决策裁决",
-    "远端 Git 已升级为 B3 闭环验收前置条件（D-026 决定④）：用户提供仓库地址或授权后执行 scripts/push_remote.sh"
+    "origin 已配置指向 https://github.com/bluecloud19/ETF-radar.git（D-026 决定④），推送授权待解决：用户用含 .git 的交接包在本机 git push -u origin master（路径 A1，凭据零接触），或经平台安全凭据通道注入后执行 scripts/push_remote.sh"
   ],
   "unresolved_questions": [
     "12-29 双任务实证（D-026）：主报 PARTIAL（降级通道 + 99 只 m6/y1 空 + 560430.SH m3 空）、复检 STILL_INCOMPLETE（09:44 启动超 09:12 红线未补跑），且两 runtime 工作区副本分叉（124 只/12-28 vs 25 只/12-25），B3 闭环未成立；账号级真相已由路径 A 人工补写入《ETF观察台_运行态_最新.md》",
     "D-025 账号级自动回写未生效：09:05 汇报明示 Overview 回传被权限拒绝，当前固化「路径 A 人工回写」兜底（D-026 决定③）",
-    "远端 Git 仓库地址/授权尚未提供（gh 未登录）；已从可选升级为 B3 闭环验收前置条件（D-026 决定④）",
+    "远端 Git：仓库 URL 已提供并配置 origin（https://github.com/bluecloud19/ETF-radar.git），但沙箱无凭据（gh 未登录、ls-remote 需 Username、网页 404）推送暂未完成；待用户本机推送或安全凭据通道授权（D-026 决定④）",
     "Wind OAuth 17009 未授权恢复方式、米筐账号/套餐与接入方式、天勤是否购买股票/ETF 行情权限待用户确认；候选主源新决策顺延为 D-027 起",
     "账号级运行汇报中口径陷阱已扩至 17 项（新增 PITFALL-17），本地 provenance.json 仍为 16 项；差异显式登记待主线合并裁决"
   ],
@@ -135,5 +135,11 @@
       "target": "资料库《ETF观察台_运行态_最新.md》第一节（主报）、第二节（复检）",
       "note": "由路径 A 人工回写替代未生效的自动化回写；保留第三节周复盘与第四节回写纪律；复读验证通过"
     }
-  ]
+  ],
+  "remotes": {
+    "origin": "https://github.com/bluecloud19/ETF-radar.git",
+    "configured_at": "2026-12-29",
+    "state": "url_configured_auth_pending",
+    "note": "需用户本机推送（含 .git 交接包）或平台安全凭据通道；凭据不落明文"
+  }
 }
