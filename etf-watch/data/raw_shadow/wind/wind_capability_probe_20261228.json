@@ -1,0 +1,73 @@
+{
+  "schema": "etf-watch/raw_shadow/wind/capability_probe/v1",
+  "created_at": "2026-12-29 22:55:38",
+  "purpose": "2026-12-29 22:45 三源能力验证（Wind MCP / 腾讯行情 / 交易所官网），不覆盖主产物、不改 D-027 主源契约",
+  "gate": {
+    "run_date": "2026-12-29",
+    "target_data_date": "2026-12-28",
+    "is_trading_day": true,
+    "exit_code": 0
+  },
+  "source_reachability": {
+    "wind_mcp": {
+      "status": "AVAILABLE",
+      "evidence": "get_fund_price_indicators/get_fund_performance/get_fund_kline/search_funds 均成功；历史截面、五档区间、历史净值、不复权日K、分指数刷池全部可取；首轮 search_funds 报 QPS 超限、间隔重试成功"
+    },
+    "tencent_quote": {
+      "status": "REALTIME_ONLY_THIS_SESSION",
+      "evidence": "qt.gtimg.cn 可达但 v_sh510300 时间戳=20261229161500（12-29 收盘），按 PITFALL-12 禁止覆盖 12-28 T-1 截面；web.ifzq.gtimg.cn 历史 K 线返回 bad params 或被 WAF 拦截"
+    },
+    "exchange_official": {
+      "status": "NOT_REPRODUCED_THIS_SESSION",
+      "evidence": "SSE COMMON_SSE_FUND_ETF_SCALE_L 返回 total=0/data=null；SZSE CATALOGID=1948_ETF 带 Referer 有响应但 recordcount=0；12-29 主报 runtime 使用的交易所份额取数实现未落盘到本会话"
+    }
+  },
+  "sample_1228_wind": [
+    {
+      "code": "510300.SH",
+      "close": 3.971,
+      "nav": 3.9771,
+      "iopv": 3.9741,
+      "shares": 68386087700,
+      "wind_float_mv_yi": 2719.7831,
+      "shares_x_close_yi": 2715.6115,
+      "shares_x_nav_yi": 2719.7831,
+      "deviation_pct": -0.1534,
+      "amount_yi": 28.4987,
+      "note": "Wind 流通市值=份额×单位净值，与现行契约 份额×收盘价 差 +4.1716 亿元，禁止直接采信 Wind 流通市值字段"
+    },
+    {
+      "code": "159915.SZ",
+      "close": 2.214,
+      "nav": 2.2099,
+      "iopv": 2.2091,
+      "shares": 67659454936,
+      "wind_float_mv_yi": 1497.9803,
+      "shares_x_close_yi": 1497.9803,
+      "shares_x_nav_yi": 1495.2063,
+      "deviation_pct": 0.1855,
+      "amount_yi": 121.946349,
+      "note": "流通市值=份额×收盘价，与现行契约一致"
+    },
+    {
+      "code": "560430.SH",
+      "close": 0.971,
+      "nav": 0.9724,
+      "iopv": 0.9733,
+      "shares": 199568500,
+      "wind_float_mv_yi": 1.9378,
+      "shares_x_close_yi": 1.9378,
+      "shares_x_nav_yi": 1.9406,
+      "deviation_pct": -0.144,
+      "amount_yi": 0.016823,
+      "m3_yi": -0.039094,
+      "note": "流通市值=份额×收盘价；m3/m6/y1 成立不足半年同值"
+    }
+  ],
+  "pitfall_evidence": {
+    "PITFALL-10": "159915.SZ/560430.SH 同响应内成交额=百万元、流通市值=亿元混用；需逐列读 columns[].unit",
+    "PITFALL-12": "22:45 腾讯快照已切 12-29 收盘，不可用于 12-28 T-1 截面",
+    "NEW_CANDIDATE_PITFALL-18": "Wind 上交所标的流通市值字段按 份额×单位净值 计算，深交所按 份额×收盘价；混采将引入口径差（510300.SH 实测 +4.1716 亿），须一律按 份额×收盘价 自算"
+  },
+  "conclusion": "字段层面：Wind 备用源单独可覆盖 12-28 日报全部必需字段（含此前 99 只 m6/y1 与 560430.SH m3）；但按 D-027 现行主源（交易所份额+腾讯09:15前截面）本会话无法原样重跑 08:55 任务，且 Wind 流通市值须按自算口径修正后才可入报表"
+}
