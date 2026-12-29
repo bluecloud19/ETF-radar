@@ -82,12 +82,12 @@
       "tdocs"
     ],
     "missing_this_session": [
-      "Wind Finance",
+      "Wind Finance（无账号，D-027 BLOCKED_NO_ACCOUNT）",
       "RiceQuant 米筐",
       "TqSdk 天勤"
     ],
     "check_cmd": "python3 /workspace/scripts/preflight.py --json",
-    "policy": "连接器按会话挂载；恢复方式：在目标会话重新授权/挂载对应 MCP，或切换至具备该连接器的会话；不得在无连接器时编造取数结果"
+    "policy": "连接器按会话挂载；Wind 用户无账号、17009 属长期阻塞（D-027），D-006 保留为契约目标但当前不可执行，现行主源为 exchange_shares_primary_v1；米筐/天勤按 D-027 决定⑥与 5.2 影子运行契约按需恢复；不得在无连接器时编造取数结果"
   },
   "credentials": {
     "channels": [
@@ -114,7 +114,7 @@
       "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
     },
     "automations": {
-      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-006/D-020 主源契约 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
+      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-027 当前实际执行主源 exchange_shares_primary_v1 / 17 项 PITFALL 待同步 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
       "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-025 账号级运行态回写）",
       "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-025 账号级运行态回写）"
     },
@@ -131,7 +131,7 @@
     "remote_git_url": "https://github.com/bluecloud19/ETF-radar.git",
     "remote_git_ready": true,
     "remote_git_push_mode": "A1 用户本机推送（凭据零接触）",
-    "remote_git_baseline_commit": "88db345",
+    "remote_git_baseline_commit": "98b4987",
     "remote_git_runtime_clone_verified": false
   }
 }

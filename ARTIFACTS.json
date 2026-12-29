@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T17:22:50+08:00",
+  "generated_at": "2026-12-29T17:40:03+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,9 +9,9 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "cf8c11a69f4bcedc50a4bb411ac46f30708b95c2fc45edff53d7bf08adbe02b0",
-      "bytes": 37741,
-      "mtime": "2026-12-29 17:22:39",
+      "sha256": "16b4f077b021b72de52e0ede84543bcb29b86aa1fd9111fbf03e8d999e9fbb3f",
+      "bytes": 41298,
+      "mtime": "2026-12-29 17:38:25",
       "note": "最新决策 D-024"
     },
     {
@@ -25,16 +25,16 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "24a941c2046e4416b03a6fec48081f1ca53e0537f9f37ed13326f6ea0707484d",
-      "bytes": 7966,
-      "mtime": "2026-12-29 17:22:30"
+      "sha256": "ead4e33d8191df4ed2186c0711d79e791df48c5549d7dad1b3066ac4b494ba5c",
+      "bytes": 8509,
+      "mtime": "2026-12-29 17:39:03"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
-      "sha256": "25308af290ffc3ae6164e1b87743350b5e6c995e09268a5e3ebfded7b4695fb4",
-      "bytes": 6572,
-      "mtime": "2026-12-29 17:22:20"
+      "sha256": "2475b574f49bfbdcdd83d5b6957ed281c98ba5937d0a4230fc445d86c44039c5",
+      "bytes": 6797,
+      "mtime": "2026-12-29 17:39:03"
     },
     {
       "path": "requirements.lock",
@@ -63,9 +63,9 @@
     {
       "path": "etf-watch/未解决问题总账.md",
       "role": "总账",
-      "sha256": "94dc7434fe8b2337b727ceedf13263ecba33a7041344a5745437c8587def3771",
-      "bytes": 32474,
-      "mtime": "2026-12-29 17:22:47",
+      "sha256": "13403af8778ffde04eb2e26a6bb16ad13100f92a0133c39d09cfe110ff17b21d",
+      "bytes": 34877,
+      "mtime": "2026-12-29 17:39:32",
       "note": "A29/B13/C1/D9 主汇总"
     },
     {
@@ -87,9 +87,9 @@
     {
       "path": "etf-watch/data/provenance.json",
       "role": "真相源-溯源契约",
-      "sha256": "b6b100671eb3d817057dc769f08f1ac3291e4720db12a2701a8a1a906061a1ea",
-      "bytes": 31685,
-      "mtime": "2026-12-28 23:28:42",
+      "sha256": "3cb28d6dabd7d631e2641c908eb85f454d41eeaf287d2e9cd28bdaecfa632ed7",
+      "bytes": 32423,
+      "mtime": "2026-12-29 17:38:29",
       "note": "16 项 PITFALL"
     },
     {
