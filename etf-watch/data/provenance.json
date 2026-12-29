@@ -533,32 +533,34 @@
     }
   },
   "ds_ricequant": {
-    "authorization_state": "BLOCKED_NO_LICENSE",
+    "authorization_state": "TRIAL_ACTIVE",
     "decision": "仅预留候选主源执行空间；依 D-027 决定⑥与 5.2 影子运行契约推进，正式升级须经 D-028 起新决策，不覆盖主产物、不改现行主源",
     "probe_date": "2026-12-29",
     "mounted_skills": ["ricequant", "rqdata-python"],
     "venv": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1daa-328769455000/rq-venv（会话级）",
     "sdk_installed": "rqsdk 1.8.3 + rqdatac 3.8.5（隔离 venv，未动主线 Python 环境）",
     "service_port": "rqdatad-pro.ricequant.com:16011 REACHABLE 0.03s",
-    "license_check": "rqsdk license info 报当前环境没有配置 license；rqdatac.init() 报 ValueError username/password/addr or uri expected",
-    "credential_policy": "用户上传非空许可证 .txt，仅在单次进程内读入 RQDATAC_CONF，不打印、不写 /workspace、不进 Git",
-    "candidate_field_map": {
-      "daily_units": "etf.get_daily_units（官方文档该段被 HTML 注释隐藏，须实测存在性）",
-      "unit_net_value": "fund.get_nav",
-      "close_and_turnover": "get_price",
-      "units_change": "fund.get_units_change（报告期口径，不得替代日度份额）",
-      "interval_net_inflow": "无直接字段，需 Δ份额×净值 自算并与 PITFALL-01 口径逐项验证"
+    "license_check": "用户上传 344 字节许可证 .txt，完整文件即 license key，URI=tcp://license:<完整文件>@rqdatad-pro.ricequant.com:16011；rqdatac.init() 成功，配额 TRIAL / 1 GiB / 剩 20 天 / 已用约 34 MB",
+    "credential_policy": "用户上传非空许可证 .txt，仅在单次进程内读入内存变量构造 URI，不打印、不写 /workspace、不进 Git",
+    "verified_field_map": {
+      "daily_units": "etf.get_daily_units(order_book_ids, start_date, end_date) 实测存在（官方文档该段被 HTML 注释隐藏）；字段 units=期末总份额(份)、size=期末总净资产值(元)",
+      "unit_net_value": "fund.get_nav 仅接受场外基金代码，不接受 ETF .XSHG/.XSHE；ETF 单位净值须由 size/units 自算（PITFALL-18 同口径）",
+      "close_and_turnover": "get_price(..., adjust_type='none', fields=['close','volume','total_turnover']) 实测可用，124/124 覆盖",
+      "units_change": "fund.get_units_change 报告期口径（季报），不得替代日度份额",
+      "interval_net_inflow": "无直接字段，需 Δ份额×目标日单位净值 自算并与 PITFALL-01/14 口径逐项验证"
     },
-    "next_verification": "rqdatac.init(); rqdatac.info(); rqdatac.user.get_quota() 只读核验后，按 5.2 写 data/raw_shadow/ricequant/"
+    "code_map": ".SH -> .XSHG, .SZ -> .XSHE",
+    "shadow_evidence": "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json（124/124 份额与不复权收盘价；流通市值 16947.9623 vs 主报 16952.1 亿 A、近1周 803.595 vs 803.9 亿 A、近3月 9457.4426 vs 9543.4 亿 B/−0.90%；m6 可算 123/124、y1 可算 120/124；560430.SH 份额始于 2026-12-15，m3 为空属上市不足而非数据源缺陷）",
+    "next_verification": "按 5.2 契约推进 E1–E6 逐组靶点对照，起草 D-028 起候选主源裁决；TRIAL 剩 20 天须关注配额与续期"
   },
   "candidate_pitfalls": [
     {
       "id": "PITFALL-18",
       "name": "Wind 沪深流通市值计算口径不一致，须一律自算 份额×收盘价",
-      "status": "CANDIDATE_PENDING_D028（未并入现行 17 项 api_pitfalls）",
-      "symptom": "2026-12-29 Wind 影子探针实测：上交所标的流通市值字段按 份额×单位净值、深交所按 份额×收盘价；510300.SH Wind 字段 2719.7831 亿 vs 现行契约自算 2715.6115 亿，差 +4.1716 亿",
-      "defense": "若采信 Wind 作备用源，禁用其流通市值字段，统一按 份额×收盘价 自算；与 D-027 现行主源口径保持一致",
-      "evidence": "etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json"
+      "status": "CONFIRMED_BY_WIND_AND_RICEQUANT_PROBE（未并入现行 17 项 api_pitfalls，待 D-028 裁决）",
+      "symptom": "2026-12-29 Wind 影子探针实测上交所标的流通市值字段按 份额×单位净值、深交所按 份额×收盘价；米筐 get_daily_units.size 同为期末总净资产值（份额×单位净值），510300.SH 两源均报 2719.7831 亿 vs 现行契约自算 份额×收盘价 2715.6115 亿，差 +4.1716 亿",
+      "defense": "若采信 Wind 或米筐作备用/候选源，一律禁用其 size/流通市值字段，统一按 份额×不复权收盘价 自算；与 D-027 现行主源口径保持一致",
+      "evidence": ["etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json", "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json"]
     }
   ]
 }
