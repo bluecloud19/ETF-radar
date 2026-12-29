@@ -30,7 +30,7 @@
 | | `FIG2_双柱图预览.png`、`搜索方式反思_汇报一页.html` | 一次性产物 |
 | **脚本** | `render.py`、`quant_checks.py`、`provenance_check.py`、`completeness_check.py`、`refresh_references.py`、`trading_calendar.py`、`weekly_review.py` | 工具，唯一入口 `render.py` |
 | **环境与试验清单** | `新会话环境核验与接口恢复清单.md`、`数据源稳定性试验方案.md`、`跨会话续接工程框架_调研与方案.md` | 开工第 -1 步（D-023）、候选主源评估（任务 #5/#6）与五层框架调研（D-024），均不改主源契约 |
-| **续接门禁脚本** | `/workspace/scripts/preflight.py`、`check_consistency.py`、`refresh_artifacts.py`、`pack_handoff.sh`、`push_remote.sh` | D-024/D-025：开工只读门禁、编辑后一致性扫描、产物哈希刷新、交接打包、远端 Git 推送（远端未启用） |
+| **续接门禁脚本** | `/workspace/scripts/preflight.py`、`check_consistency.py`、`refresh_artifacts.py`、`pack_handoff.sh`、`push_remote.sh` | D-024/D-025：开工只读门禁、编辑后一致性扫描、产物哈希刷新、交接打包、远端 Git 推送（私有远端 `github.com/bluecloud19/ETF-radar` 已由用户本机首次推送，沙箱无凭据；runtime clone 待验） |
 
 ## 三、Statistical Thinking（`/workspace/statistical-thinking/`）
 
