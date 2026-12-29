@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T20:50:54+08:00",
+  "generated_at": "2026-12-29T23:38:08+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,32 +9,32 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "74673252d0a2451c9b9dda748eff0c5ae267b1d5433bf1310d4c528dd60fb50e",
-      "bytes": 42335,
-      "mtime": "2026-12-29 20:50:46",
+      "sha256": "dfb9f1279189322dbfc8fe6002deb485719be2d52281162fbcfb3b93124cbcf0",
+      "bytes": 42960,
+      "mtime": "2026-12-29 23:37:31",
       "note": "最新决策 D-024"
     },
     {
       "path": "AGENT.md",
       "role": "SSOT-硬规则",
-      "sha256": "6a1c66a5f121c1009d30e6d5361b517187c7adddd0c2e7c1eb25ec4a09648f10",
-      "bytes": 7595,
-      "mtime": "2026-12-29 20:50:34",
+      "sha256": "ac982c2a2c62a1c7c20d38012a72e62e095415f04e8d611144cdf2ff259373b6",
+      "bytes": 8770,
+      "mtime": "2026-12-29 23:36:51",
       "note": "7 条"
     },
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "6a1e2570dd3ee29c6d0171aaf0b755a7c10737247917d9103b1c7f4586ee9452",
-      "bytes": 9323,
-      "mtime": "2026-12-29 20:50:54"
+      "sha256": "390ad25f43f884678cc68af686bbfa62df38d6b08bee5ca722acebdaa21b25f1",
+      "bytes": 11378,
+      "mtime": "2026-12-29 23:37:21"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
-      "sha256": "07394d45ae638dd7b2643bcda325bd3213a715d74051ddeba02305dc81b5a446",
-      "bytes": 6895,
-      "mtime": "2026-12-29 20:11:45"
+      "sha256": "540adba80e003514a020d210d37371e0802d55b3bed4a8b5eb20b6c55a725e20",
+      "bytes": 10166,
+      "mtime": "2026-12-29 23:37:07"
     },
     {
       "path": "requirements.lock",
@@ -63,9 +63,9 @@
     {
       "path": "etf-watch/未解决问题总账.md",
       "role": "总账",
-      "sha256": "ab33a70bc38d01e42a9cec8eee63305af9ffd75833522cc2bf668b3b08a6f49c",
-      "bytes": 34941,
-      "mtime": "2026-12-29 20:11:45",
+      "sha256": "de3eddff0c97c6ae040b058469b5c163a35747eb8a00b8d434276d7426a0d460",
+      "bytes": 36027,
+      "mtime": "2026-12-29 23:37:35",
       "note": "A29/B13/C1/D9 主汇总"
     },
     {
@@ -87,9 +87,9 @@
     {
       "path": "etf-watch/data/provenance.json",
       "role": "真相源-溯源契约",
-      "sha256": "3cb28d6dabd7d631e2641c908eb85f454d41eeaf287d2e9cd28bdaecfa632ed7",
-      "bytes": 32423,
-      "mtime": "2026-12-29 17:38:29",
+      "sha256": "c86d4ff00ba7baa38190da2a2cf79a07f921070308ea5c930afa249059a0ff49",
+      "bytes": 34652,
+      "mtime": "2026-12-29 23:37:59",
       "note": "16 项 PITFALL"
     },
     {

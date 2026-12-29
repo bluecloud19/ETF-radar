@@ -531,5 +531,34 @@
       "etf_md": "不可用：SSE.510050 报「您的账户不支持查看…需要购买」，升级页 https://www.shinnytech.com/tqsdk-buy/",
       "conclusion": "免费账户仅含期货行情，股票/ETF 行情需付费；天勤作 ETF 观察台数据源需先购买股票行情权限"
     }
-  }
+  },
+  "ds_ricequant": {
+    "authorization_state": "BLOCKED_NO_LICENSE",
+    "decision": "仅预留候选主源执行空间；依 D-027 决定⑥与 5.2 影子运行契约推进，正式升级须经 D-028 起新决策，不覆盖主产物、不改现行主源",
+    "probe_date": "2026-12-29",
+    "mounted_skills": ["ricequant", "rqdata-python"],
+    "venv": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1daa-328769455000/rq-venv（会话级）",
+    "sdk_installed": "rqsdk 1.8.3 + rqdatac 3.8.5（隔离 venv，未动主线 Python 环境）",
+    "service_port": "rqdatad-pro.ricequant.com:16011 REACHABLE 0.03s",
+    "license_check": "rqsdk license info 报当前环境没有配置 license；rqdatac.init() 报 ValueError username/password/addr or uri expected",
+    "credential_policy": "用户上传非空许可证 .txt，仅在单次进程内读入 RQDATAC_CONF，不打印、不写 /workspace、不进 Git",
+    "candidate_field_map": {
+      "daily_units": "etf.get_daily_units（官方文档该段被 HTML 注释隐藏，须实测存在性）",
+      "unit_net_value": "fund.get_nav",
+      "close_and_turnover": "get_price",
+      "units_change": "fund.get_units_change（报告期口径，不得替代日度份额）",
+      "interval_net_inflow": "无直接字段，需 Δ份额×净值 自算并与 PITFALL-01 口径逐项验证"
+    },
+    "next_verification": "rqdatac.init(); rqdatac.info(); rqdatac.user.get_quota() 只读核验后，按 5.2 写 data/raw_shadow/ricequant/"
+  },
+  "candidate_pitfalls": [
+    {
+      "id": "PITFALL-18",
+      "name": "Wind 沪深流通市值计算口径不一致，须一律自算 份额×收盘价",
+      "status": "CANDIDATE_PENDING_D028（未并入现行 17 项 api_pitfalls）",
+      "symptom": "2026-12-29 Wind 影子探针实测：上交所标的流通市值字段按 份额×单位净值、深交所按 份额×收盘价；510300.SH Wind 字段 2719.7831 亿 vs 现行契约自算 2715.6115 亿，差 +4.1716 亿",
+      "defense": "若采信 Wind 作备用源，禁用其流通市值字段，统一按 份额×收盘价 自算；与 D-027 现行主源口径保持一致",
+      "evidence": "etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json"
+    }
+  ]
 }

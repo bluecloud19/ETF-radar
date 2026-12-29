@@ -72,7 +72,17 @@
     "on_demand_candidates": {
       "tqsdk": "天勤：免费账户可取期货行情，SSE.510050 ETF 行情需付费；D-020 维持 DEFERRED；仅授权后按需安装",
       "rqalpha": "米筐回测框架：账号/套餐未提供，暂不安装",
-      "ricequant": "米筐数据 SDK：账号/套餐未提供，暂不安装"
+      "ricequant": "米筐数据 SDK：2026-12-29 按邮件建议在独立 venv 安装 rqsdk 1.8.3 / rqdatac 3.8.5（未动主线 Python 环境），服务端口 rqdatad-pro.ricequant.com:16011 可达；仍缺 license，BLOCKED_NO_LICENSE，未取数"
+    },
+    "ricequant_probe_20261229": {
+      "venv_path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1daa-328769455000/rq-venv（会话级，新会话须重建）",
+      "installed": "rqsdk 1.8.3 + rqdatac 3.8.5（清华源，未装系统 Python）",
+      "service_port": "rqdatad-pro.ricequant.com:16011 REACHABLE 0.03s",
+      "license_state": "BLOCKED_NO_LICENSE；rqsdk license info 报当前环境没有配置 license，rqdatac.init() 报 username/password/addr or uri expected",
+      "mounted_skills": ["ricequant", "rqdata-python"],
+      "credential_channel": "用户将许可证串存为非空 .txt 上传至 /root/uploads，仅在单次进程内读入 RQDATAC_CONF，不打印、不写 /workspace、不进 Git",
+      "next_verification": "export RQDATAC_CONF='rqdata://license:<许可证>@rqdatad-pro.ricequant.com:16011' → rqdatac.init(); rqdatac.info(); rqdatac.user.get_quota()，再按 5.2 影子运行契约测 etf.get_daily_units / fund.get_nav / get_price",
+      "main_artifacts_untouched": true
     },
     "restore_cmd": "sudo pip3 install -r /workspace/requirements.lock  # 仅当 preflight 报核心依赖缺失时执行"
   },
@@ -87,19 +97,32 @@
       "TqSdk 天勤"
     ],
     "check_cmd": "python3 /workspace/scripts/preflight.py --json",
-    "policy": "连接器按会话挂载；Wind 用户无账号、17009 属长期阻塞（D-027），D-006 保留为契约目标但当前不可执行，现行主源为 exchange_shares_primary_v1；米筐/天勤按 D-027 决定⑥与 5.2 影子运行契约按需恢复；不得在无连接器时编造取数结果"
+    "policy": "连接器按会话挂载；Wind D-027 标注区块文档 BLOCKED_NO_ACCOUNT，但 2026-12-29 晚间 Wind MCP 重新挂载并只读取数成功（124/124 m6/y1 + 560430.SH m3 影子补齐），按用户指示暂作备用源之一，D-027 主源契约未撤销、D-028 待裁决；D-006 保留为契约目标，现行主源仍为 exchange_shares_primary_v1；米筐/天勤按 D-027 决定⑥与 5.2 影子运行契约按需恢复；不得在无连接器时编造取数结果",
+    "session_updates_20261229": {
+      "wind_finance": "本会话已挂载并只读取数成功，影子证据落 etf-watch/data/raw_shadow/wind/（未改主产物、未升主源）；候选 PITFALL-18：Wind 上交所流通市值按 份额×单位净值、深交所按 份额×收盘价，须一律自算 份额×收盘价",
+      "ricequant": "ricequant / rqdata-python skill 已挂载，独立 venv 与 SDK 已就绪，服务端口可达，唯一阻塞为 license 未提供（BLOCKED_NO_LICENSE）"
+    }
   },
   "credentials": {
     "channels": [
-      "环境变量（如 TQ_USER/TQ_PASSWORD）",
+      "环境变量（如 TQ_USER/TQ_PASSWORD、单次进程内 RQDATAC_CONF）",
       "权限 600 凭据文件",
-      "用户本机运行"
+      "用户本机运行",
+      "云端单次进程内读取用户上传的 PAT/license 文件（仅内存变量，不落盘、不进 Git）"
     ],
     "known_paths": [
       "/root/.codebuddy/.tq_auth",
       "/workspace/tq_auth.txt"
     ],
-    "status_this_session": "不存在（会话级隔离，历史存在不代表本会话存在）",
+    "status_this_session": "天勤凭据不存在（会话级隔离，历史存在不代表本会话存在）；GitHub 单仓 Fine-grained PAT 已由用户上传并在单次推送进程中读取；米筐 license 未提供",
+    "cloud_git_push": {
+      "verified_at": "2026-12-29",
+      "mechanism": "账号级 GitHub OAuth 连接器无私有仓库权限；用户上传单仓 Fine-grained PAT（仅 bluecloud19/ETF-radar、仅 Contents: Read and write、90 天），沙箱单次进程内读入 GH_TOKEN，以显式 URL git push 推送，不改 origin、不落明文、输出脱敏",
+      "verified_commit": "725389e（56811ae..725389e HEAD -> master，云端沙箱直接提交并推送）",
+      "rotation": "约 2027-03-29 到期，届时需要重新生成同范围单仓 PAT；仓库侧可随时 Revoke",
+      "runtime_scope": "仅证明本会话云端沙箱可直推；自动化 runtime 是否持有该凭据仍为 UNKNOWN，B3 闭环不因此成立",
+      "prohibition": "绝不把 token 值写入对话、/workspace、Git 配置或任何治理文件"
+    },
     "prohibition": "绝不把明文凭据写入对话、HANDOFF.json、ENVIRONMENT.json 或项目文件（D-020）"
   },
   "account_level_assets": {
@@ -126,12 +149,14 @@
   },
   "sandbox_restore": {
     "local_git": "/workspace/.git（D-024 建立，本地主线真相与提交历史）",
-    "remote_git": "origin 已配置且首次推送完成（D-026 决定④，2026-12-29 用户经路径 A1 在本机执行 git push -u origin master，终端返回 branch 'master' set up to track 'origin/master'；基线提交 88db345）；远端为私有仓库，沙箱无凭据，ls-remote 提示需 Username、网页 HTTP 404 属正常权限保护，凭据不落明文；自动化 runtime 能否从同一远端 clone 尚未实证，须以下一交易日双任务实跑验收，不得提前宣称 B3 闭环",
+    "remote_git": "origin 已配置且首次推送完成（D-026 决定④，2026-12-29 用户经路径 A1 在本机执行 git push -u origin master，终端返回 branch 'master' set up to track 'origin/master'；基线提交 88db345，同步契约回写至 98b4987）；随后用户上传单仓 90 天 Fine-grained PAT，云端沙箱已直接提交并推送至 725389e（详见 credentials.cloud_git_push 与 AGENT.md 第七条第 5.1 项）；origin 保持无凭据 URL、token 不落明文；自动化 runtime 能否从同一远端 clone 尚未实证，须以下一交易日双任务实跑验收，不得提前宣称 B3 闭环",
     "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁",
     "remote_git_url": "https://github.com/bluecloud19/ETF-radar.git",
     "remote_git_ready": true,
-    "remote_git_push_mode": "A1 用户本机推送（凭据零接触）",
+    "remote_git_push_mode": "A1 用户本机推送（凭据零接触）+ 云端沙箱单次进程 PAT 直推（已实证 725389e）",
     "remote_git_baseline_commit": "98b4987",
+    "remote_git_latest_commit": "725389e",
+    "remote_git_cloud_push_verified": true,
     "remote_git_runtime_clone_verified": false
   }
 }
