@@ -8,9 +8,9 @@
 | 事实类型 | 唯一权威位置 | 说明 |
 |---|---|---|
 | 当前进度 / 待办 | **任务清单（TaskList）** | 三层：ETF 观察台 / Statistical Thinking / 跨项目治理 |
-| 关键决策 / 更正 | **`/workspace/DECISIONS.md`** | 跨项目 ADR 决策日志（D-001～D-025） |
+| 关键决策 / 更正 | **`/workspace/DECISIONS.md`** | 跨项目 ADR 决策日志（D-001～D-026） |
 | 跨会话续接契约 | `HANDOFF.json`、`ENVIRONMENT.json`、`ARTIFACTS.json`、`requirements.lock` | 五层契约（D-024）：进度/环境/产物哈希/依赖锁；开工先跑 `scripts/preflight.py` |
-| 账号级运行态真相 | 资料库《ETF观察台_运行态_最新.md》（`pRLuADbxt9NuROYwKNVzLF`） | D-025：三条自动化每次运行末尾覆写；`resultPaths` 仅元数据线索，会话级 `NOT_RUN` 不代表账号级未运行 |
+| 账号级运行态真相 | 资料库《ETF观察台_运行态_最新.md》（`pRLuADbxt9NuROYwKNVzLF`） | D-025 设计 / D-026 实证：自动回写未生效，当前由路径 A 人工回写兜底；`resultPaths` 仅元数据线索，会话级 `NOT_RUN` 不代表账号级未运行；12-29 主报 PARTIAL + 复检 STILL_INCOMPLETE，两 runtime 工作区分叉 |
 | 操作硬规则 | **`/workspace/AGENT.md`** | 跨项目纪律（SSOT / 一致性扫描 / 术语 / 新会话环境核验，七条） |
 | ETF 内容结论 | `etf-watch/`（数据 + 附录 + 量化检验） | 见下表 |
 | Statistical Thinking 内容结论 | `statistical-thinking/library-suite-playbook.md` | 唯一主手册 |

@@ -2,10 +2,25 @@
   "schema_version": "1.0",
   "scope": "ETF 观察台主线（etf-watch-mainline）",
   "boundary": {
-    "session_scoped": ["/workspace 文件", "pip3 依赖", "凭据文件", "MCP/连接器挂载", "TaskList 会话任务"],
-    "runtime_scoped": ["每次自动化触发的独立 sandbox", "/task/<runtime_id> 运行产物", "该次运行写入的 /workspace 副本"],
-    "account_scoped": ["资料库文档", "三条自动化（18871183/18881267/18877667）", "automation_get.resultPaths 元数据", "资料库《ETF观察台_运行态_最新.md》（D-025）"],
-    "rule": "新会话开工前必须重新核验会话级项并按本轮任务按需恢复；账号级资产不重复配置；不得把会话隔离误记为历史未安装或数据源缺陷（D-023 第七条）；不得把 automation_get.resultPaths 当作本会话可读产物，也不得据会话级 NOT_RUN 断言账号级自动化未运行（D-025）"
+    "session_scoped": [
+      "/workspace 文件",
+      "pip3 依赖",
+      "凭据文件",
+      "MCP/连接器挂载",
+      "TaskList 会话任务"
+    ],
+    "runtime_scoped": [
+      "每次自动化触发的独立 sandbox",
+      "/task/<runtime_id> 运行产物",
+      "该次运行写入的 /workspace 副本"
+    ],
+    "account_scoped": [
+      "资料库文档",
+      "三条自动化（18871183/18881267/18877667）",
+      "automation_get.resultPaths 元数据",
+      "资料库《ETF观察台_运行态_最新.md》（D-025 设计、D-026 路径 A 人工回写兜底）"
+    ],
+    "rule": "新会话开工前必须重新核验会话级项并按本轮任务按需恢复；账号级资产不重复配置；不得把会话隔离误记为历史未安装或数据源缺陷（D-023 第七条）；不得把 automation_get.resultPaths 当作本会话可读产物，也不得据会话级 NOT_RUN 断言账号级自动化未运行（D-025）；不得据单一 runtime 的副本断言另一 runtime 的主报与复检形成闭环，两任务工作区版本须交叉核对（D-026）"
   },
   "workspace_bundle": {
     "canonical_path": "/workspace",
@@ -13,18 +28,47 @@
     "unpack_to": "/workspace",
     "pack_cmd": "bash /workspace/scripts/pack_handoff.sh",
     "required_files": [
-      "DECISIONS.md", "AGENT.md", "README.md", "HANDOFF.json", "ENVIRONMENT.json", "ARTIFACTS.json",
-      "etf-watch/未解决问题总账.md", "etf-watch/render.py", "etf-watch/trading_calendar.py",
-      "etf-watch/completeness_check.py", "etf-watch/provenance_check.py", "etf-watch/refresh_references.py",
-      "etf-watch/index.html", "etf-watch/daily_report.md",
-      "etf-watch/data/universe.json", "etf-watch/data/latest.json", "etf-watch/data/provenance.json",
-      "etf-watch/data/run_state.json", "etf-watch/data/recheck_state.json", "etf-watch/data/trading_calendar.json"
+      "DECISIONS.md",
+      "AGENT.md",
+      "README.md",
+      "HANDOFF.json",
+      "ENVIRONMENT.json",
+      "ARTIFACTS.json",
+      "etf-watch/未解决问题总账.md",
+      "etf-watch/render.py",
+      "etf-watch/trading_calendar.py",
+      "etf-watch/completeness_check.py",
+      "etf-watch/provenance_check.py",
+      "etf-watch/refresh_references.py",
+      "etf-watch/index.html",
+      "etf-watch/daily_report.md",
+      "etf-watch/data/universe.json",
+      "etf-watch/data/latest.json",
+      "etf-watch/data/provenance.json",
+      "etf-watch/data/run_state.json",
+      "etf-watch/data/recheck_state.json",
+      "etf-watch/data/trading_calendar.json"
     ]
   },
   "python_deps": {
     "lock_file": "/workspace/requirements.lock",
-    "core_packages": ["beautifulsoup4", "numpy", "pandas", "requests", "matplotlib", "pillow"],
-    "optional_packages": ["plotly", "seaborn", "tabulate", "weasyprint", "fpdf2", "reportlab", "openpyxl"],
+    "core_packages": [
+      "beautifulsoup4",
+      "numpy",
+      "pandas",
+      "requests",
+      "matplotlib",
+      "pillow"
+    ],
+    "optional_packages": [
+      "plotly",
+      "seaborn",
+      "tabulate",
+      "weasyprint",
+      "fpdf2",
+      "reportlab",
+      "openpyxl"
+    ],
     "on_demand_candidates": {
       "tqsdk": "天勤：免费账户可取期货行情，SSE.510050 ETF 行情需付费；D-020 维持 DEFERRED；仅授权后按需安装",
       "rqalpha": "米筐回测框架：账号/套餐未提供，暂不安装",
@@ -33,14 +77,28 @@
     "restore_cmd": "sudo pip3 install -r /workspace/requirements.lock  # 仅当 preflight 报核心依赖缺失时执行"
   },
   "connectors": {
-    "mounted_this_session": ["ima", "tdocs"],
-    "missing_this_session": ["Wind Finance", "RiceQuant 米筐", "TqSdk 天勤"],
+    "mounted_this_session": [
+      "ima",
+      "tdocs"
+    ],
+    "missing_this_session": [
+      "Wind Finance",
+      "RiceQuant 米筐",
+      "TqSdk 天勤"
+    ],
     "check_cmd": "python3 /workspace/scripts/preflight.py --json",
     "policy": "连接器按会话挂载；恢复方式：在目标会话重新授权/挂载对应 MCP，或切换至具备该连接器的会话；不得在无连接器时编造取数结果"
   },
   "credentials": {
-    "channels": ["环境变量（如 TQ_USER/TQ_PASSWORD）", "权限 600 凭据文件", "用户本机运行"],
-    "known_paths": ["/root/.codebuddy/.tq_auth", "/workspace/tq_auth.txt"],
+    "channels": [
+      "环境变量（如 TQ_USER/TQ_PASSWORD）",
+      "权限 600 凭据文件",
+      "用户本机运行"
+    ],
+    "known_paths": [
+      "/root/.codebuddy/.tq_auth",
+      "/workspace/tq_auth.txt"
+    ],
     "status_this_session": "不存在（会话级隔离，历史存在不代表本会话存在）",
     "prohibition": "绝不把明文凭据写入对话、HANDOFF.json、ENVIRONMENT.json 或项目文件（D-020）"
   },
@@ -62,13 +120,13 @@
     },
     "automation_result_paths_policy": {
       "readability": "automation_get.resultPaths 返回 /task/<runtime_id> 字符串属账号级元数据线索；runtime 每次触发独立，本会话 /task 不存在，文件系统不互通，不可据此读取运行日志或断言成功/失败",
-      "truth_source_for_cross_session": "资料库《ETF观察台_运行态_最新.md》（D-025 起由三条自动化在每次运行末尾覆写）",
-      "fallback": "若运行态文档仍为初始化模板，向用户索取该次运行的结果文本或产物 zip"
+      "truth_source_for_cross_session": "资料库《ETF观察台_运行态_最新.md》（D-025 设计为自动化末尾覆写；D-026 实证自动回写未生效，当前由路径 A 人工回写兜底）",
+      "fallback": "D-026 固化路径 A：从持有运行日志的会话复制执行汇报与产物附件 → 读回模板仅替换对应节 → document.py create --node-id pRLuADbxt9NuROYwKNVzLF --content-file <临时文件> → 复读验证"
     }
   },
   "sandbox_restore": {
     "local_git": "/workspace/.git（D-024 建立，本地主线真相与提交历史）",
-    "remote_git": "未启用：gh 未登录且无远端 URL；用户提供仓库地址或授权后执行 bash /workspace/scripts/push_remote.sh",
+    "remote_git": "未启用且已升级为 B3 闭环验收前置条件（D-026 决定④）：gh 未登录且无远端 URL；用户提供仓库地址或授权后执行 bash /workspace/scripts/push_remote.sh",
     "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁"
   }
 }

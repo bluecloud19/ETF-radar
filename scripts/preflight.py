@@ -96,7 +96,7 @@ def check_time_and_state():
     rs, rcs = run.get("status"), recheck.get("status")
     if rs == "NOT_RUN" or rcs == "NOT_RUN":
         account = (
-            f"账号级真相须读资料库《ETF观察台_运行态_最新.md》(node_id={doc})（D-025）"
+            f"账号级真相须读资料库《ETF观察台_运行态_最新.md》(node_id={doc})（D-025 设计 / D-026 实证自动回写未生效，当前由路径 A 人工回写兜底）"
             if doc else "D-025 账号级运行态文档尚未登记"
         )
         return "UNKNOWN", (
@@ -163,7 +163,7 @@ def main():
         "overall": overall,
         "mode": "automation" if args.automation else "manual",
         "checks": results,
-        "boundary_note": "会话级 /workspace 与每次自动化独立 runtime 不互通；automation_get.resultPaths 仅为账号级元数据线索，跨会话运行真相以资料库《ETF观察台_运行态_最新.md》为准（D-025）",
+        "boundary_note": "会话级 /workspace 与每次自动化独立 runtime 不互通；automation_get.resultPaths 仅为账号级元数据线索，跨会话运行真相以资料库《ETF观察台_运行态_最新.md》为准（D-025 设计 / D-026 路径 A 人工回写兜底）",
     }
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
