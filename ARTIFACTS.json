@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T23:38:08+08:00",
+  "generated_at": "2026-12-29T23:38:24+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -172,9 +172,9 @@
     {
       "path": "etf-watch/appendix_provenance.md",
       "role": "派生物-溯源附录",
-      "sha256": "2733c51649e7189733d649cfd77e0c7957b1f8e00e4e58b07dec4adf61aca20f",
-      "bytes": 57933,
-      "mtime": "2026-12-28 23:13:29",
+      "sha256": "73872b3267be4ba93f17642bd62eb05c3bf374ad34ca7b878d9358e8c90a0905",
+      "bytes": 58621,
+      "mtime": "2026-12-29 23:38:12",
       "rebuild_cmd": "python3 etf-watch/provenance_check.py"
     },
     {
