@@ -551,7 +551,8 @@
     },
     "code_map": ".SH -> .XSHG, .SZ -> .XSHE",
     "shadow_evidence": "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json（124/124 份额与不复权收盘价；流通市值 16947.9623 vs 主报 16952.1 亿 A、近1周 803.595 vs 803.9 亿 A、近3月 9457.4426 vs 9543.4 亿 B/−0.90%；m6 可算 123/124、y1 可算 120/124；560430.SH 份额始于 2026-12-15，m3 为空属上市不足而非数据源缺陷）",
-    "next_verification": "按 5.2 契约推进 E1–E6 逐组靶点对照，起草 D-028 起候选主源裁决；TRIAL 剩 20 天须关注配额与续期"
+    "e1_e6_three_way": "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json（5.2 影子契约三方对照证据：E1 单只 6/6 A、E2 别名双计 4/4 A 且对 2× 陷阱免疫、E3 逐日独立复现 Wind 3/3 A 并定位 T43 −29.0% 属 Choice 跨数据商口径差、E4 单日过滤 927.8923 vs 934/928.882 均 A 且未过滤高估 +54.1%、E5 588060.SH 12-25 份额与交易所官方 216.0714 亿份 A 且 159915.SZ 12-28 增量 25.03 亿份确证 PITFALL-17、E6 核心层 73 只逐日净值 vs Wind w1 68A/5B 而常量净值 52A/21B 定量复现 PITFALL-14）",
+    "next_verification": "E1–E6 已完成，待用户裁决是否起草 D-028 起候选主源升级；TRIAL 剩 20 天须关注配额与续期；天勤股票/ETF 行情权限待用户确认"
   },
   "candidate_pitfalls": [
     {

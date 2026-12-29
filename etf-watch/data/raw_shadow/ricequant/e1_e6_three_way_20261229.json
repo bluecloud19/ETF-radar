@@ -1,0 +1,4091 @@
+{
+  "schema": "etf-watch/e1e6_three_way/v1",
+  "generated_at": "2026-12-29T23:53:18.376383+08:00",
+  "contract": "D-027 现行主源 exchange_shares_primary_v1 不变；本文件为 5.2 影子运行三方对照，只写 data/raw_shadow/ricequant/，不覆盖主产物、不升主源",
+  "verdict_rule": "|相对差| ≤ 1.0% 或 |绝对差| ≤ 0.05 亿元记为「A 一致」；同号但幅度差记为「B 方向一致·幅度差」；跨数据商/跨指标口径显著冲突记为「C 口径冲突」；对象池或资金主体归因超出观察台能力记为「D 不可复现」",
+  "lineage_common": {
+    "source": "RQData TRIAL（米筐影子源，非现行主源）",
+    "interfaces": [
+      "etf.get_daily_units(units, size)",
+      "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+    ],
+    "raw_fields": [
+      "units(份)",
+      "size(元，期末总净资产值)",
+      "close(不复权收盘价)"
+    ],
+    "derived": [
+      "nav = size / units（ETF 单位净值）",
+      "daily_flow_nav = Δunits × 当日 nav / 1e8",
+      "daily_flow_close = Δunits × 当日 close / 1e8"
+    ],
+    "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+    "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+    "unit": "亿元",
+    "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+  },
+  "groups": {
+    "E1": {
+      "name": "单只同口径 · 周净流入",
+      "window": "2026-12-14~12-18（起点 12-11 收盘份额）",
+      "baseline": "研报 R03 published + Wind 回溯 recomputed（T01–T06 全 A）",
+      "items": [
+        {
+          "id": "T01",
+          "code": "510300.SH",
+          "metric": "510300.SH 周净流入(亿)",
+          "published": 151.17,
+          "wind_baseline": 151.1662,
+          "ricequant_nav_yi": 151.1434,
+          "ricequant_close_yi": 151.3816,
+          "diff_vs_published_yi": -0.0266,
+          "diff_pct_vs_published": -0.018,
+          "diff_vs_wind_yi": -0.0228,
+          "diff_pct_vs_wind": -0.015,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": 0.351,
+              "nav": 4.0736,
+              "close": 4.07,
+              "flow_nav_yi": 1.4298
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 1.215,
+              "nav": 4.0666,
+              "close": 4.065,
+              "flow_nav_yi": 4.9409
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 1.044,
+              "nav": 4.0711,
+              "close": 4.071,
+              "flow_nav_yi": 4.2502
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 6.849,
+              "nav": 4.0685,
+              "close": 4.069,
+              "flow_nav_yi": 27.8652
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 27.684,
+              "nav": 4.0694,
+              "close": 4.078,
+              "flow_nav_yi": 112.6573
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        },
+        {
+          "id": "T02",
+          "code": "588080.SH",
+          "metric": "588080.SH 周净流入(亿)",
+          "published": 148.03,
+          "wind_baseline": 148.035,
+          "ricequant_nav_yi": 147.7248,
+          "ricequant_close_yi": 147.6973,
+          "diff_vs_published_yi": -0.3052,
+          "diff_pct_vs_published": -0.206,
+          "diff_vs_wind_yi": -0.3102,
+          "diff_pct_vs_wind": -0.21,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": 27.36,
+              "nav": 1.3631,
+              "close": 1.364,
+              "flow_nav_yi": 37.2944
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 19.77,
+              "nav": 1.3741,
+              "close": 1.374,
+              "flow_nav_yi": 27.166
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 25.17,
+              "nav": 1.3741,
+              "close": 1.372,
+              "flow_nav_yi": 34.5861
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 24.21,
+              "nav": 1.3704,
+              "close": 1.372,
+              "flow_nav_yi": 33.1774
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 11.28,
+              "nav": 1.3742,
+              "close": 1.371,
+              "flow_nav_yi": 15.501
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        },
+        {
+          "id": "T03",
+          "code": "560010.SH",
+          "metric": "560010.SH 周净流入(亿)",
+          "published": 57.65,
+          "wind_baseline": 57.6531,
+          "ricequant_nav_yi": 57.7624,
+          "ricequant_close_yi": 57.7966,
+          "diff_vs_published_yi": 0.1124,
+          "diff_pct_vs_published": 0.195,
+          "diff_vs_wind_yi": 0.1093,
+          "diff_pct_vs_wind": 0.19,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": -0.96,
+              "nav": 2.5804,
+              "close": 2.579,
+              "flow_nav_yi": -2.4772
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 8.24,
+              "nav": 2.5899,
+              "close": 2.591,
+              "flow_nav_yi": 21.3408
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 15.24,
+              "nav": 2.5886,
+              "close": 2.59,
+              "flow_nav_yi": 39.4503
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 0.4,
+              "nav": 2.5932,
+              "close": 2.597,
+              "flow_nav_yi": 1.0373
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": -0.62,
+              "nav": 2.5624,
+              "close": 2.561,
+              "flow_nav_yi": -1.5887
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        },
+        {
+          "id": "T04",
+          "code": "159922.SZ",
+          "metric": "159922.SZ 周净流入(亿)",
+          "published": 36.24,
+          "wind_baseline": 36.243,
+          "ricequant_nav_yi": 36.2554,
+          "ricequant_close_yi": 36.326,
+          "diff_vs_published_yi": 0.0154,
+          "diff_pct_vs_published": 0.043,
+          "diff_vs_wind_yi": 0.0124,
+          "diff_pct_vs_wind": 0.034,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": -0.25,
+              "nav": 2.6637,
+              "close": 2.67,
+              "flow_nav_yi": -0.6659
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 5.71,
+              "nav": 2.678,
+              "close": 2.686,
+              "flow_nav_yi": 15.2914
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 8.88,
+              "nav": 2.6801,
+              "close": 2.683,
+              "flow_nav_yi": 23.7993
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 0.01,
+              "nav": 2.6697,
+              "close": 2.671,
+              "flow_nav_yi": 0.0267
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": -0.83,
+              "nav": 2.6458,
+              "close": 2.645,
+              "flow_nav_yi": -2.196
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        },
+        {
+          "id": "T05",
+          "code": "512500.SH",
+          "metric": "512500.SH 周净流入(亿)",
+          "published": 35.61,
+          "wind_baseline": 35.6097,
+          "ricequant_nav_yi": 35.4949,
+          "ricequant_close_yi": 35.4954,
+          "diff_vs_published_yi": -0.1151,
+          "diff_pct_vs_published": -0.323,
+          "diff_vs_wind_yi": -0.1148,
+          "diff_pct_vs_wind": -0.322,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": -0.232,
+              "nav": 3.716,
+              "close": 3.717,
+              "flow_nav_yi": -0.8621
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 0.032,
+              "nav": 3.7363,
+              "close": 3.741,
+              "flow_nav_yi": 0.1196
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 0.76,
+              "nav": 3.7392,
+              "close": 3.745,
+              "flow_nav_yi": 2.8418
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 1.52,
+              "nav": 3.7246,
+              "close": 3.727,
+              "flow_nav_yi": 5.6614
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 7.512,
+              "nav": 3.692,
+              "close": 3.691,
+              "flow_nav_yi": 27.7343
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        },
+        {
+          "id": "T06",
+          "code": "159915.SZ",
+          "metric": "159915.SZ 周净流入(亿)",
+          "published": 29.45,
+          "wind_baseline": 29.4535,
+          "ricequant_nav_yi": 29.231,
+          "ricequant_close_yi": 29.2179,
+          "diff_vs_published_yi": -0.219,
+          "diff_pct_vs_published": -0.744,
+          "diff_vs_wind_yi": -0.2225,
+          "diff_pct_vs_wind": -0.755,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": 7.2,
+              "nav": 2.3391,
+              "close": 2.34,
+              "flow_nav_yi": 16.8415
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 0.37,
+              "nav": 2.3456,
+              "close": 2.346,
+              "flow_nav_yi": 0.8679
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": -1.3,
+              "nav": 2.3759,
+              "close": 2.378,
+              "flow_nav_yi": -3.0887
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 0.35,
+              "nav": 2.3832,
+              "close": 2.383,
+              "flow_nav_yi": 0.8341
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 5.85,
+              "nav": 2.3549,
+              "close": 2.352,
+              "flow_nav_yi": 13.7762
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "wind_source": "R03 中国证券报 / Wind 区间累计净流入额单独请求（backtests.json）"
+        }
+      ],
+      "summary": {
+        "vs_published": {
+          "A": 6,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "vs_wind": {
+          "A": 6,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "max_abs_diff_pct_vs_wind": 0.755,
+        "conclusion": "米筐 Δ份额×当日单位净值 独立复现 Wind 区间累计净流入额，6/6 A；不存在别名双计或单位漂移。"
+      }
+    },
+    "E2": {
+      "name": "别名双计防御（PITFALL-01 / P01–P04）",
+      "window": "2026-12-14~12-18",
+      "baseline": "pitfall_checks P01–P04：control_single 单独请求 / control_sum 逐日和 / recomputed 双请求 2×",
+      "items": [
+        {
+          "id": "P01",
+          "code": "510300.SH",
+          "metric": "510300.SH 12/14–12/18 区间累计（双请求 vs 单独请求 vs 逐日和）",
+          "published": 151.17,
+          "wind_baseline": 151.1662,
+          "ricequant_nav_yi": 151.1434,
+          "ricequant_close_yi": 151.3816,
+          "diff_vs_published_yi": -0.0266,
+          "diff_pct_vs_published": -0.018,
+          "diff_vs_wind_yi": -0.0228,
+          "diff_pct_vs_wind": -0.015,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": 0.351,
+              "nav": 4.0736,
+              "close": 4.07,
+              "flow_nav_yi": 1.4298
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 1.215,
+              "nav": 4.0666,
+              "close": 4.065,
+              "flow_nav_yi": 4.9409
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 1.044,
+              "nav": 4.0711,
+              "close": 4.071,
+              "flow_nav_yi": 4.2502
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 6.849,
+              "nav": 4.0685,
+              "close": 4.069,
+              "flow_nav_yi": 27.8652
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 27.684,
+              "nav": 4.0694,
+              "close": 4.078,
+              "flow_nav_yi": 112.6573
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "control_sum_wind": 151.1661,
+          "double_count_wind_bad": 302.3324,
+          "cause": "Wind别名双计陷阱",
+          "solution": "区间资金量仅单独请求区间累计字段；逐日求和交叉校验",
+          "ratio_to_single": 0.99985,
+          "ratio_to_double_count": 0.49992
+        },
+        {
+          "id": "P02",
+          "code": "560010.SH",
+          "metric": "560010.SH 12/14–12/18 区间累计（双请求 vs 单独请求 vs 逐日和）",
+          "published": 57.65,
+          "wind_baseline": 57.6531,
+          "ricequant_nav_yi": 57.7624,
+          "ricequant_close_yi": 57.7966,
+          "diff_vs_published_yi": 0.1124,
+          "diff_pct_vs_published": 0.195,
+          "diff_vs_wind_yi": 0.1093,
+          "diff_pct_vs_wind": 0.19,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": -0.96,
+              "nav": 2.5804,
+              "close": 2.579,
+              "flow_nav_yi": -2.4772
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 8.24,
+              "nav": 2.5899,
+              "close": 2.591,
+              "flow_nav_yi": 21.3408
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 15.24,
+              "nav": 2.5886,
+              "close": 2.59,
+              "flow_nav_yi": 39.4503
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 0.4,
+              "nav": 2.5932,
+              "close": 2.597,
+              "flow_nav_yi": 1.0373
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": -0.62,
+              "nav": 2.5624,
+              "close": 2.561,
+              "flow_nav_yi": -1.5887
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "control_sum_wind": 57.6532,
+          "double_count_wind_bad": 115.3063,
+          "cause": "Wind别名双计陷阱",
+          "solution": "同上",
+          "ratio_to_single": 1.0019,
+          "ratio_to_double_count": 0.50095
+        },
+        {
+          "id": "P03",
+          "code": "159922.SZ",
+          "metric": "159922.SZ 12/14–12/18 区间累计（双请求 vs 单独请求 vs 逐日和）",
+          "published": 36.24,
+          "wind_baseline": 36.243,
+          "ricequant_nav_yi": 36.2554,
+          "ricequant_close_yi": 36.326,
+          "diff_vs_published_yi": 0.0154,
+          "diff_pct_vs_published": 0.043,
+          "diff_vs_wind_yi": 0.0124,
+          "diff_pct_vs_wind": 0.034,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": -0.25,
+              "nav": 2.6637,
+              "close": 2.67,
+              "flow_nav_yi": -0.6659
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 5.71,
+              "nav": 2.678,
+              "close": 2.686,
+              "flow_nav_yi": 15.2914
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 8.88,
+              "nav": 2.6801,
+              "close": 2.683,
+              "flow_nav_yi": 23.7993
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 0.01,
+              "nav": 2.6697,
+              "close": 2.671,
+              "flow_nav_yi": 0.0267
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": -0.83,
+              "nav": 2.6458,
+              "close": 2.645,
+              "flow_nav_yi": -2.196
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "control_sum_wind": 36.2429,
+          "double_count_wind_bad": 72.4859,
+          "cause": "Wind别名双计陷阱",
+          "solution": "同上",
+          "ratio_to_single": 1.00034,
+          "ratio_to_double_count": 0.50017
+        },
+        {
+          "id": "P04",
+          "code": "588080.SH",
+          "metric": "588080.SH 12/14–12/18 区间累计（无.OF别名，对照组）",
+          "published": 148.03,
+          "wind_baseline": 148.035,
+          "ricequant_nav_yi": 147.7248,
+          "ricequant_close_yi": 147.6973,
+          "diff_vs_published_yi": -0.3052,
+          "diff_pct_vs_published": -0.206,
+          "diff_vs_wind_yi": -0.3102,
+          "diff_pct_vs_wind": -0.21,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-14",
+              "delta_units_yi": 27.36,
+              "nav": 1.3631,
+              "close": 1.364,
+              "flow_nav_yi": 37.2944
+            },
+            {
+              "date": "2026-12-15",
+              "delta_units_yi": 19.77,
+              "nav": 1.3741,
+              "close": 1.374,
+              "flow_nav_yi": 27.166
+            },
+            {
+              "date": "2026-12-16",
+              "delta_units_yi": 25.17,
+              "nav": 1.3741,
+              "close": 1.372,
+              "flow_nav_yi": 34.5861
+            },
+            {
+              "date": "2026-12-17",
+              "delta_units_yi": 24.21,
+              "nav": 1.3704,
+              "close": 1.372,
+              "flow_nav_yi": 33.1774
+            },
+            {
+              "date": "2026-12-18",
+              "delta_units_yi": 11.28,
+              "nav": 1.3742,
+              "close": 1.371,
+              "flow_nav_yi": 15.501
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "control_sum_wind": 148.035,
+          "double_count_wind_bad": 148.035,
+          "cause": "对照组无双计",
+          "solution": "验证双计仅发生在含 .OF 别名的标的",
+          "ratio_to_single": 0.9979,
+          "ratio_to_double_count": 0.9979
+        }
+      ],
+      "summary": {
+        "vs_published": {
+          "A": 4,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "max_deviation_from_single": 0.21,
+        "conclusion": "米筐按 ETF 单代码取份额，天然无 .OF/.SH 别名双计；4/4 贴 control_single（最大偏离 <1%），对 P01–P03 的 2× 陷阱免疫；P01–P03 属 Wind 双请求真问题，非候选源问题。"
+      }
+    },
+    "E3": {
+      "name": "跨数据商冲突 · Choice vs Wind vs 米筐",
+      "window": "2026-12-22~12-24（起点 12-21 收盘份额）",
+      "baseline": "R07 上海证券报 Choice 47.91 / 144.95 / 147.79 亿；Wind 逐日求和 34.0156 / 141.8739 / 146.9212 亿；T43 列 WL-CROSS-01",
+      "items": [
+        {
+          "id": "T41",
+          "code": "510310.SH",
+          "metric": "510310.SH Choice净流入(亿)（Choice vs Wind vs 米筐）",
+          "published": 147.79,
+          "wind_baseline": 146.9212,
+          "ricequant_nav_yi": 146.726,
+          "ricequant_close_yi": 146.6139,
+          "diff_vs_published_yi": -1.064,
+          "diff_pct_vs_published": -0.72,
+          "diff_vs_wind_yi": -0.1952,
+          "diff_pct_vs_wind": -0.133,
+          "verdict_vs_published": "A",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-22",
+              "delta_units_yi": -0.387,
+              "nav": 3.9214,
+              "close": 3.92,
+              "flow_nav_yi": -1.5176
+            },
+            {
+              "date": "2026-12-23",
+              "delta_units_yi": 37.431,
+              "nav": 3.8949,
+              "close": 3.892,
+              "flow_nav_yi": 145.79
+            },
+            {
+              "date": "2026-12-24",
+              "delta_units_yi": 0.63,
+              "nav": 3.8945,
+              "close": 3.888,
+              "flow_nav_yi": 2.4535
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "choice_published": 147.79,
+          "wind_daily_sum": 146.9212,
+          "cross_source_conflict_id": null,
+          "verdict_choice_vs_ricequant": "A"
+        },
+        {
+          "id": "T42",
+          "code": "510300.SH",
+          "metric": "510300.SH Choice净流入(亿)（Choice vs Wind vs 米筐）",
+          "published": 144.95,
+          "wind_baseline": 141.8739,
+          "ricequant_nav_yi": 141.747,
+          "ricequant_close_yi": 141.6632,
+          "diff_vs_published_yi": -3.203,
+          "diff_pct_vs_published": -2.21,
+          "diff_vs_wind_yi": -0.1269,
+          "diff_pct_vs_wind": -0.089,
+          "verdict_vs_published": "B",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-22",
+              "delta_units_yi": 30.474,
+              "nav": 4.0348,
+              "close": 4.032,
+              "flow_nav_yi": 122.9565
+            },
+            {
+              "date": "2026-12-23",
+              "delta_units_yi": -2.646,
+              "nav": 4.0072,
+              "close": 4.003,
+              "flow_nav_yi": -10.6031
+            },
+            {
+              "date": "2026-12-24",
+              "delta_units_yi": 7.335,
+              "nav": 4.0073,
+              "close": 4.006,
+              "flow_nav_yi": 29.3935
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "choice_published": 144.95,
+          "wind_daily_sum": 141.8739,
+          "cross_source_conflict_id": null,
+          "verdict_choice_vs_ricequant": "B"
+        },
+        {
+          "id": "T43",
+          "code": "510050.SH",
+          "metric": "510050.SH Choice净流入(亿)（Choice vs Wind vs 米筐）",
+          "published": 47.91,
+          "wind_baseline": 34.0156,
+          "ricequant_nav_yi": 34.0317,
+          "ricequant_close_yi": 34.0214,
+          "diff_vs_published_yi": -13.8783,
+          "diff_pct_vs_published": -28.968,
+          "diff_vs_wind_yi": 0.0161,
+          "diff_pct_vs_wind": 0.047,
+          "verdict_vs_published": "B",
+          "verdict_vs_wind": "A",
+          "daily_detail": [
+            {
+              "date": "2026-12-22",
+              "delta_units_yi": 10.737,
+              "nav": 2.8408,
+              "close": 2.84,
+              "flow_nav_yi": 30.5017
+            },
+            {
+              "date": "2026-12-23",
+              "delta_units_yi": 1.683,
+              "nav": 2.8402,
+              "close": 2.838,
+              "flow_nav_yi": 4.7801
+            },
+            {
+              "date": "2026-12-24",
+              "delta_units_yi": -0.441,
+              "nav": 2.8346,
+              "close": 2.83,
+              "flow_nav_yi": -1.2501
+            }
+          ],
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          },
+          "choice_published": 47.91,
+          "wind_daily_sum": 34.0156,
+          "cross_source_conflict_id": "WL-CROSS-01",
+          "verdict_choice_vs_ricequant": "B"
+        }
+      ],
+      "summary": {
+        "ricequant_vs_wind": {
+          "A": 3,
+          "B": 0,
+          "C": 0,
+          "D": 0
+        },
+        "ricequant_vs_choice": {
+          "A": 1,
+          "B": 2,
+          "C": 0,
+          "D": 0
+        },
+        "T43_gap_choice_minus_ricequant_yi": 13.8783,
+        "conclusion": "米筐逐日 Δ份额×nav 独立复现 Wind 逐日序列（T41–T43 3/3 A，510050 12/22–12/24 逐日 30.5017 / 4.7801 / −1.2501 对 Wind 30.4829 / 4.7803 / −1.2476），证实 T43 −29.0% 冲突来自 Choice 与 Wind 的数据商口径/申赎确认时点差，非 Wind 或米筐取数误差；WL-CROSS-01 维持 OPEN。"
+      }
+    },
+    "E4": {
+      "name": "单日与前后1日过滤（PITFALL-08 / R01 候选18只）",
+      "window": "2026-11-20 单日（对照未过滤 11-19+11-20）",
+      "baseline": "R01 中信证券单日最大增持 934 亿；PITFALL-08 Wind 按日期列过滤后 928.882 亿（−0.55%）",
+      "items": [
+        {
+          "code": "510300.SH",
+          "single_day_1120_nav_yi": 146.8062,
+          "unfiltered_1119_1120_yi": 222.1771,
+          "overcount_yi": 75.3709,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510310.SH",
+          "single_day_1120_nav_yi": 43.3038,
+          "unfiltered_1119_1120_yi": 58.1098,
+          "overcount_yi": 14.806,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510330.SH",
+          "single_day_1120_nav_yi": 8.5456,
+          "unfiltered_1119_1120_yi": 105.2137,
+          "overcount_yi": 96.6681,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159919.SZ",
+          "single_day_1120_nav_yi": 226.3291,
+          "unfiltered_1119_1120_yi": 310.9038,
+          "overcount_yi": 84.5748,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510050.SH",
+          "single_day_1120_nav_yi": 217.0483,
+          "unfiltered_1119_1120_yi": 222.2797,
+          "overcount_yi": 5.2314,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510100.SH",
+          "single_day_1120_nav_yi": -0.4375,
+          "unfiltered_1119_1120_yi": -0.3863,
+          "overcount_yi": 0.0513,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510500.SH",
+          "single_day_1120_nav_yi": 87.9701,
+          "unfiltered_1119_1120_yi": 166.5876,
+          "overcount_yi": 78.6175,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159922.SZ",
+          "single_day_1120_nav_yi": -1.3717,
+          "unfiltered_1119_1120_yi": -1.9071,
+          "overcount_yi": -0.5354,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512500.SH",
+          "single_day_1120_nav_yi": -0.164,
+          "unfiltered_1119_1120_yi": -0.3916,
+          "overcount_yi": -0.2276,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512100.SH",
+          "single_day_1120_nav_yi": 78.7432,
+          "unfiltered_1119_1120_yi": 132.0951,
+          "overcount_yi": 53.3519,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "560010.SH",
+          "single_day_1120_nav_yi": -3.2517,
+          "unfiltered_1119_1120_yi": -6.4718,
+          "overcount_yi": -3.2201,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159845.SZ",
+          "single_day_1120_nav_yi": -2.0518,
+          "unfiltered_1119_1120_yi": -6.4402,
+          "overcount_yi": -4.3884,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159915.SZ",
+          "single_day_1120_nav_yi": 72.7528,
+          "unfiltered_1119_1120_yi": 93.231,
+          "overcount_yi": 20.4782,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159952.SZ",
+          "single_day_1120_nav_yi": 0.0,
+          "unfiltered_1119_1120_yi": 1.3826,
+          "overcount_yi": 1.3826,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159977.SZ",
+          "single_day_1120_nav_yi": 1.6873,
+          "unfiltered_1119_1120_yi": 1.8551,
+          "overcount_yi": 0.1677,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588000.SH",
+          "single_day_1120_nav_yi": 15.5507,
+          "unfiltered_1119_1120_yi": 5.4303,
+          "overcount_yi": -10.1203,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588080.SH",
+          "single_day_1120_nav_yi": 32.9147,
+          "unfiltered_1119_1120_yi": 132.9326,
+          "overcount_yi": 100.0179,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588060.SH",
+          "single_day_1120_nav_yi": 3.5172,
+          "unfiltered_1119_1120_yi": 3.1299,
+          "overcount_yi": -0.3873,
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        }
+      ],
+      "summary": {
+        "ricequant_filtered_yi": 927.8923,
+        "vs_published_934": {
+          "diff_yi": -6.1077,
+          "diff_pct": -0.654,
+          "verdict": "A"
+        },
+        "vs_wind_filtered_928_882": {
+          "diff_yi": -0.9897,
+          "diff_pct": -0.107,
+          "verdict": "A"
+        },
+        "ricequant_unfiltered_yi": 1439.7313,
+        "unfiltered_vs_934": {
+          "diff_yi": 505.7313,
+          "diff_pct": 54.147,
+          "verdict": "B"
+        },
+        "caveat": "18 只篮子 confirmed=false（按流通市值头部推定的候选篮子，非中信原文披露）",
+        "conclusion": "米筐单日过滤后与研报 934 亿及 Wind 928.882 亿同为 A 级；未过滤两日相加会大幅高估，复现 PITFALL-08 真问题。"
+      }
+    },
+    "E5": {
+      "name": "存量份额截面滞后（PITFALL-11 / PITFALL-17）",
+      "window": "2026-12-25 与 2026-12-28",
+      "baseline": "交易所官方 TOT_VOL 588060.SH=216.0714 亿份（31/31 一致、最大差 79 份）；Wind 滞后 114.0714 亿份；腾讯 f[72] 深交所 27 只滞后，159915.SZ 差 25.03 亿份（上交所 81 只一致）",
+      "items": [
+        {
+          "code": "588060.SH",
+          "target_date": "2026-12-25",
+          "exchange_official_units_yi": 216.0714,
+          "wind_lagged_units_yi": 114.0714,
+          "ricequant_units_1225_yi": 216.0714,
+          "ricequant_units_1224_yi": 114.0714,
+          "ricequant_minus_exchange_yi": 0.0,
+          "ricequant_minus_wind_yi": 102.0,
+          "verdict_vs_exchange": "A",
+          "conclusion": "米筐 12-25 份额与交易所官方 TOT_VOL 精确一致，Wind 滞后一交易日（PITFALL-11 复现）"
+        },
+        {
+          "code": "159915.SZ",
+          "target_date": "2026-12-28",
+          "tencent_f72_lag_units_yi": 25.03,
+          "ricequant_units_1228_yi": 676.5945,
+          "ricequant_units_1227_yi": 651.5645,
+          "ricequant_daily_delta_units_yi": 25.03,
+          "verdict_delta_vs_tencent_lag": "A",
+          "conclusion": "米筐逐日份额增量与 PITFALL-17 腾讯 f[72] 滞后量 25.03 亿份吻合，确证腾讯深交所 f[72] 滞后一交易日"
+        }
+      ],
+      "baseline_on_disk_note": "31 只交易所 vs 腾讯逐只原始份额底稿、5 只差异标的完整清单未落盘于 /workspace，仅对可得权威锚点逐只复核；汇总结论引用 appendix_provenance.md PITFALL-11/17 与 12-29 主报附录。",
+      "summary": {
+        "verdict_vs_exchange_588060": "A",
+        "verdict_delta_159915": "A",
+        "conclusion": "米筐份额截面与交易所官方同步（无 Wind 滞后一天问题，无腾讯深交所滞后一交易日问题）；PITFALL-11 与 PITFALL-17 均获第三方独立确证。"
+      }
+    },
+    "E6": {
+      "name": "历史日 K 线与逐日净值序列稳定性",
+      "window": "2026-12-18~12-25 近一周",
+      "baseline": "25 只增量沙箱样本：23A/2B（不复权收盘口径）、18A/7B（常量净值口径）；已知 B 级靶点 510500.SH +2.06%、588000.SH −2.02%（常量净值下 588000.SH −13.03%）；latest.json 124 只 Wind w1（12-25）",
+      "baseline_on_disk_note": "25 只增量沙箱逐只名单与逐只复算底稿未落盘于 /workspace；采用可复现的 73 只核心层全量对照并单列 510500.SH / 588000.SH 两个已知靶点，不编造 25 只逐条基准。",
+      "items": [
+        {
+          "code": "159205.SZ",
+          "wind_w1_latest_1225": 3.2762,
+          "ricequant_w1_nav_yi": 3.2302,
+          "ricequant_w1_close_yi": 3.233,
+          "ricequant_w1_const_nav_yi": 3.3901,
+          "diff_nav_vs_wind_yi": -0.046,
+          "diff_pct_nav_vs_wind": -1.405,
+          "diff_pct_const_vs_wind": 3.477,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159247.SZ",
+          "wind_w1_latest_1225": 2.1352,
+          "ricequant_w1_nav_yi": 2.1079,
+          "ricequant_w1_close_yi": 2.1098,
+          "ricequant_w1_const_nav_yi": 2.208,
+          "diff_nav_vs_wind_yi": -0.0273,
+          "diff_pct_nav_vs_wind": -1.276,
+          "diff_pct_const_vs_wind": 3.411,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159300.SZ",
+          "wind_w1_latest_1225": -1.6216,
+          "ricequant_w1_nav_yi": -1.6209,
+          "ricequant_w1_close_yi": -1.6201,
+          "ricequant_w1_const_nav_yi": -1.6491,
+          "diff_nav_vs_wind_yi": 0.0007,
+          "diff_pct_nav_vs_wind": 0.042,
+          "diff_pct_const_vs_wind": -1.694,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159338.SZ",
+          "wind_w1_latest_1225": 3.947,
+          "ricequant_w1_nav_yi": 3.9458,
+          "ricequant_w1_close_yi": 3.9443,
+          "ricequant_w1_const_nav_yi": 3.901,
+          "diff_nav_vs_wind_yi": -0.0012,
+          "diff_pct_nav_vs_wind": -0.03,
+          "diff_pct_const_vs_wind": -1.166,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159339.SZ",
+          "wind_w1_latest_1225": 0.9346,
+          "ricequant_w1_nav_yi": 0.9329,
+          "ricequant_w1_close_yi": 0.9338,
+          "ricequant_w1_const_nav_yi": 0.9394,
+          "diff_nav_vs_wind_yi": -0.0017,
+          "diff_pct_nav_vs_wind": -0.184,
+          "diff_pct_const_vs_wind": 0.516,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159351.SZ",
+          "wind_w1_latest_1225": 0.6681,
+          "ricequant_w1_nav_yi": 0.6686,
+          "ricequant_w1_close_yi": 0.668,
+          "ricequant_w1_const_nav_yi": 0.6761,
+          "diff_nav_vs_wind_yi": 0.0005,
+          "diff_pct_nav_vs_wind": 0.07,
+          "diff_pct_const_vs_wind": 1.198,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159352.SZ",
+          "wind_w1_latest_1225": 0.0497,
+          "ricequant_w1_nav_yi": 0.0496,
+          "ricequant_w1_close_yi": 0.0486,
+          "ricequant_w1_const_nav_yi": 0.0,
+          "diff_nav_vs_wind_yi": -0.0001,
+          "diff_pct_nav_vs_wind": -0.143,
+          "diff_pct_const_vs_wind": -100.0,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159353.SZ",
+          "wind_w1_latest_1225": -1.002,
+          "ricequant_w1_nav_yi": -1.0001,
+          "ricequant_w1_close_yi": -0.9998,
+          "ricequant_w1_const_nav_yi": -1.0087,
+          "diff_nav_vs_wind_yi": 0.0019,
+          "diff_pct_nav_vs_wind": 0.193,
+          "diff_pct_const_vs_wind": -0.666,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159357.SZ",
+          "wind_w1_latest_1225": 0.1959,
+          "ricequant_w1_nav_yi": 0.1949,
+          "ricequant_w1_close_yi": 0.1949,
+          "ricequant_w1_const_nav_yi": 0.1971,
+          "diff_nav_vs_wind_yi": -0.001,
+          "diff_pct_nav_vs_wind": -0.525,
+          "diff_pct_const_vs_wind": 0.613,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159360.SZ",
+          "wind_w1_latest_1225": -0.0335,
+          "ricequant_w1_nav_yi": -0.0333,
+          "ricequant_w1_close_yi": -0.0333,
+          "ricequant_w1_const_nav_yi": -0.0336,
+          "diff_nav_vs_wind_yi": 0.0002,
+          "diff_pct_nav_vs_wind": 0.704,
+          "diff_pct_const_vs_wind": -0.182,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159361.SZ",
+          "wind_w1_latest_1225": 4.3639,
+          "ricequant_w1_nav_yi": 4.358,
+          "ricequant_w1_close_yi": 4.3577,
+          "ricequant_w1_const_nav_yi": 4.3931,
+          "diff_nav_vs_wind_yi": -0.0059,
+          "diff_pct_nav_vs_wind": -0.135,
+          "diff_pct_const_vs_wind": 0.669,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159362.SZ",
+          "wind_w1_latest_1225": -0.0326,
+          "ricequant_w1_nav_yi": -0.0326,
+          "ricequant_w1_close_yi": -0.0327,
+          "ricequant_w1_const_nav_yi": -0.0333,
+          "diff_nav_vs_wind_yi": -0.0,
+          "diff_pct_nav_vs_wind": -0.003,
+          "diff_pct_const_vs_wind": -2.184,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159531.SZ",
+          "wind_w1_latest_1225": -0.8521,
+          "ricequant_w1_nav_yi": -0.8398,
+          "ricequant_w1_close_yi": -0.8393,
+          "ricequant_w1_const_nav_yi": -0.8672,
+          "diff_nav_vs_wind_yi": 0.0123,
+          "diff_pct_nav_vs_wind": 1.449,
+          "diff_pct_const_vs_wind": -1.767,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159629.SZ",
+          "wind_w1_latest_1225": 4.3601,
+          "ricequant_w1_nav_yi": 4.3768,
+          "ricequant_w1_close_yi": 4.3784,
+          "ricequant_w1_const_nav_yi": 4.3263,
+          "diff_nav_vs_wind_yi": 0.0167,
+          "diff_pct_nav_vs_wind": 0.384,
+          "diff_pct_const_vs_wind": -0.774,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159633.SZ",
+          "wind_w1_latest_1225": -2.6136,
+          "ricequant_w1_nav_yi": -2.5798,
+          "ricequant_w1_close_yi": -2.581,
+          "ricequant_w1_const_nav_yi": -2.6389,
+          "diff_nav_vs_wind_yi": 0.0338,
+          "diff_pct_nav_vs_wind": 1.294,
+          "diff_pct_const_vs_wind": -0.968,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159673.SZ",
+          "wind_w1_latest_1225": -0.241,
+          "ricequant_w1_nav_yi": -0.2421,
+          "ricequant_w1_close_yi": -0.2416,
+          "ricequant_w1_const_nav_yi": -0.2471,
+          "diff_nav_vs_wind_yi": -0.0011,
+          "diff_pct_nav_vs_wind": -0.455,
+          "diff_pct_const_vs_wind": -2.515,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159820.SZ",
+          "wind_w1_latest_1225": 0.1147,
+          "ricequant_w1_nav_yi": 0.1139,
+          "ricequant_w1_close_yi": 0.1137,
+          "ricequant_w1_const_nav_yi": 0.1138,
+          "diff_nav_vs_wind_yi": -0.0008,
+          "diff_pct_nav_vs_wind": -0.697,
+          "diff_pct_const_vs_wind": -0.767,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159845.SZ",
+          "wind_w1_latest_1225": 27.4407,
+          "ricequant_w1_nav_yi": 27.5949,
+          "ricequant_w1_close_yi": 27.5791,
+          "ricequant_w1_const_nav_yi": 27.5653,
+          "diff_nav_vs_wind_yi": 0.1542,
+          "diff_pct_nav_vs_wind": 0.562,
+          "diff_pct_const_vs_wind": 0.454,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159908.SZ",
+          "wind_w1_latest_1225": 0.4447,
+          "ricequant_w1_nav_yi": 0.4419,
+          "ricequant_w1_close_yi": 0.4419,
+          "ricequant_w1_const_nav_yi": 0.465,
+          "diff_nav_vs_wind_yi": -0.0028,
+          "diff_pct_nav_vs_wind": -0.635,
+          "diff_pct_const_vs_wind": 4.561,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159915.SZ",
+          "wind_w1_latest_1225": 42.0922,
+          "ricequant_w1_nav_yi": 41.5006,
+          "ricequant_w1_close_yi": 41.5168,
+          "ricequant_w1_const_nav_yi": 44.3192,
+          "diff_nav_vs_wind_yi": -0.5916,
+          "diff_pct_nav_vs_wind": -1.405,
+          "diff_pct_const_vs_wind": 5.291,
+          "verdict_nav_vs_wind": "B",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159919.SZ",
+          "wind_w1_latest_1225": -2.5472,
+          "ricequant_w1_nav_yi": -2.5375,
+          "ricequant_w1_close_yi": -2.5377,
+          "ricequant_w1_const_nav_yi": -2.5992,
+          "diff_nav_vs_wind_yi": 0.0097,
+          "diff_pct_nav_vs_wind": 0.379,
+          "diff_pct_const_vs_wind": -2.04,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159922.SZ",
+          "wind_w1_latest_1225": 23.2239,
+          "ricequant_w1_nav_yi": 23.1267,
+          "ricequant_w1_close_yi": 23.0869,
+          "ricequant_w1_const_nav_yi": 23.0449,
+          "diff_nav_vs_wind_yi": -0.0972,
+          "diff_pct_nav_vs_wind": -0.419,
+          "diff_pct_const_vs_wind": -0.771,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159925.SZ",
+          "wind_w1_latest_1225": -2.409,
+          "ricequant_w1_nav_yi": -2.4062,
+          "ricequant_w1_close_yi": -2.404,
+          "ricequant_w1_const_nav_yi": -2.4462,
+          "diff_nav_vs_wind_yi": 0.0028,
+          "diff_pct_nav_vs_wind": 0.116,
+          "diff_pct_const_vs_wind": -1.545,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159948.SZ",
+          "wind_w1_latest_1225": -1.1947,
+          "ricequant_w1_nav_yi": -1.1957,
+          "ricequant_w1_close_yi": -1.1952,
+          "ricequant_w1_const_nav_yi": -1.2496,
+          "diff_nav_vs_wind_yi": -0.001,
+          "diff_pct_nav_vs_wind": -0.08,
+          "diff_pct_const_vs_wind": -4.594,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159952.SZ",
+          "wind_w1_latest_1225": 15.1532,
+          "ricequant_w1_nav_yi": 14.8789,
+          "ricequant_w1_close_yi": 14.87,
+          "ricequant_w1_const_nav_yi": 15.5551,
+          "diff_nav_vs_wind_yi": -0.2743,
+          "diff_pct_nav_vs_wind": -1.81,
+          "diff_pct_const_vs_wind": 2.652,
+          "verdict_nav_vs_wind": "B",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159957.SZ",
+          "wind_w1_latest_1225": 0.8396,
+          "ricequant_w1_nav_yi": 0.8103,
+          "ricequant_w1_close_yi": 0.8097,
+          "ricequant_w1_const_nav_yi": 0.8182,
+          "diff_nav_vs_wind_yi": -0.0293,
+          "diff_pct_nav_vs_wind": -3.485,
+          "diff_pct_const_vs_wind": -2.547,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159971.SZ",
+          "wind_w1_latest_1225": 2.2044,
+          "ricequant_w1_nav_yi": 2.1639,
+          "ricequant_w1_close_yi": 2.1639,
+          "ricequant_w1_const_nav_yi": 2.2129,
+          "diff_nav_vs_wind_yi": -0.0405,
+          "diff_pct_nav_vs_wind": -1.837,
+          "diff_pct_const_vs_wind": 0.386,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "159977.SZ",
+          "wind_w1_latest_1225": 4.7287,
+          "ricequant_w1_nav_yi": 4.6804,
+          "ricequant_w1_close_yi": 4.6847,
+          "ricequant_w1_const_nav_yi": 4.9116,
+          "diff_nav_vs_wind_yi": -0.0483,
+          "diff_pct_nav_vs_wind": -1.022,
+          "diff_pct_const_vs_wind": 3.869,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510050.SH",
+          "wind_w1_latest_1225": 45.0563,
+          "ricequant_w1_nav_yi": 45.0131,
+          "ricequant_w1_close_yi": 45.0079,
+          "ricequant_w1_const_nav_yi": 45.2771,
+          "diff_nav_vs_wind_yi": -0.0432,
+          "diff_pct_nav_vs_wind": -0.096,
+          "diff_pct_const_vs_wind": 0.49,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510100.SH",
+          "wind_w1_latest_1225": 0.0018,
+          "ricequant_w1_nav_yi": 0.0033,
+          "ricequant_w1_close_yi": 0.0012,
+          "ricequant_w1_const_nav_yi": 0.0,
+          "diff_nav_vs_wind_yi": 0.0015,
+          "diff_pct_nav_vs_wind": 84.1,
+          "diff_pct_const_vs_wind": -100.0,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510300.SH",
+          "wind_w1_latest_1225": 188.0692,
+          "ricequant_w1_nav_yi": 187.819,
+          "ricequant_w1_close_yi": 187.7173,
+          "ricequant_w1_const_nav_yi": 189.4957,
+          "diff_nav_vs_wind_yi": -0.2502,
+          "diff_pct_nav_vs_wind": -0.133,
+          "diff_pct_const_vs_wind": 0.758,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510310.SH",
+          "wind_w1_latest_1225": 150.3055,
+          "ricequant_w1_nav_yi": 150.1033,
+          "ricequant_w1_close_yi": 149.9913,
+          "ricequant_w1_const_nav_yi": 152.3668,
+          "diff_nav_vs_wind_yi": -0.2022,
+          "diff_pct_nav_vs_wind": -0.135,
+          "diff_pct_const_vs_wind": 1.371,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510320.SH",
+          "wind_w1_latest_1225": 0.5539,
+          "ricequant_w1_nav_yi": 0.5525,
+          "ricequant_w1_close_yi": 0.5521,
+          "ricequant_w1_const_nav_yi": 0.5594,
+          "diff_nav_vs_wind_yi": -0.0014,
+          "diff_pct_nav_vs_wind": -0.245,
+          "diff_pct_const_vs_wind": 0.996,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510330.SH",
+          "wind_w1_latest_1225": 75.7244,
+          "ricequant_w1_nav_yi": 75.4749,
+          "ricequant_w1_close_yi": 75.4704,
+          "ricequant_w1_const_nav_yi": 77.1486,
+          "diff_nav_vs_wind_yi": -0.2495,
+          "diff_pct_nav_vs_wind": -0.33,
+          "diff_pct_const_vs_wind": 1.881,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510350.SH",
+          "wind_w1_latest_1225": 0.1892,
+          "ricequant_w1_nav_yi": 0.1884,
+          "ricequant_w1_close_yi": 0.1887,
+          "ricequant_w1_const_nav_yi": 0.1929,
+          "diff_nav_vs_wind_yi": -0.0008,
+          "diff_pct_nav_vs_wind": -0.431,
+          "diff_pct_const_vs_wind": 1.942,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510360.SH",
+          "wind_w1_latest_1225": 1.6751,
+          "ricequant_w1_nav_yi": 1.6724,
+          "ricequant_w1_close_yi": 1.6704,
+          "ricequant_w1_const_nav_yi": 1.6811,
+          "diff_nav_vs_wind_yi": -0.0027,
+          "diff_pct_nav_vs_wind": -0.161,
+          "diff_pct_const_vs_wind": 0.36,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510380.SH",
+          "wind_w1_latest_1225": -1.0045,
+          "ricequant_w1_nav_yi": -1.0072,
+          "ricequant_w1_close_yi": -1.0058,
+          "ricequant_w1_const_nav_yi": -1.0212,
+          "diff_nav_vs_wind_yi": -0.0027,
+          "diff_pct_nav_vs_wind": -0.272,
+          "diff_pct_const_vs_wind": -1.661,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510390.SH",
+          "wind_w1_latest_1225": 4.2697,
+          "ricequant_w1_nav_yi": 4.2658,
+          "ricequant_w1_close_yi": 4.2635,
+          "ricequant_w1_const_nav_yi": 4.3289,
+          "diff_nav_vs_wind_yi": -0.0039,
+          "diff_pct_nav_vs_wind": -0.091,
+          "diff_pct_const_vs_wind": 1.387,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510500.SH",
+          "wind_w1_latest_1225": -15.6212,
+          "ricequant_w1_nav_yi": -15.2895,
+          "ricequant_w1_close_yi": -15.2995,
+          "ricequant_w1_const_nav_yi": -16.0355,
+          "diff_nav_vs_wind_yi": 0.3317,
+          "diff_pct_nav_vs_wind": 2.123,
+          "diff_pct_const_vs_wind": -2.652,
+          "verdict_nav_vs_wind": "B",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510510.SH",
+          "wind_w1_latest_1225": 0.0441,
+          "ricequant_w1_nav_yi": 0.0464,
+          "ricequant_w1_close_yi": 0.0465,
+          "ricequant_w1_const_nav_yi": 0.0424,
+          "diff_nav_vs_wind_yi": 0.0023,
+          "diff_pct_nav_vs_wind": 5.243,
+          "diff_pct_const_vs_wind": -3.746,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "510580.SH",
+          "wind_w1_latest_1225": -0.2733,
+          "ricequant_w1_nav_yi": -0.2617,
+          "ricequant_w1_close_yi": -0.2616,
+          "ricequant_w1_const_nav_yi": -0.2756,
+          "diff_nav_vs_wind_yi": 0.0116,
+          "diff_pct_nav_vs_wind": 4.239,
+          "diff_pct_const_vs_wind": -0.847,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512020.SH",
+          "wind_w1_latest_1225": -0.33,
+          "ricequant_w1_nav_yi": -0.3297,
+          "ricequant_w1_close_yi": -0.3294,
+          "ricequant_w1_const_nav_yi": -0.3302,
+          "diff_nav_vs_wind_yi": 0.0003,
+          "diff_pct_nav_vs_wind": 0.085,
+          "diff_pct_const_vs_wind": -0.073,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512050.SH",
+          "wind_w1_latest_1225": -4.9707,
+          "ricequant_w1_nav_yi": -4.9593,
+          "ricequant_w1_close_yi": -4.9559,
+          "ricequant_w1_const_nav_yi": -5.0014,
+          "diff_nav_vs_wind_yi": 0.0114,
+          "diff_pct_nav_vs_wind": 0.23,
+          "diff_pct_const_vs_wind": -0.618,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512100.SH",
+          "wind_w1_latest_1225": -36.1366,
+          "ricequant_w1_nav_yi": -35.811,
+          "ricequant_w1_close_yi": -35.7771,
+          "ricequant_w1_const_nav_yi": -36.6529,
+          "diff_nav_vs_wind_yi": 0.3256,
+          "diff_pct_nav_vs_wind": 0.901,
+          "diff_pct_const_vs_wind": -1.429,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "512500.SH",
+          "wind_w1_latest_1225": 32.8067,
+          "ricequant_w1_nav_yi": 32.6005,
+          "ricequant_w1_close_yi": 32.5816,
+          "ricequant_w1_const_nav_yi": 33.1099,
+          "diff_nav_vs_wind_yi": -0.2062,
+          "diff_pct_nav_vs_wind": -0.629,
+          "diff_pct_const_vs_wind": 0.924,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "515330.SH",
+          "wind_w1_latest_1225": 1.9769,
+          "ricequant_w1_nav_yi": 1.9748,
+          "ricequant_w1_close_yi": 1.9733,
+          "ricequant_w1_const_nav_yi": 1.9973,
+          "diff_nav_vs_wind_yi": -0.0021,
+          "diff_pct_nav_vs_wind": -0.106,
+          "diff_pct_const_vs_wind": 1.031,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "515380.SH",
+          "wind_w1_latest_1225": -0.5422,
+          "ricequant_w1_nav_yi": -0.5444,
+          "ricequant_w1_close_yi": -0.5431,
+          "ricequant_w1_const_nav_yi": -0.5538,
+          "diff_nav_vs_wind_yi": -0.0022,
+          "diff_pct_nav_vs_wind": -0.41,
+          "diff_pct_const_vs_wind": -2.134,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "515390.SH",
+          "wind_w1_latest_1225": 1.6594,
+          "ricequant_w1_nav_yi": 1.6554,
+          "ricequant_w1_close_yi": 1.6541,
+          "ricequant_w1_const_nav_yi": 1.6626,
+          "diff_nav_vs_wind_yi": -0.004,
+          "diff_pct_nav_vs_wind": -0.239,
+          "diff_pct_const_vs_wind": 0.195,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "515660.SH",
+          "wind_w1_latest_1225": 0.2257,
+          "ricequant_w1_nav_yi": 0.226,
+          "ricequant_w1_close_yi": 0.2256,
+          "ricequant_w1_const_nav_yi": 0.2295,
+          "diff_nav_vs_wind_yi": 0.0003,
+          "diff_pct_nav_vs_wind": 0.121,
+          "diff_pct_const_vs_wind": 1.704,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "530000.SH",
+          "wind_w1_latest_1225": -0.0132,
+          "ricequant_w1_nav_yi": -0.0132,
+          "ricequant_w1_close_yi": -0.0132,
+          "ricequant_w1_const_nav_yi": -0.0134,
+          "diff_nav_vs_wind_yi": 0.0,
+          "diff_pct_nav_vs_wind": 0.0,
+          "diff_pct_const_vs_wind": -1.136,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "560010.SH",
+          "wind_w1_latest_1225": 4.9704,
+          "ricequant_w1_nav_yi": 4.9549,
+          "ricequant_w1_close_yi": 4.9605,
+          "ricequant_w1_const_nav_yi": 5.176,
+          "diff_nav_vs_wind_yi": -0.0155,
+          "diff_pct_nav_vs_wind": -0.312,
+          "diff_pct_const_vs_wind": 4.137,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "560510.SH",
+          "wind_w1_latest_1225": -0.0894,
+          "ricequant_w1_nav_yi": -0.0892,
+          "ricequant_w1_close_yi": -0.0891,
+          "ricequant_w1_const_nav_yi": -0.0899,
+          "diff_nav_vs_wind_yi": 0.0002,
+          "diff_pct_nav_vs_wind": 0.275,
+          "diff_pct_const_vs_wind": -0.57,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "560530.SH",
+          "wind_w1_latest_1225": -0.9862,
+          "ricequant_w1_nav_yi": -0.9865,
+          "ricequant_w1_close_yi": -0.9861,
+          "ricequant_w1_const_nav_yi": -0.9871,
+          "diff_nav_vs_wind_yi": -0.0003,
+          "diff_pct_nav_vs_wind": -0.035,
+          "diff_pct_const_vs_wind": -0.088,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "560610.SH",
+          "wind_w1_latest_1225": 0.4757,
+          "ricequant_w1_nav_yi": 0.4731,
+          "ricequant_w1_close_yi": 0.4729,
+          "ricequant_w1_const_nav_yi": 0.4791,
+          "diff_nav_vs_wind_yi": -0.0026,
+          "diff_pct_nav_vs_wind": -0.553,
+          "diff_pct_const_vs_wind": 0.722,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "563220.SH",
+          "wind_w1_latest_1225": -2.12,
+          "ricequant_w1_nav_yi": -2.1177,
+          "ricequant_w1_close_yi": -2.1155,
+          "ricequant_w1_const_nav_yi": -2.1303,
+          "diff_nav_vs_wind_yi": 0.0023,
+          "diff_pct_nav_vs_wind": 0.106,
+          "diff_pct_const_vs_wind": -0.485,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "563300.SH",
+          "wind_w1_latest_1225": -1.613,
+          "ricequant_w1_nav_yi": -1.5752,
+          "ricequant_w1_close_yi": -1.572,
+          "ricequant_w1_const_nav_yi": -1.6281,
+          "diff_nav_vs_wind_yi": 0.0378,
+          "diff_pct_nav_vs_wind": 2.343,
+          "diff_pct_const_vs_wind": -0.938,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "563360.SH",
+          "wind_w1_latest_1225": -10.8777,
+          "ricequant_w1_nav_yi": -10.8406,
+          "ricequant_w1_close_yi": -10.831,
+          "ricequant_w1_const_nav_yi": -11.0189,
+          "diff_nav_vs_wind_yi": 0.0371,
+          "diff_pct_nav_vs_wind": 0.341,
+          "diff_pct_const_vs_wind": -1.298,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "563800.SH",
+          "wind_w1_latest_1225": -2.7427,
+          "ricequant_w1_nav_yi": -2.7511,
+          "ricequant_w1_close_yi": -2.7535,
+          "ricequant_w1_const_nav_yi": -2.8179,
+          "diff_nav_vs_wind_yi": -0.0084,
+          "diff_pct_nav_vs_wind": -0.308,
+          "diff_pct_const_vs_wind": -2.742,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "563880.SH",
+          "wind_w1_latest_1225": -0.1834,
+          "ricequant_w1_nav_yi": -0.1836,
+          "ricequant_w1_close_yi": -0.1831,
+          "ricequant_w1_const_nav_yi": -0.1923,
+          "diff_nav_vs_wind_yi": -0.0002,
+          "diff_pct_nav_vs_wind": -0.093,
+          "diff_pct_const_vs_wind": -4.84,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588000.SH",
+          "wind_w1_latest_1225": 14.9263,
+          "ricequant_w1_nav_yi": 14.5878,
+          "ricequant_w1_close_yi": 14.6241,
+          "ricequant_w1_const_nav_yi": 14.0877,
+          "diff_nav_vs_wind_yi": -0.3385,
+          "diff_pct_nav_vs_wind": -2.268,
+          "diff_pct_const_vs_wind": -5.618,
+          "verdict_nav_vs_wind": "B",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588030.SH",
+          "wind_w1_latest_1225": 0.4648,
+          "ricequant_w1_nav_yi": 0.449,
+          "ricequant_w1_close_yi": 0.4484,
+          "ricequant_w1_const_nav_yi": 0.479,
+          "diff_nav_vs_wind_yi": -0.0158,
+          "diff_pct_nav_vs_wind": -3.397,
+          "diff_pct_const_vs_wind": 3.059,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588050.SH",
+          "wind_w1_latest_1225": -1.4796,
+          "ricequant_w1_nav_yi": -1.4783,
+          "ricequant_w1_close_yi": -1.4808,
+          "ricequant_w1_const_nav_yi": -1.5268,
+          "diff_nav_vs_wind_yi": 0.0013,
+          "diff_pct_nav_vs_wind": 0.087,
+          "diff_pct_const_vs_wind": -3.19,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588060.SH",
+          "wind_w1_latest_1225": 81.6755,
+          "ricequant_w1_nav_yi": 81.2793,
+          "ricequant_w1_close_yi": 81.3043,
+          "ricequant_w1_const_nav_yi": 88.3367,
+          "diff_nav_vs_wind_yi": -0.3962,
+          "diff_pct_nav_vs_wind": -0.485,
+          "diff_pct_const_vs_wind": 8.156,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588080.SH",
+          "wind_w1_latest_1225": 120.9121,
+          "ricequant_w1_nav_yi": 120.7134,
+          "ricequant_w1_close_yi": 120.6129,
+          "ricequant_w1_const_nav_yi": 127.8418,
+          "diff_nav_vs_wind_yi": -0.1987,
+          "diff_pct_nav_vs_wind": -0.164,
+          "diff_pct_const_vs_wind": 5.731,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588090.SH",
+          "wind_w1_latest_1225": 1.9197,
+          "ricequant_w1_nav_yi": 1.8914,
+          "ricequant_w1_close_yi": 1.8915,
+          "ricequant_w1_const_nav_yi": 1.9905,
+          "diff_nav_vs_wind_yi": -0.0283,
+          "diff_pct_nav_vs_wind": -1.475,
+          "diff_pct_const_vs_wind": 3.689,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588190.SH",
+          "wind_w1_latest_1225": -0.3688,
+          "ricequant_w1_nav_yi": -0.3694,
+          "ricequant_w1_close_yi": -0.3695,
+          "ricequant_w1_const_nav_yi": -0.3987,
+          "diff_nav_vs_wind_yi": -0.0006,
+          "diff_pct_nav_vs_wind": -0.163,
+          "diff_pct_const_vs_wind": -8.099,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588220.SH",
+          "wind_w1_latest_1225": -3.9265,
+          "ricequant_w1_nav_yi": -3.8762,
+          "ricequant_w1_close_yi": -3.8745,
+          "ricequant_w1_const_nav_yi": -4.1292,
+          "diff_nav_vs_wind_yi": 0.0503,
+          "diff_pct_nav_vs_wind": 1.282,
+          "diff_pct_const_vs_wind": -5.163,
+          "verdict_nav_vs_wind": "B",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588800.SH",
+          "wind_w1_latest_1225": -1.0689,
+          "ricequant_w1_nav_yi": -1.0522,
+          "ricequant_w1_close_yi": -1.0517,
+          "ricequant_w1_const_nav_yi": -1.1178,
+          "diff_nav_vs_wind_yi": 0.0167,
+          "diff_pct_nav_vs_wind": 1.566,
+          "diff_pct_const_vs_wind": -4.578,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588870.SH",
+          "wind_w1_latest_1225": 1.9287,
+          "ricequant_w1_nav_yi": 1.9032,
+          "ricequant_w1_close_yi": 1.9031,
+          "ricequant_w1_const_nav_yi": 1.9735,
+          "diff_nav_vs_wind_yi": -0.0255,
+          "diff_pct_nav_vs_wind": -1.32,
+          "diff_pct_const_vs_wind": 2.324,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588940.SH",
+          "wind_w1_latest_1225": 1.2615,
+          "ricequant_w1_nav_yi": 1.2478,
+          "ricequant_w1_close_yi": 1.249,
+          "ricequant_w1_const_nav_yi": 1.292,
+          "diff_nav_vs_wind_yi": -0.0137,
+          "diff_pct_nav_vs_wind": -1.083,
+          "diff_pct_const_vs_wind": 2.414,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "588950.SH",
+          "wind_w1_latest_1225": 0.5928,
+          "ricequant_w1_nav_yi": 0.5812,
+          "ricequant_w1_close_yi": 0.5813,
+          "ricequant_w1_const_nav_yi": 0.5907,
+          "diff_nav_vs_wind_yi": -0.0116,
+          "diff_pct_nav_vs_wind": -1.957,
+          "diff_pct_const_vs_wind": -0.356,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "589360.SH",
+          "wind_w1_latest_1225": 0.2473,
+          "ricequant_w1_nav_yi": 0.243,
+          "ricequant_w1_close_yi": 0.2423,
+          "ricequant_w1_const_nav_yi": 0.2497,
+          "diff_nav_vs_wind_yi": -0.0043,
+          "diff_pct_nav_vs_wind": -1.734,
+          "diff_pct_const_vs_wind": 0.983,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "A",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        },
+        {
+          "code": "589850.SH",
+          "wind_w1_latest_1225": 3.5546,
+          "ricequant_w1_nav_yi": 3.512,
+          "ricequant_w1_close_yi": 3.5117,
+          "ricequant_w1_const_nav_yi": 3.7025,
+          "diff_nav_vs_wind_yi": -0.0426,
+          "diff_pct_nav_vs_wind": -1.198,
+          "diff_pct_const_vs_wind": 4.162,
+          "verdict_nav_vs_wind": "A",
+          "verdict_const_vs_wind": "B",
+          "lineage": {
+            "source": "RQData TRIAL（米筐影子源，非现行主源）",
+            "interfaces": [
+              "etf.get_daily_units(units, size)",
+              "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+            ],
+            "raw_fields": [
+              "units(份)",
+              "size(元，期末总净资产值)",
+              "close(不复权收盘价)"
+            ],
+            "derived": [
+              "nav = size / units（ETF 单位净值）",
+              "daily_flow_nav = Δunits × 当日 nav / 1e8",
+              "daily_flow_close = Δunits × 当日 close / 1e8"
+            ],
+            "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+            "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+            "unit": "亿元",
+            "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+          }
+        }
+      ],
+      "summary": {
+        "sample_size": 73,
+        "ricequant_daily_nav_vs_wind_w1": {
+          "A": 68,
+          "B": 5,
+          "C": 0,
+          "D": 0
+        },
+        "ricequant_const_nav_vs_wind_w1": {
+          "A": 52,
+          "B": 21,
+          "C": 0,
+          "D": 0
+        },
+        "known_B_targets": [
+          {
+            "code": "510500.SH",
+            "wind_w1_latest_1225": -15.6212,
+            "ricequant_w1_nav_yi": -15.2895,
+            "ricequant_w1_close_yi": -15.2995,
+            "ricequant_w1_const_nav_yi": -16.0355,
+            "diff_nav_vs_wind_yi": 0.3317,
+            "diff_pct_nav_vs_wind": 2.123,
+            "diff_pct_const_vs_wind": -2.652,
+            "verdict_nav_vs_wind": "B",
+            "verdict_const_vs_wind": "B",
+            "lineage": {
+              "source": "RQData TRIAL（米筐影子源，非现行主源）",
+              "interfaces": [
+                "etf.get_daily_units(units, size)",
+                "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+              ],
+              "raw_fields": [
+                "units(份)",
+                "size(元，期末总净资产值)",
+                "close(不复权收盘价)"
+              ],
+              "derived": [
+                "nav = size / units（ETF 单位净值）",
+                "daily_flow_nav = Δunits × 当日 nav / 1e8",
+                "daily_flow_close = Δunits × 当日 close / 1e8"
+              ],
+              "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+              "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+              "unit": "亿元",
+              "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+            }
+          },
+          {
+            "code": "588000.SH",
+            "wind_w1_latest_1225": 14.9263,
+            "ricequant_w1_nav_yi": 14.5878,
+            "ricequant_w1_close_yi": 14.6241,
+            "ricequant_w1_const_nav_yi": 14.0877,
+            "diff_nav_vs_wind_yi": -0.3385,
+            "diff_pct_nav_vs_wind": -2.268,
+            "diff_pct_const_vs_wind": -5.618,
+            "verdict_nav_vs_wind": "B",
+            "verdict_const_vs_wind": "B",
+            "lineage": {
+              "source": "RQData TRIAL（米筐影子源，非现行主源）",
+              "interfaces": [
+                "etf.get_daily_units(units, size)",
+                "get_price(frequency='1d', adjust_type='none', fields=['close','volume','total_turnover'])"
+              ],
+              "raw_fields": [
+                "units(份)",
+                "size(元，期末总净资产值)",
+                "close(不复权收盘价)"
+              ],
+              "derived": [
+                "nav = size / units（ETF 单位净值）",
+                "daily_flow_nav = Δunits × 当日 nav / 1e8",
+                "daily_flow_close = Δunits × 当日 close / 1e8"
+              ],
+              "fetched_at": "2026-12-29T23:53:18.376383+08:00",
+              "data_range": "2025-12-10 ~ 2026-12-28（一次批量取数，逐组本地切片复算）",
+              "unit": "亿元",
+              "code_map": ".SH -> .XSHG, .SZ -> .XSHE"
+            }
+          }
+        ],
+        "conclusion": "米筐提供逐日 size/units 单位净值，消除 PITFALL-14「交易所无历史逐日净值 → 常量净值系统性偏低」；不复权收盘与逐日净值两口径在核心层 73 只上可全量复算，不存在三级 K 线降级切换需求。"
+      }
+    }
+  }
+}

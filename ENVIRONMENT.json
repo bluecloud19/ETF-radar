@@ -82,7 +82,8 @@
       "mounted_skills": ["ricequant", "rqdata-python"],
       "credential_channel": "用户将许可证串存为非空 .txt 上传至 /root/uploads，仅在单次进程内读入内存变量构造 URI，不打印、不写 /workspace、不进 Git",
       "shadow_probe": "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json：124/124 份额与不复权收盘价覆盖；流通市值合计 16947.9623 亿 vs 主报 16952.1 亿（−4.1377 亿，A）；近1周 803.595 亿 vs 803.9 亿（−0.305 亿，A）；近3月 9457.4426 亿 vs 9543.4 亿（−85.9574 亿，−0.90%，B）；m6 可算 123/124、y1 可算 120/124；PITFALL-18 二次确认（510300.SH size 2719.7831 亿 vs 自算 2715.6115 亿）",
-      "next_verification": "按 5.2 契约推进 E1–E6 逐组靶点对照，起草 D-028 起候选主源裁决；不得在主源裁决前覆盖主产物",
+      "e1_e6_three_way": "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json：E1 6/6 A、E2 4/4 A、E3 3/3 A 复现 Wind 逐日并闭合 T43 −29% 为 Choice 跨数据商差、E4 单日过滤与研报/Wind 均 A、E5 588060.SH 与交易所官方 216.0714 亿份 A 且 159915.SZ 增量 25.03 亿份确证 PITFALL-17、E6 核心层 73 只逐日净值 68A/5B 而常量净值 52A/21B 定量复现 PITFALL-14",
+      "next_verification": "E1–E6 三方对照已完成，待用户裁决是否起草 D-028 起候选主源升级并同步三条自动化 prompt；不得在主源裁决前覆盖主产物",
       "main_artifacts_untouched": true
     },
     "restore_cmd": "sudo pip3 install -r /workspace/requirements.lock  # 仅当 preflight 报核心依赖缺失时执行"
@@ -101,7 +102,7 @@
     "policy": "连接器按会话挂载；Wind D-027 标注区块文档 BLOCKED_NO_ACCOUNT，但 2026-12-29 晚间 Wind MCP 重新挂载并只读取数成功（124/124 m6/y1 + 560430.SH m3 影子补齐），按用户指示暂作备用源之一，D-027 主源契约未撤销、D-028 待裁决；D-006 保留为契约目标，现行主源仍为 exchange_shares_primary_v1；米筐/天勤按 D-027 决定⑥与 5.2 影子运行契约按需恢复；不得在无连接器时编造取数结果",
     "session_updates_20261229": {
       "wind_finance": "本会话已挂载并只读取数成功，影子证据落 etf-watch/data/raw_shadow/wind/（未改主产物、未升主源）；候选 PITFALL-18：Wind 上交所流通市值按 份额×单位净值、深交所按 份额×收盘价，须一律自算 份额×收盘价",
-      "ricequant": "ricequant / rqdata-python skill 已挂载，独立 venv + SDK + TRIAL license 已通，124/124 只读影子探针落 etf-watch/data/raw_shadow/ricequant/；PITFALL-18 二次确认，D-028 主源裁决待定"
+      "ricequant": "ricequant / rqdata-python skill 已挂载，独立 venv + SDK + TRIAL license 已通，124/124 只读影子探针与 E1–E6 三方对照均落 etf-watch/data/raw_shadow/ricequant/；PITFALL-18 二次确认、E3 T43 −29% 归因闭合、E6 定量复现 PITFALL-14；D-028 主源裁决待定"
     }
   },
   "credentials": {
