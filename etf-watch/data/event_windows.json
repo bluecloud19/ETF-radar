@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "created_at": "2026-12-26 11:38",
+    "source_report": "R01 · 中信证券《从「托」底到「筑」底：积极稳市成效几何？》（2026-12-18）",
+    "source_url": "https://finance.sina.com.cn/stock/marketresearch/2026-12-18/doc-inkepahu6144246.shtml",
+    "pool": "73只A股宽基ETF（9指数，流通市值≥10亿、纯被动）",
+    "defense": "PITFALL-01：每阶段仅单独请求区间累计净流入额，禁止与每日字段同请求；逐日求和抽检；单日锚点一律用每日净流入额（PITFALL-07）并过滤前后1日（PITFALL-08）",
+    "reusable": "新增政策节点只需在 windows 数组追加一行，取数与渲染代码无需改动",
+    "style_buckets": {
+      "中小盘+成长": [
+        "中证500",
+        "中证1000",
+        "中证2000",
+        "创业板指",
+        "科创50",
+        "科创100"
+      ],
+      "大盘": [
+        "上证50",
+        "沪深300",
+        "中证A500"
+      ],
+      "q03_star50": "科创50",
+      "r01_six_index": [
+        "沪深300",
+        "上证50",
+        "中证500",
+        "中证1000",
+        "创业板指",
+        "科创50"
+      ]
+    }
+  },
+  "windows": [
+    {
+      "stage": "S1",
+      "label": "稳市政策启动",
+      "start": "2026-10-14",
+      "end": "2026-10-30",
+      "published_daily_avg_yi": 199,
+      "anchor": "稳市政策启动"
+    },
+    {
+      "stage": "S2",
+      "label": "第一阶段后回落",
+      "start": "2026-11-02",
+      "end": "2026-11-13",
+      "published_daily_avg_yi": 175,
+      "anchor": "第一阶段后回落"
+    },
+    {
+      "stage": "S3",
+      "label": "冲高段",
+      "start": "2026-11-16",
+      "end": "2026-11-26",
+      "published_daily_avg_yi": 309,
+      "anchor": "含 11/20 单日 934 亿锚点"
+    },
+    {
+      "stage": "S4",
+      "label": "11/27 国常会后",
+      "start": "2026-11-27",
+      "end": "2026-12-15",
+      "published_daily_avg_yi": 109,
+      "anchor": "Q03 中小盘+成长 74% / 科创50 25%"
+    }
+  ],
+  "single_day_anchors": [
+    {
+      "date": "2026-11-20",
+      "published_yi": 934,
+      "anchor": "中信 R01 单日最大增持"
+    }
+  ]
+}

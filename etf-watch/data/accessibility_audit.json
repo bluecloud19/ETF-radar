@@ -1,0 +1,232 @@
+{
+  "standard": "Section 508 / WCAG；手册检查 23–24、纪律 19–20、议程 21.15",
+  "svg_total": 17,
+  "fig_count": 15,
+  "fig_all_pass": true,
+  "text_contrast_min": 4.86,
+  "text_contrast_aa_pass": true,
+  "text_contrast_by_color": {
+    "#1A1A1A": 16.53,
+    "#1F7A5A": 5.0,
+    "#2B5B84": 6.8,
+    "#5A5F66": 6.11,
+    "#8A5F1B": 5.34,
+    "#B94A3B": 4.86
+  },
+  "text_contrast_fail_colors": [],
+  "non_text_gray_note": "GRAY #9AA0A6 对纸白对比度 2.64:1，仅用于弱网格/装饰参考线，不承载分组语义；承载分组的 RED/GREEN/BLUE/AMBER 均 ≥3:1。",
+  "cvd_simulation": {
+    "protanopia": {
+      "red_sim_rgb": [
+        103,
+        95,
+        57
+      ],
+      "green_sim_rgb": [
+        119,
+        113,
+        88
+      ],
+      "rgb_distance": 39.5
+    },
+    "deuteranopia": {
+      "red_sim_rgb": [
+        131,
+        119,
+        56
+      ],
+      "green_sim_rgb": [
+        108,
+        104,
+        92
+      ],
+      "rgb_distance": 45.3
+    },
+    "tritanopia": {
+      "red_sim_rgb": [
+        203,
+        50,
+        71
+      ],
+      "green_sim_rgb": [
+        0,
+        122,
+        113
+      ],
+      "rgb_distance": 219.3
+    }
+  },
+  "cvd_honest_boundary": "红(#B94A3B)/绿(#1F7A5A)在红绿色盲模拟下亮度接近、RGB 距离收敛，颜色本身不足以区分涨跌；依赖 +/− 符号、实心/空心、斜纹、线型与直接数值标注实现非颜色冗余编码。",
+  "figures": [
+    {
+      "title": "FIG 1 · 资金风格的五周期演进",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 2 · 近3月净申赎资金量 vs 存量规模（最新场内流通市值）：同指数多管理人已归并",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 3 · 单位市值的资金承接强度（净申赎 / 流通市值）",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 4 · 存量占比 vs 增量占比：机构资金的相对超配与低配",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 5 · A股宽基：当前收盘/NAV偏离在十年波动区间中的位置",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 6 · 跨境 QDII 对照：当前溢价相对十年峰值的位置",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 7 · 十年高偏离事件谱系：归并为六类机制",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 8 · 券商研报命题量化检验：8 条命题的证据强度",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 9 · 「9·24」事件窗口：成长ETF抢筹更剧烈，T+1 单日收敛 96.4%",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 10 · 一级申购通道关闭，是跨境高溢价的关键判别证据",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 11 · 研报回溯核对：超出 ±1% 容差的偏差项",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 12 · 回溯覆盖：11 份材料的数据日期与可复现区间",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 13 · 收盘/NAV 偏离漏斗图：控制限替代排行榜",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 14 · 固定排序、只换时间窗：近3月领先者并不延续到近1年",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "FIG 15 · 政策节点四阶段日均净流入：73 只池 / 18 只候选 / 中信研报",
+      "is_fig": true,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "附录 A · 同一偏离度的四种抽样单位均值对照",
+      "is_fig": false,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    },
+    {
+      "title": "附录 B · 森林图敏感性：全样本 vs 剔除极端申赎并列",
+      "is_fig": false,
+      "title_desc": true,
+      "role_img": true,
+      "aria_label": true,
+      "aria_labelledby": true,
+      "non_color_redundancy": true,
+      "pass": true
+    }
+  ]
+}

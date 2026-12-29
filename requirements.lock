@@ -1,0 +1,26 @@
+# requirements.lock — 2026-12-29 实测锁定（Ubuntu 22.04 / Python 3.11.0rc1）
+# 依赖锁文件视为源代码，只读；仅在 preflight 报核心依赖缺失时按需安装，禁止顺手升级。
+# 核心依赖（render.py / provenance_check.py / check_consistency.py 等主线脚本所需）
+beautifulsoup4==4.15.0
+numpy==2.3.5
+pandas==3.1.0
+requests==2.34.2
+pillow==12.3.0
+matplotlib==3.10.9
+
+# 可选分析与输出依赖（按需，不阻塞主线渲染）
+openpyxl==3.1.5
+plotly==7.1.0
+seaborn==0.13.2
+tabulate==0.10.0
+fpdf2==2.9.0
+reportlab==5.1.0
+weasyprint==70.0
+Flask==3.1.3
+fastapi==0.128.8
+uvicorn==0.40.0
+
+# 候选主源（按需安装，需先取得授权；当前会话均未安装）
+# tqsdk==<待授权后锁定>   # 天勤：免费账户无 ETF 行情权限，D-020 DEFERRED
+# rqalpha==<待授权后锁定> # 米筐回测框架：账号/套餐未提供
+# ricequant==<待授权后锁定> # 米筐数据 SDK：账号/套餐未提供

@@ -1,0 +1,14 @@
+{
+  "schema": "etf-watch/run-state/v1",
+  "description": "每日 08:55 主任务写入；09:05 完备性复检任务读取。仅交易日更新。",
+  "run_date": null,
+  "target_data_date": null,
+  "status": "NOT_RUN",
+  "generated_at": null,
+  "wind_fetch_time": null,
+  "checked_codes": 0,
+  "missing_fields": [],
+  "pitfalls_triggered": [],
+  "backtest_summary": {},
+  "notes": ""
+}

@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "created_at": "2026-12-26 11:52",
+    "config": "data/event_windows.json",
+    "raw_data": "3窗口×73只分阶段单独请求区间累计净流入额（PITFALL-01）+ 整区间与18候选交叉核验",
+    "consistency": "四阶段 73 只逐只加总 8131.4066 亿 vs 整区间单独请求 8131.4073 亿（差 −0.0007 亿，逐只偏差 >0.001 亿为 0）；四阶段 18 候选合计与 R01 路径 A 落盘值逐阶段精确一致",
+    "style_buckets": {
+      "中小盘+成长": [
+        "中证500",
+        "中证1000",
+        "中证2000",
+        "创业板指",
+        "科创50",
+        "科创100"
+      ],
+      "大盘": [
+        "上证50",
+        "沪深300",
+        "中证A500"
+      ],
+      "q03_star50": "科创50"
+    }
+  },
+  "stages": [
+    {
+      "stage": "S1",
+      "label": "稳市政策启动",
+      "range": "2026-10-14~2026-10-30",
+      "trading_days": 13,
+      "total_yi": 3064.8645,
+      "daily_avg_yi": 235.76,
+      "published_daily_avg_yi": 199,
+      "daily_avg_diff_pct": 18.47,
+      "candidate18_total_yi": 2652.6297,
+      "candidate18_daily_avg_yi": 204.05,
+      "by_index_yi": {
+        "中证A500": 275.8498,
+        "创业板指": 503.1713,
+        "沪深300": 1504.1143,
+        "中证2000": 12.6599,
+        "中证500": 86.5033,
+        "中证1000": 100.4584,
+        "上证50": 143.9507,
+        "科创50": 421.5517,
+        "科创100": 16.6051
+      },
+      "by_style_yi": {
+        "大盘": 1923.9148,
+        "中小盘+成长": 1140.9497
+      },
+      "small_mid_growth_yi": 1140.9497,
+      "small_mid_growth_share_pct": 37.23,
+      "star50_yi": 421.5517,
+      "star50_share_pct": 13.75,
+      "six_index_total_yi": 2759.7497,
+      "six_index_small_mid_growth_yi": 1111.6847,
+      "six_index_small_mid_growth_share_pct": 40.28,
+      "six_index_star50_share_pct": 15.27,
+      "style_diffusion_index": "9/9",
+      "style_diffusion_bucket": "2/2",
+      "dominant_index": "沪深300"
+    },
+    {
+      "stage": "S2",
+      "label": "第一阶段后回落",
+      "range": "2026-11-02~2026-11-13",
+      "trading_days": 10,
+      "total_yi": 1571.3114,
+      "daily_avg_yi": 157.13,
+      "published_daily_avg_yi": 175,
+      "daily_avg_diff_pct": -10.21,
+      "candidate18_total_yi": 1364.5211,
+      "candidate18_daily_avg_yi": 136.45,
+      "by_index_yi": {
+        "中证A500": 134.961,
+        "创业板指": 208.6671,
+        "中证2000": 2.8069,
+        "沪深300": 596.145,
+        "中证500": 152.108,
+        "中证1000": 173.4314,
+        "上证50": 111.9867,
+        "科创50": 180.4962,
+        "科创100": 10.7091
+      },
+      "by_style_yi": {
+        "大盘": 843.0927,
+        "中小盘+成长": 728.2187
+      },
+      "small_mid_growth_yi": 728.2187,
+      "small_mid_growth_share_pct": 46.34,
+      "star50_yi": 180.4962,
+      "star50_share_pct": 11.49,
+      "six_index_total_yi": 1422.8344,
+      "six_index_small_mid_growth_yi": 714.7027,
+      "six_index_small_mid_growth_share_pct": 50.23,
+      "six_index_star50_share_pct": 12.69,
+      "style_diffusion_index": "9/9",
+      "style_diffusion_bucket": "2/2",
+      "dominant_index": "沪深300"
+    },
+    {
+      "stage": "S3",
+      "label": "冲高段",
+      "range": "2026-11-16~2026-11-26",
+      "trading_days": 9,
+      "total_yi": 2522.2915,
+      "daily_avg_yi": 280.25,
+      "published_daily_avg_yi": 309,
+      "daily_avg_diff_pct": -9.3,
+      "candidate18_total_yi": 2641.8453,
+      "candidate18_daily_avg_yi": 293.54,
+      "by_index_yi": {
+        "沪深300": 1301.3803,
+        "创业板指": 359.0943,
+        "中证A500": -126.0547,
+        "中证2000": -4.2221,
+        "中证500": 282.11,
+        "中证1000": 192.767,
+        "上证50": 264.2227,
+        "科创50": 260.4333,
+        "科创100": -7.4393
+      },
+      "by_style_yi": {
+        "大盘": 1439.5483,
+        "中小盘+成长": 1082.7432
+      },
+      "small_mid_growth_yi": 1082.7432,
+      "small_mid_growth_share_pct": 42.93,
+      "star50_yi": 260.4333,
+      "star50_share_pct": 10.33,
+      "six_index_total_yi": 2660.0076,
+      "six_index_small_mid_growth_yi": 1094.4046,
+      "six_index_small_mid_growth_share_pct": 41.14,
+      "six_index_star50_share_pct": 9.79,
+      "style_diffusion_index": "6/9",
+      "style_diffusion_bucket": "2/2",
+      "dominant_index": "沪深300"
+    },
+    {
+      "stage": "S4",
+      "label": "11/27 国常会后",
+      "range": "2026-11-27~2026-12-15",
+      "trading_days": 13,
+      "total_yi": 972.9392,
+      "daily_avg_yi": 74.84,
+      "published_daily_avg_yi": 109,
+      "daily_avg_diff_pct": -31.34,
+      "candidate18_total_yi": 989.0466,
+      "candidate18_daily_avg_yi": 76.08,
+      "by_index_yi": {
+        "中证2000": 12.454,
+        "中证A500": -53.2723,
+        "创业板指": 162.9639,
+        "沪深300": 253.3294,
+        "中证500": 122.8487,
+        "中证1000": 221.1965,
+        "上证50": -14.588,
+        "科创50": 261.9179,
+        "科创100": 6.0891
+      },
+      "by_style_yi": {
+        "中小盘+成长": 787.4701,
+        "大盘": 185.4691
+      },
+      "small_mid_growth_yi": 787.4701,
+      "small_mid_growth_share_pct": 80.94,
+      "star50_yi": 261.9179,
+      "star50_share_pct": 26.92,
+      "six_index_total_yi": 1007.6684,
+      "six_index_small_mid_growth_yi": 768.927,
+      "six_index_small_mid_growth_share_pct": 76.31,
+      "six_index_star50_share_pct": 25.99,
+      "style_diffusion_index": "7/9",
+      "style_diffusion_bucket": "2/2",
+      "dominant_index": "科创50"
+    }
+  ],
+  "q03": {
+    "published_small_mid_growth_share_pct": 74,
+    "published_star50_share_pct": 25,
+    "source": "中信 R01 Q03：11/27–12/15 中小盘+成长占比 74%、科创50 占比 25%，分母为 6 指数口径",
+    "pool73_nine_index": {
+      "numerator_yi": 787.4701,
+      "denominator_yi": 972.9392,
+      "small_mid_growth_share_pct": 80.94,
+      "star50_yi": 261.9179,
+      "star50_share_pct": 26.92,
+      "diff_pct_vs_pub": [
+        6.94,
+        1.92
+      ]
+    },
+    "pool73_six_index": {
+      "numerator_yi": 768.927,
+      "denominator_yi": 1007.6684,
+      "small_mid_growth_share_pct": 76.31,
+      "star50_share_pct": 25.99,
+      "diff_pct_vs_pub": [
+        2.31,
+        0.99
+      ]
+    },
+    "candidate18_six_index": {
+      "numerator_yi": 759.9834074400001,
+      "denominator_yi": 989.0466,
+      "small_mid_growth_share_pct": 76.84,
+      "star50_share_pct": 27.14,
+      "diff_pct_vs_pub": [
+        2.84,
+        2.14
+      ]
+    },
+    "verdict": "口径内近似复现（方向一致，未达 1% 严格阈值）：73 池 9 指数口径 80.94% / 26.92% vs 74%/25%；6 指数口径 76.31%/ 25.99%。三套口径均显示 S4 中小成长主导且科创50 约 1/4，差异来自中信固定18只篮子与「稳市资金」主体识别，不反推口径凑 74%"
+  }
+}

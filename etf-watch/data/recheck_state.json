@@ -1,0 +1,12 @@
+{
+  "schema": "etf-watch/recheck-state/v1",
+  "description": "每日 09:05 完备性复检任务写入；仅在交易日执行。PASS=数据齐备无需补跑；REPAIRED=定点补取后齐备；STILL_INCOMPLETE=仍有缺失，保留前值并显式标注。",
+  "run_date": null,
+  "target_data_date": null,
+  "status": "NOT_RUN",
+  "checked_at": null,
+  "checked_fields": [],
+  "missing_fields": [],
+  "actions": [],
+  "notes": ""
+}

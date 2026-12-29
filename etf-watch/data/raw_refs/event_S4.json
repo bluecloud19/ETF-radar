@@ -1,0 +1,451 @@
+{
+  "meta": {
+    "metric": "区间累计净流入额",
+    "start": "2026-11-27",
+    "end": "2026-12-15",
+    "source": "Wind Finance MCP get_fund_performance（8批串行逐只取数，PITFALL-01/06/09）",
+    "unit": "逐行 unit（亿元/百万元），由 refresh_references.py 按 columns[].unit 归一化",
+    "fetched_at": "2026-12-26 15:10",
+    "purpose": "S4 事件窗口脚本化端到端验证底稿"
+  },
+  "rows": [
+    {
+      "code": "530000.SH",
+      "value": -0.1488,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "159633.SZ",
+      "value": 6.1502,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "560010.SH",
+      "value": 92.208,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "510050.SH",
+      "value": -13.0722,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "159531.SZ",
+      "value": 1.0488,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "159629.SZ",
+      "value": 4.8669,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "563300.SH",
+      "value": 11.4052,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "512100.SH",
+      "value": 108.8567,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "159845.SZ",
+      "value": 9.1147,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "510100.SH",
+      "value": -1.367,
+      "unit": "亿元",
+      "batch": "event_S4_B01"
+    },
+    {
+      "code": "512500.SH",
+      "value": 1.1359,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "159820.SZ",
+      "value": -0.0268,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "510580.SH",
+      "value": 3.1717,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "563360.SH",
+      "value": -5.809,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "159922.SZ",
+      "value": 65.0856,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "159338.SZ",
+      "value": -11.4905,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "510500.SH",
+      "value": 53.8425,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "510510.SH",
+      "value": -0.3602,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "159361.SZ",
+      "value": -16.554,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "159352.SZ",
+      "value": -2.3225,
+      "unit": "亿元",
+      "batch": "event_S4_B02"
+    },
+    {
+      "code": "560510.SH",
+      "value": -0.2249,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "563220.SH",
+      "value": -2.8366,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "159351.SZ",
+      "value": -1.3036,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "512050.SH",
+      "value": -1.1305,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "159362.SZ",
+      "value": -0.9155,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "560610.SH",
+      "value": -3.5131,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "159339.SZ",
+      "value": 0.3344,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "560530.SH",
+      "value": -2.397,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "159353.SZ",
+      "value": -5.2553,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "563800.SH",
+      "value": 0.5082,
+      "unit": "亿元",
+      "batch": "event_S4_B03"
+    },
+    {
+      "code": "512020.SH",
+      "value": 66.091,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159357.SZ",
+      "value": -3.2606,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159952.SZ",
+      "value": 2294.9631,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "563880.SH",
+      "value": -35.9236,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159915.SZ",
+      "value": 13583.358,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159948.SZ",
+      "value": 570.1128,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159971.SZ",
+      "value": -36.1689,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159360.SZ",
+      "value": -63.147,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159957.SZ",
+      "value": -62.4375,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159977.SZ",
+      "value": 253.9807,
+      "unit": "百万元",
+      "batch": "event_S4_B04"
+    },
+    {
+      "code": "159908.SZ",
+      "value": -0.1225,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "159919.SZ",
+      "value": -1.8564,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "510300.SH",
+      "value": 155.0196,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "159247.SZ",
+      "value": -1.0611,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "515330.SH",
+      "value": 2.1532,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "159205.SZ",
+      "value": -1.8905,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "510310.SH",
+      "value": 90.6944,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "510330.SH",
+      "value": -0.3805,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "510360.SH",
+      "value": 0.4297,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "515390.SH",
+      "value": 2.4384,
+      "unit": "亿元",
+      "batch": "event_S4_B05"
+    },
+    {
+      "code": "515380.SH",
+      "value": 26.0237,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "510350.SH",
+      "value": 11.3917,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "159925.SZ",
+      "value": 690.0035,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "159673.SZ",
+      "value": -182.7857,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "515660.SH",
+      "value": 4.5792,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "159300.SZ",
+      "value": -170.1752,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "510320.SH",
+      "value": 3.2228,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "588220.SH",
+      "value": 455.8998,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "510390.SH",
+      "value": 166.7635,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "510380.SH",
+      "value": -65.9036,
+      "unit": "百万元",
+      "batch": "event_S4_B06"
+    },
+    {
+      "code": "588190.SH",
+      "value": 70.5048,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588870.SH",
+      "value": -332.1941,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588940.SH",
+      "value": -63.0712,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588800.SH",
+      "value": 10.8862,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588030.SH",
+      "value": 71.6229,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588000.SH",
+      "value": 640.252,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588090.SH",
+      "value": -87.1921,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588050.SH",
+      "value": -102.514,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588080.SH",
+      "value": 26912.0612,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "588060.SH",
+      "value": -708.0819,
+      "unit": "百万元",
+      "batch": "event_S4_B07"
+    },
+    {
+      "code": "589850.SH",
+      "value": -30.7009,
+      "unit": "百万元",
+      "batch": "event_S4_B08"
+    },
+    {
+      "code": "589360.SH",
+      "value": -6.609,
+      "unit": "百万元",
+      "batch": "event_S4_B08"
+    },
+    {
+      "code": "588950.SH",
+      "value": -30.1728,
+      "unit": "百万元",
+      "batch": "event_S4_B08"
+    }
+  ]
+}

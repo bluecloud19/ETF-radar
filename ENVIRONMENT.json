@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "scope": "ETF 观察台主线（etf-watch-mainline）",
+  "boundary": {
+    "session_scoped": ["/workspace 文件", "pip3 依赖", "凭据文件", "MCP/连接器挂载", "TaskList 会话任务"],
+    "account_scoped": ["资料库文档", "三条自动化（18871183/18881267/18877667）"],
+    "rule": "新会话开工前必须重新核验会话级项并按本轮任务按需恢复；账号级资产不重复配置；不得把会话隔离误记为历史未安装或数据源缺陷（D-023 第七条）"
+  },
+  "workspace_bundle": {
+    "canonical_path": "/workspace",
+    "bundle_naming": "ETF观察台_主线工作区_YYYYMMDD.zip",
+    "unpack_to": "/workspace",
+    "pack_cmd": "bash /workspace/scripts/pack_handoff.sh",
+    "required_files": [
+      "DECISIONS.md", "AGENT.md", "README.md", "HANDOFF.json", "ENVIRONMENT.json", "ARTIFACTS.json",
+      "etf-watch/未解决问题总账.md", "etf-watch/render.py", "etf-watch/trading_calendar.py",
+      "etf-watch/completeness_check.py", "etf-watch/provenance_check.py", "etf-watch/refresh_references.py",
+      "etf-watch/index.html", "etf-watch/daily_report.md",
+      "etf-watch/data/universe.json", "etf-watch/data/latest.json", "etf-watch/data/provenance.json",
+      "etf-watch/data/run_state.json", "etf-watch/data/recheck_state.json", "etf-watch/data/trading_calendar.json"
+    ]
+  },
+  "python_deps": {
+    "lock_file": "/workspace/requirements.lock",
+    "core_packages": ["beautifulsoup4", "numpy", "pandas", "requests", "matplotlib", "pillow"],
+    "optional_packages": ["plotly", "seaborn", "tabulate", "weasyprint", "fpdf2", "reportlab", "openpyxl"],
+    "on_demand_candidates": {
+      "tqsdk": "天勤：免费账户可取期货行情，SSE.510050 ETF 行情需付费；D-020 维持 DEFERRED；仅授权后按需安装",
+      "rqalpha": "米筐回测框架：账号/套餐未提供，暂不安装",
+      "ricequant": "米筐数据 SDK：账号/套餐未提供，暂不安装"
+    },
+    "restore_cmd": "sudo pip3 install -r /workspace/requirements.lock  # 仅当 preflight 报核心依赖缺失时执行"
+  },
+  "connectors": {
+    "mounted_this_session": ["ima", "tdocs"],
+    "missing_this_session": ["Wind Finance", "RiceQuant 米筐", "TqSdk 天勤"],
+    "check_cmd": "python3 /workspace/scripts/preflight.py --json",
+    "policy": "连接器按会话挂载；恢复方式：在目标会话重新授权/挂载对应 MCP，或切换至具备该连接器的会话；不得在无连接器时编造取数结果"
+  },
+  "credentials": {
+    "channels": ["环境变量（如 TQ_USER/TQ_PASSWORD）", "权限 600 凭据文件", "用户本机运行"],
+    "known_paths": ["/root/.codebuddy/.tq_auth", "/workspace/tq_auth.txt"],
+    "status_this_session": "不存在（会话级隔离，历史存在不代表本会话存在）",
+    "prohibition": "绝不把明文凭据写入对话、HANDOFF.json、ENVIRONMENT.json 或项目文件（D-020）"
+  },
+  "account_level_assets": {
+    "library_space_id": "jdRpmzUGZ5ySjJpNSPiBF7",
+    "library_nodes": {
+      "continuation_prompt": "0v9l4U75CBvmOHhHFmjlE3",
+      "unresolved_ledger": "koIpudsr4MNMh1LoEghKq4",
+      "playbook_visual_copy": "d73j2fKRK6iSxm5itv0CFf",
+      "incremental_migration_checklist": "0ld1P71MTKfEI8KVA2cTcX",
+      "stale_daily_report_20261225": "ecOZRgfRLaHjoz7hrkNv9n",
+      "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
+    },
+    "automations": {
+      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-006/D-020 主源契约 + D-024 preflight 开工前置）",
+      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑",
+      "18877667": "每周六 09:00 研报复现复盘与标的池刷新"
+    }
+  },
+  "sandbox_restore": {
+    "local_git": "/workspace/.git（D-024 建立，本地主线真相与提交历史）",
+    "remote_git": "未启用：gh 未登录且无远端 URL；用户提供仓库地址或授权后执行 bash /workspace/scripts/push_remote.sh",
+    "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁"
+  }
+}

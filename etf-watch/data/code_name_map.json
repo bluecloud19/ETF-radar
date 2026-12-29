@@ -1,0 +1,367 @@
+{
+  "159531.SZ": {
+    "wind_name": "南方中证2000ETF",
+    "index": "中证2000",
+    "invest_type": "被动指数型基金"
+  },
+  "159362.SZ": {
+    "wind_name": "工银中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159300.SZ": {
+    "wind_name": "富国沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "159360.SZ": {
+    "wind_name": "天弘中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159361.SZ": {
+    "wind_name": "易方达中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159357.SZ": {
+    "wind_name": "博时中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159247.SZ": {
+    "wind_name": "汇添富创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159338.SZ": {
+    "wind_name": "国泰中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159351.SZ": {
+    "wind_name": "嘉实中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159205.SZ": {
+    "wind_name": "东财创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159339.SZ": {
+    "wind_name": "银华中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159353.SZ": {
+    "wind_name": "景顺长城中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159352.SZ": {
+    "wind_name": "南方中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "159919.SZ": {
+    "wind_name": "嘉实沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "159673.SZ": {
+    "wind_name": "鹏华沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "159915.SZ": {
+    "wind_name": "易方达创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159922.SZ": {
+    "wind_name": "嘉实中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "159957.SZ": {
+    "wind_name": "华夏创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159845.SZ": {
+    "wind_name": "华夏中证1000ETF",
+    "index": "中证1000",
+    "invest_type": "被动指数型基金"
+  },
+  "159633.SZ": {
+    "wind_name": "易方达中证1000ETF",
+    "index": "中证1000",
+    "invest_type": "被动指数型基金"
+  },
+  "159908.SZ": {
+    "wind_name": "博时创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159820.SZ": {
+    "wind_name": "天弘中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "159952.SZ": {
+    "wind_name": "广发创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159629.SZ": {
+    "wind_name": "富国中证1000ETF",
+    "index": "中证1000",
+    "invest_type": "被动指数型基金"
+  },
+  "159925.SZ": {
+    "wind_name": "南方沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "159948.SZ": {
+    "wind_name": "南方创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "159971.SZ": {
+    "wind_name": "富国创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "510320.SH": {
+    "wind_name": "中金沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510360.SH": {
+    "wind_name": "广发沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "159977.SZ": {
+    "wind_name": "天弘创业板ETF",
+    "index": "创业板指",
+    "invest_type": "被动指数型基金"
+  },
+  "510100.SH": {
+    "wind_name": "易方达上证50ETF",
+    "index": "上证50",
+    "invest_type": "被动指数型基金"
+  },
+  "510380.SH": {
+    "wind_name": "国寿安保沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510350.SH": {
+    "wind_name": "工银沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510050.SH": {
+    "wind_name": "华夏上证50ETF",
+    "index": "上证50",
+    "invest_type": "被动指数型基金"
+  },
+  "510300.SH": {
+    "wind_name": "华泰柏瑞沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510500.SH": {
+    "wind_name": "南方中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "510310.SH": {
+    "wind_name": "易方达沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510330.SH": {
+    "wind_name": "华夏沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510390.SH": {
+    "wind_name": "平安沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "512500.SH": {
+    "wind_name": "华夏中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "560010.SH": {
+    "wind_name": "广发中证1000ETF",
+    "index": "中证1000",
+    "invest_type": "被动指数型基金"
+  },
+  "510580.SH": {
+    "wind_name": "易方达中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "512050.SH": {
+    "wind_name": "华夏中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "515660.SH": {
+    "wind_name": "国联安沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "510510.SH": {
+    "wind_name": "广发中证500ETF",
+    "index": "中证500",
+    "invest_type": "被动指数型基金"
+  },
+  "512020.SH": {
+    "wind_name": "鹏华中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "515380.SH": {
+    "wind_name": "泰康沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "530000.SH": {
+    "wind_name": "天弘上证50ETF",
+    "index": "上证50",
+    "invest_type": "被动指数型基金"
+  },
+  "560510.SH": {
+    "wind_name": "泰康中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "515330.SH": {
+    "wind_name": "天弘沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "512100.SH": {
+    "wind_name": "南方中证1000ETF",
+    "index": "中证1000",
+    "invest_type": "被动指数型基金"
+  },
+  "515390.SH": {
+    "wind_name": "华安沪深300ETF",
+    "index": "沪深300",
+    "invest_type": "被动指数型基金"
+  },
+  "588000.SH": {
+    "wind_name": "华夏上证科创板50ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "563880.SH": {
+    "wind_name": "汇添富中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "563300.SH": {
+    "wind_name": "华泰柏瑞中证2000ETF",
+    "index": "中证2000",
+    "invest_type": "被动指数型基金"
+  },
+  "560530.SH": {
+    "wind_name": "摩根中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "588080.SH": {
+    "wind_name": "易方达上证科创板50ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "563800.SH": {
+    "wind_name": "广发中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "588060.SH": {
+    "wind_name": "广发上证科创板50ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "563220.SH": {
+    "wind_name": "富国中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "563360.SH": {
+    "wind_name": "华泰柏瑞中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "560610.SH": {
+    "wind_name": "招商中证A500ETF",
+    "index": "中证A500",
+    "invest_type": "被动指数型基金"
+  },
+  "588030.SH": {
+    "wind_name": "博时上证科创板100ETF",
+    "index": "科创100",
+    "invest_type": "被动指数型基金"
+  },
+  "588090.SH": {
+    "wind_name": "华泰柏瑞上证科创板50ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "588050.SH": {
+    "wind_name": "工银上证科创板50ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "588190.SH": {
+    "wind_name": "银华上证科创板100ETF",
+    "index": "科创100",
+    "invest_type": "被动指数型基金"
+  },
+  "588870.SH": {
+    "wind_name": "汇添富上证科创板50成份ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "588940.SH": {
+    "wind_name": "富国上证科创板50成份ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "588800.SH": {
+    "wind_name": "华夏上证科创板100ETF",
+    "index": "科创100",
+    "invest_type": "被动指数型基金"
+  },
+  "589850.SH": {
+    "wind_name": "东财上证科创板50成份ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "589360.SH": {
+    "wind_name": "国泰上证科创板50成份ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  },
+  "588220.SH": {
+    "wind_name": "鹏华上证科创板100ETF",
+    "index": "科创100",
+    "invest_type": "被动指数型基金"
+  },
+  "588950.SH": {
+    "wind_name": "景顺长城上证科创板50成份ETF",
+    "index": "科创50",
+    "invest_type": "被动指数型基金"
+  }
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>搜索方式反思 · 一页汇报 | ETF 观察台</title>
+<style>
+  :root{
+    --paper:#FBF9F5; --ink:#1A1A1A; --muted:#66635E; --rule:#D8D3C8;
+    --red:#B83A2D; --red-soft:#F6E7E3; --blue:#1F6E8C; --blue-soft:#E6F0F4;
+    --amber:#A66E14; --amber-soft:#F8EFDD; --green:#2E7D5B;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    font-size:12px;line-height:1.48;-webkit-font-smoothing:antialiased}
+  .page{max-width:1020px;margin:0 auto;padding:22px 28px 18px}
+  .kicker{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:700;
+    border-top:3px solid var(--red);padding-top:7px;display:flex;justify-content:space-between}
+  h1{font-family:Georgia,"Noto Serif CJK SC","Songti SC",serif;font-size:26px;line-height:1.22;
+    margin:10px 0 6px;letter-spacing:-.01em;font-weight:700}
+  .dek{font-size:12.5px;color:#3B3833;margin:0 0 12px;max-width:940px}
+  .dek b{color:var(--red)}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);margin-bottom:12px}
+  .kpi{padding:8px 12px 8px 0}
+  .kpi + .kpi{border-left:1px solid var(--rule);padding-left:14px}
+  .kpi .v{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.1}
+  .kpi .v.red{color:var(--red)} .kpi .v.blue{color:var(--blue)}
+  .kpi .l{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .sec-title{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);
+    text-transform:uppercase;margin:12px 0 5px}
+  svg{display:block;width:100%;height:auto}
+  .two{display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:start}
+  table{border-collapse:collapse;width:100%;font-size:10.8px}
+  th{text-align:left;font-weight:700;color:var(--muted);font-size:10px;letter-spacing:.04em;
+    border-bottom:1.5px solid var(--ink);padding:4px 6px 5px 0}
+  td{vertical-align:top;padding:5px 6px 5px 0;border-bottom:1px solid var(--rule)}
+  td:first-child{font-weight:700;white-space:nowrap;color:var(--ink)}
+  td:last-child{padding-right:0}
+  .tag{display:inline-block;padding:1px 5px;border-radius:2px;font-size:9.5px;font-weight:700}
+  .tag.r{background:var(--red-soft);color:var(--red)}
+  .tag.b{background:var(--blue-soft);color:var(--blue)}
+  .tag.a{background:var(--amber-soft);color:var(--amber)}
+  .rulebox{margin:11px 0 9px;padding:9px 13px;background:var(--ink);color:#FBF9F5;
+    display:flex;gap:12px;align-items:baseline}
+  .rulebox .k{font-size:10px;letter-spacing:.1em;color:#E8A79E;font-weight:700;white-space:nowrap}
+  .rulebox .t{font-size:13px;font-weight:700;line-height:1.4}
+  .rulebox .t em{font-style:normal;color:#F2C14E}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .checks{list-style:none;margin:0;padding:0}
+  .checks li{padding:3px 0 3px 15px;position:relative;border-bottom:1px solid var(--rule)}
+  .checks li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;
+    background:var(--green);border-radius:50%}
+  .checks li b{color:var(--blue)}
+  .boundary{font-size:10.5px;color:var(--muted);background:var(--amber-soft);
+    padding:7px 10px;border-left:3px solid var(--amber);margin-top:4px}
+  .footer{margin-top:10px;padding-top:6px;border-top:1px solid var(--rule);
+    font-size:9.3px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+  .footer a{color:var(--blue);text-decoration:none}
+  @page{size:A4 portrait;margin:9mm}
+  @media print{
+    html,body{background:#fff}
+    .page{padding:0;max-width:none}
+    .kpi .v{font-size:20px}
+    h1{font-size:23px}
+    .rulebox{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .tag,.boundary{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    svg{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker"><span>ETF 观察台 · 工作方法复盘</span><span>2026-12-26 · 一页汇报</span></div>
+  <h1>说「公告还没发」之前，我没有搜过一次</h1>
+  <p class="dek">上交所 2027 年休市安排早在 <b>12 月 23 日</b>就已发布，而我在 12 月 26 日仍把它写成「待发布、受外部时点约束」，并连续带进三轮总结。这不是检索能力不足，而是<b>用先验假设替代了检索</b>：把一个 10 分钟可修的 P0 工程项，包装成了无法提前完成的外部依赖。</p>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v red">3 天</div><div class="l">公告发布 12/23 → 误判 12/26 的时间差</div></div>
+    <div class="kpi"><div class="v red">0 次</div><div class="l">针对「是否已发布」的检索次数</div></div>
+    <div class="kpi"><div class="v red">3 轮</div><div class="l">错误结论被带入总结/总账/答复</div></div>
+    <div class="kpi"><div class="v blue">&lt;10 分钟</div><div class="l">一次检索命中 5 个权威源并完成补录</div></div>
+  </div>
+
+  <div class="sec-title">FIG 1 · 事实时间线与失效断点</div>
+  <svg viewBox="0 0 964 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="公告发布到误判纠正的时间线">
+    <line x1="20" y1="62" x2="944" y2="62" stroke="#D8D3C8" stroke-width="2"/>
+    <line x1="20" y1="62" x2="208" y2="62" stroke="#2E7D5B" stroke-width="3"/>
+    <line x1="208" y1="62" x2="686" y2="62" stroke="#B83A2D" stroke-width="3" stroke-dasharray="6 4"/>
+    <line x1="686" y1="62" x2="944" y2="62" stroke="#1F6E8C" stroke-width="3"/>
+
+    <rect x="22" y="52" width="16" height="16" rx="8" fill="#2E7D5B"/>
+    <text x="20" y="32" font-size="11" font-weight="700" fill="#2E7D5B">12/23</text>
+    <text x="20" y="45" font-size="10" fill="#66635E">上交所官网</text>
+    <text x="20" y="88" font-size="10.5" font-weight="700" fill="#1A1A1A">2027 休市公告发布</text>
+    <text x="20" y="102" font-size="9.5" fill="#66635E">上证函〔2026〕4229号</text>
+
+    <rect x="235" y="52" width="16" height="16" rx="8" fill="#B83A2D"/>
+    <text x="232" y="32" font-size="11" font-weight="700" fill="#B83A2D">12/26 14:49</text>
+    <text x="232" y="45" font-size="10" fill="#66635E">总账盘点</text>
+    <text x="232" y="88" font-size="10.5" font-weight="700" fill="#1A1A1A">断言「公告待发布」</text>
+    <text x="232" y="102" font-size="9.5" fill="#66635E">B1 归类为外部时点约束</text>
+
+    <rect x="449" y="52" width="16" height="16" rx="8" fill="#B83A2D"/>
+    <text x="446" y="32" font-size="11" font-weight="700" fill="#B83A2D">14:56–15:14</text>
+    <text x="446" y="45" font-size="10" fill="#66635E">三轮答复</text>
+    <text x="446" y="88" font-size="10.5" font-weight="700" fill="#1A1A1A">错误连续传递</text>
+    <text x="446" y="102" font-size="9.5" fill="#66635E">未触发任何反向证伪</text>
+
+    <rect x="686" y="52" width="16" height="16" rx="8" fill="#1F6E8C"/>
+    <text x="683" y="32" font-size="11" font-weight="700" fill="#1F6E8C">15:15</text>
+    <text x="683" y="45" font-size="10" fill="#66635E">用户质疑后</text>
+    <text x="683" y="88" font-size="10.5" font-weight="700" fill="#1A1A1A">2 次检索命中 5 源</text>
+    <text x="683" y="102" font-size="9.5" fill="#66635E">官网 + 上证报 + 公众号</text>
+
+    <rect x="854" y="52" width="16" height="16" rx="8" fill="#1F6E8C"/>
+    <text x="848" y="32" font-size="11" font-weight="700" fill="#1F6E8C">15:18</text>
+    <text x="848" y="45" font-size="10" fill="#66635E">补录完成</text>
+    <text x="848" y="88" font-size="10.5" font-weight="700" fill="#1A1A1A">B1 关闭</text>
+    <text x="848" y="102" font-size="9.5" fill="#66635E">12 日期闸门通过</text>
+
+    <rect x="318" y="110" width="336" height="16" rx="2" fill="#F6E7E3"/>
+    <text x="486" y="122" text-anchor="middle" font-size="9.5" font-weight="700" fill="#B83A2D">3 天空窗内：0 次检索 · 先验当成事实</text>
+  </svg>
+
+  <div class="two">
+    <div>
+      <div class="sec-title">FIG 2 · 错误如何一步步变成「外部约束」</div>
+      <svg viewBox="0 0 430 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="五步错误链">
+        <g font-size="10.5">
+          <rect x="0" y="2" width="420" height="32" rx="2" fill="#F6E7E3"/>
+          <text x="10" y="22" font-weight="700" fill="#B83A2D">1  先验时间经验</text>
+          <text x="150" y="22" fill="#1A1A1A">「次年公告通常 12 月下旬才发」</text>
+
+          <rect x="12" y="42" width="408" height="32" rx="2" fill="#F6E7E3"/>
+          <text x="22" y="62" font-weight="700" fill="#B83A2D">2  零检索下断言</text>
+          <text x="162" y="62" fill="#1A1A1A">写进 B1：「公告发布后必须补录」</text>
+
+          <rect x="24" y="82" width="396" height="32" rx="2" fill="#F6E7E3"/>
+          <text x="34" y="102" font-weight="700" fill="#B83A2D">3  升级为约束条件</text>
+          <text x="174" y="102" fill="#1A1A1A">「受外部时点约束，无法提前完成」</text>
+
+          <rect x="36" y="122" width="384" height="32" rx="2" fill="#F6E7E3"/>
+          <text x="46" y="142" font-weight="700" fill="#B83A2D">4  跨轮次复述</text>
+          <text x="186" y="142" fill="#1A1A1A">连续 3 轮总结沿用，无人证伪</text>
+
+          <rect x="48" y="162" width="372" height="32" rx="2" fill="#E6F0F4"/>
+          <text x="58" y="182" font-weight="700" fill="#1F6E8C">5  一次检索即推翻</text>
+          <text x="198" y="182" fill="#1A1A1A">12/23 已发，10 分钟补录关闭</text>
+        </g>
+        <path d="M210 34 L210 42 M222 74 L222 82 M234 114 L234 122 M246 154 L246 162"
+          stroke="#B83A2D" stroke-width="1.4" fill="none"/>
+      </svg>
+    </div>
+    <div>
+      <div class="sec-title">四类根因与制度化修正</div>
+      <table>
+        <thead><tr><th style="width:22%">根因</th><th style="width:38%">具体表现</th><th>已落地的修正</th></tr></thead>
+        <tbody>
+          <tr><td>检索对象错位</td><td>精力集中在 ETF 研报与媒体转载，从未把交易所官网公告栏列为独立一手检索源</td><td>溯源台账新增 <span class="tag b">SRC-SSE-CALENDAR</span>，固定官网 URL 与公告文号；一手源清单化</td></tr>
+          <tr><td>时效前提未检索</td><td>「是否已发布/可得」属可核验前提，却按「通常何时发布」的先验直接下结论</td><td><span class="tag r">强制实时检索</span>：带年份与官网域名限定，附 URL + 发布日期后方可写入结论</td></tr>
+          <tr><td>结论依赖未证伪</td><td>写下「7 天内到期」「公告发布后补录」时，未对时态断言做一次反向查询</td><td>凡含「待发布/待确认/受外部约束」的表述，必须做一次证伪检索并留痕</td></tr>
+          <tr><td>兜底逻辑外推</td><td>把闸门退出码 3「缺失时禁止猜测」误用成「等公告发布」的被动策略</td><td>区分<b>程序兜底</b>与<b>主动查证</b>；2028 年仍保留退出码 3，但不替代事前检索</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="rulebox">
+    <span class="k">新纪律</span>
+    <span class="t">凡「<em>尚未发布 / 尚不可得 / 无法提前完成</em>」的判断 → 先实时检索并附 <em>URL + 发布日期</em>，再下结论；禁止用先验假设写成事实。</span>
+  </div>
+
+  <div class="foot-grid">
+    <div>
+      <div class="sec-title">修复与验收（已完成）</div>
+      <ul class="checks">
+        <li>补录 <b>calendars.2027</b>：7 段假期 + 5 个调休周末休市日，逐项对照公告原文</li>
+        <li><b>12 个关键日期</b>闸门实测通过（1/4 开市、春节 2/5–2/13、端午 6/9、国庆 10/1–10/7）</li>
+        <li><b>refresh_references.py</b> 交易日计数自动生效：2027-01 = 20 天、2027-02 = 14 天</li>
+        <li>总账 <b>B1 关闭</b>，B 类 5 项全部处理完毕；2028 年仍按退出码 3 拒绝猜测</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-title">边界与后续</div>
+      <div class="boundary"><b>未消除的核验边界：</b>2027 年尚未到来，无法用 Wind 2027 实盘日线交叉核验；当前依据为公告原文逐项比对 + 闸门实测 + 2026 同规则已验证。待 2027-01-04 开市后补做日线核验。</div>
+      <ul class="checks" style="margin-top:5px">
+        <li>唯一待执行工程项：<b>B3</b>（2026-12-29 08:55 / 09:05 首个交易日端到端实跑验证；状态以任务清单为准）</li>
+        <li>长期挂账：A 类客观口径边界 6 项、D 类研究议程 4 项</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>一手来源：<a href="https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml">上交所《关于上海证券交易所2027年部分节假日休市安排的通知》</a>（上证函〔2026〕4229号，2026-12-23）｜上海证券报 12/24 转载、上交所公众号同步</span>
+    <span>产物：data/trading_calendar.json · data/provenance.json · 未解决问题总账.md</span>
+  </div>
+
+</div>
+</body>
+</html>

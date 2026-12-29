@@ -1,0 +1,528 @@
+{
+  "meta": {
+    "version": "2.0",
+    "created_at": "2026-12-26 09:55",
+    "rule_version": "ETF观察台规则v2（溯源 + 研报回溯核对 + 周度复现复盘）+ 标的池≥10亿扩容 + 73只池全量回溯复算 + R01路径A候选18只篮子复算 + 存量规模口径注释（场内流通市值 vs 资产净值AUM） + P1-1全市场总量参照 + P1-2政策节点事件窗口 + ≥1亿元门槛124只主池 + PITFALL-10逐列单位",
+    "primary_provider": "Wind Finance MCP",
+    "currency": "CNY(¥)",
+    "flow_unit": "亿元",
+    "principle": "所有进入观察台的数字必须能追到「数据源/接口 → 原始字段 → 数据日期 → 取数时间 → 计算规则」；凡与券商/基金公司/媒体公开分析不符者，必须如实记录并区分「数据源差异」与「分析方法/样本口径差异」，不得调阈值凑结论。",
+    "recomputed_at": "2026-12-26 11:32",
+    "recomputed_pool": "73只A股宽基ETF（9指数，流通市值≥10亿，排除增强策略）",
+    "recomputed_windows": [
+      "2026-12-14~12-18",
+      "2026-10-14~12-15",
+      "2026-11-26"
+    ],
+    "valuation_basis_annotated_at": "2026-12-26 11:36",
+    "p1_completed_at": "2026-12-26 12:00",
+    "p1_1_reinforced_at": "2026-12-26 13:05",
+    "trading_calendar_coverage": [
+      "2026",
+      "2027"
+    ],
+    "trading_calendar_source": "SRC-SSE-CALENDAR（上证函〔2026〕4229号，2026-12-23 发布）",
+    "threshold_updated_at": "2026-12-26 15:30",
+    "threshold_change": "10亿元/73只 → 1亿元/124只（+51只，+¥215.90亿存量）；保留≥10亿元核心层73只作为研报复现对照层"
+  },
+  "sources": [
+    {
+      "id": "SRC-WIND-PERF",
+      "provider": "Wind 金融数据",
+      "tool": "mcp__plugin_wind_finance_wind_finance__get_fund_performance",
+      "datasets": [
+        "ETF 净流入额（日频/区间累计）",
+        "单位净值",
+        "IOPV",
+        "折溢价率",
+        "十年升贴水率极值"
+      ],
+      "unit": "亿元 / 元 / %",
+      "access": "WorkBuddy Wind Finance 插件（已授权）",
+      "known_pitfalls": [
+        "同一请求同时要求「每日净流入额 + 区间累计净流入额」且覆盖含 .OF 别名的 ETF 时，区间累计字段会对 .OF 与交易所后缀两份别名行重复相加（实测 510300 12/14–12/18 得 302.3324 = 2×151.1662）",
+        "行情快照「贴水率」字段与 (收盘价/当日单位净值−1)×100% 不一致（510300 快照 −0.731% vs 自算 −0.055%），已弃用",
+        "单次取数约 100 行上限，需串行取数、每批 ≤5 只代码"
+      ]
+    },
+    {
+      "id": "SRC-WIND-QUOTE",
+      "provider": "Wind 金融数据",
+      "tool": "mcp__plugin_wind_finance_wind_finance__get_fund_price_indicators",
+      "datasets": [
+        "收盘价",
+        "最新流通市值",
+        "成交额",
+        "份额",
+        "IOPV 折溢价率快照"
+      ],
+      "unit": "元 / 元 / 份 / %",
+      "access": "WorkBuddy Wind Finance 插件（已授权）",
+      "known_pitfalls": [
+        "快照指标为时点数据，非时间序列；「贴水率」字段弃用",
+        "快照「基金规模」为滞后报告期口径，不等于实时 AUM 或流通市值（PITFALL-05：510330 393 亿 vs 971 亿），不得作存量规模"
+      ]
+    },
+    {
+      "id": "SRC-WIND-KLINE",
+      "provider": "Wind 金融数据",
+      "tool": "mcp__plugin_wind_finance_wind_finance__get_fund_kline",
+      "datasets": [
+        "日频收盘价、成交额（用于「9·24」事件窗口与换手强度）"
+      ],
+      "unit": "元 / 元",
+      "access": "WorkBuddy Wind Finance 插件（已授权）"
+    },
+    {
+      "id": "SRC-WIND-INFO",
+      "provider": "Wind 金融数据",
+      "tool": "mcp__plugin_wind_finance_wind_finance__get_fund_info",
+      "datasets": [
+        "申购赎回状态（开放/暂停/限购）",
+        "跟踪指数",
+        "基金档案"
+      ],
+      "unit": "枚举 / 文本",
+      "access": "WorkBuddy Wind Finance 插件（已授权）"
+    },
+    {
+      "id": "SRC-PUBLIC-REPORT",
+      "provider": "券商研究所 / 基金公司研究 / 权威财经媒体（公开转载与原文）",
+      "tool": "WebSearch + WebFetch",
+      "datasets": [
+        "研报观点、统计口径、数据日期、可核对数值"
+      ],
+      "unit": "亿元 / % / 倍",
+      "access": "公开网络",
+      "known_pitfalls": [
+        "媒体转载可能省略研报原始图表与统计附表，只保留正文数字",
+        "不同机构混用「净流入额」「净申购额」「资金净买入」「规模变化」四类口径",
+        "「全市场股票型/宽基ETF」「主要宽基ETF」「稳市资金净买入」的对象池互不相同"
+      ]
+    },
+    {
+      "id": "SRC-WIND-SCREEN",
+      "provider": "Wind 金融数据",
+      "tool": "mcp__plugin_wind_finance_wind_finance__search_funds",
+      "datasets": [
+        "按9个跟踪指数筛选全市场被动指数型ETF代码清单（不限规模）"
+      ],
+      "unit": "代码列表 / 上市基金规模_WIND计算",
+      "access": "WorkBuddy Wind Finance 插件（已授权）",
+      "known_pitfalls": [
+        "单次约100条静默截断，必须按9指数分筛（PITFALL-04）；「上市基金规模_WIND计算」存在亿元/百万元单位混合且非流通市值，仅用于枚举代码，存量一律以 get_fund_price_indicators 的流通市值为准（PITFALL-05）"
+      ]
+    },
+    {
+      "id": "SRC-SSE-CALENDAR",
+      "provider": "上海证券交易所（官方公告）",
+      "tool": "WebSearch + WebFetch 核验官网原文",
+      "datasets": [
+        "2026 年休市安排（上证公告〔2025〕45号，2025-12-22）",
+        "2027 年休市安排（上证函〔2026〕4229号，2026-12-23）"
+      ],
+      "unit": "日期区间 / 交易日判定",
+      "access": "公开网络",
+      "url": "https://www.sse.com.cn/disclosure/announcement/general/c/c_20261223_10841920.shtml",
+      "rule": "周一至周五且不在公告休市日期内为交易日；调休周末虽为法定工作日但股市休市；data/trading_calendar.json 覆盖 2026–2027，2028 年起闸门退出码 3 禁止猜测",
+      "known_pitfalls": [
+        "禁止凭「工作日本身」或「次年公告通常何时发布」的先验假设替代官网实时核验"
+      ]
+    }
+  ],
+  "field_map": [
+    {
+      "field": "universe[].w1/m1/m3/m6/y1",
+      "label": "近1周/1月/3月/半年/1年净申赎资金",
+      "source": "SRC-WIND-PERF",
+      "raw_field": "区间累计净流入额",
+      "rule": "仅请求区间累计字段（禁止与每日字段同请求以避免别名双计，PITFALL-01）；逐列读 columns[].unit 换算亿元（PITFALL-10）；Δ份额×NAV 抽检校验",
+      "unit": "亿元"
+    },
+    {
+      "field": "universe[].float_mv",
+      "label": "最新样本场内流通市值（存量规模主口径）",
+      "source": "SRC-WIND-QUOTE",
+      "raw_field": "流通市值",
+      "rule": "ETF 无限售/非流通股之分，一级申赎份额与二级份额同权流通，故流通市值=总市值=流通份额×收盘价（73只池实测 float_mv 与 shares×close 误差 0.0）；按跟踪指数归并求和，折算亿元；与资产净值（份额×NAV）仅差 0.045%",
+      "unit": "元→亿元"
+    },
+    {
+      "field": "universe[].dev",
+      "label": "收盘价/NAV偏离度",
+      "source": "SRC-WIND-QUOTE + SRC-WIND-PERF",
+      "raw_field": "收盘价、当日单位净值",
+      "rule": "(收盘价/当日单位净值−1)×100%，弃用快照贴水率字段",
+      "unit": "%"
+    },
+    {
+      "field": "universe[].amount",
+      "label": "单日成交额",
+      "source": "SRC-WIND-QUOTE",
+      "raw_field": "成交额",
+      "rule": "用于指数加权日换手强度 = Σ成交额/Σ流通市值",
+      "unit": "元"
+    },
+    {
+      "field": "a_share_extremes_10y",
+      "label": "A股十年升贴水极值",
+      "source": "SRC-WIND-PERF",
+      "raw_field": "2016–2026 升贴水率极值",
+      "rule": "与自算偏离抽验一致（159915 2024-10-08 +6.9833% vs +6.9831%；510300 2016-01-07 +4.2333% vs +4.2334%）",
+      "unit": "%"
+    },
+    {
+      "field": "cross_border[].max_dev/min_dev",
+      "label": "跨境QDII十年偏离区间",
+      "source": "SRC-WIND-PERF",
+      "raw_field": "区间升贴水率极值",
+      "rule": "单独成图，不参与A股均值",
+      "unit": "%"
+    },
+    {
+      "field": "quant_inputs.subscription_status",
+      "label": "一级申购赎回状态",
+      "source": "SRC-WIND-INFO",
+      "raw_field": "申购赎回状态",
+      "rule": "用于 Q5 供给约束分组判别",
+      "unit": "枚举"
+    },
+    {
+      "field": "quant_inputs.event_924",
+      "label": "「9·24」事件窗口日频序列",
+      "source": "SRC-WIND-KLINE + SRC-WIND-PERF",
+      "raw_field": "收盘价、单位净值、偏离度",
+      "rule": "以事件前2日均值作基准计算异常偏离 AAD 与 T+1 收敛率",
+      "unit": "% / pp"
+    },
+    {
+      "field": "scenarios",
+      "label": "十年高偏离历史场景",
+      "source": "SRC-WIND-PERF + 公开归因框架",
+      "raw_field": "极值日期与值 + 机制解释",
+      "rule": "机制归因属解释框架，非统计显著性检验；mechanism 字段归并六类",
+      "unit": "文本"
+    },
+    {
+      "field": "derived.aum（对照口径，不入主看板）",
+      "label": "资产净值 AUM = 流通份额 × 当日单位净值",
+      "source": "SRC-WIND-QUOTE + SRC-WIND-PERF",
+      "raw_field": "流通份额、当日单位净值（NAV）",
+      "rule": "与流通市值关系为 1/(1+偏离度)；73只池 AUM 合计 ¥16,424.03 亿 vs 流通市值 ¥16,431.43 亿（差 7.41 亿 / 0.045%）。用于与券商/基金公司「基金规模 AUM」对照及 P1-1 全市场总量参照列，须标注数据商、指标名与截止日；严禁直接取 Wind 快照「基金规模」（滞后报告期口径，PITFALL-05：510330 393.08 亿 vs 流通市值 971.12 亿 / 份额×NAV 971.19 亿）。跨境 QDII 6 只十年偏离极值 +46.89%~−8.50%，两口径不可互换，须并列或单独成图",
+      "unit": "元→亿元"
+    },
+    {
+      "field": "derived.market_reference_152 / derived.event_windows",
+      "label": "全市场9指数宽基参照（152只）与政策节点四阶段窗口",
+      "source": "SRC-WIND-PERF + SRC-WIND-QUOTE",
+      "raw_field": "search_funds 分9指数清单、流通市值、区间累计净流入额、每日净流入额",
+      "rule": "全市场参照＝73只≥10亿主池＋79只<10亿差集，与样本合计并行展示不混入；事件窗口按 data/event_windows.json 配置逐阶段单独请求区间累计（PITFALL-01），单日锚点用每日净流入额并过滤前后1日（PITFALL-07/08）；逐批读取 columns[].unit 换算（PITFALL-09）；11项锚点中6项A级、4项B级、1项D级，跨源>10%自动进待核查清单",
+      "unit": "只 / 亿元 / 亿元每交易日"
+    },
+    {
+      "field": "derived.market_reference_by_index / derived.market_reference_turnover",
+      "label": "全市场宽基按跟踪指数分组总量与头部成交额锚点",
+      "source": "SRC-WIND-PERF",
+      "raw_field": "指定交易日「每日净流入额」「成交额」（按 9 指数分组逐只取数）",
+      "rule": "按研报原文给出的分组总量（R06 科创50/沪深300/中证1000 与 R09 六只头部成交额）复算，逐只求和后对照；分组总量用于验证 Wind 主数据源与分组口径，不替代全市场宽基总量；MR08/MR09/MR11 为 A 级、MR10 为 B 级",
+      "unit": "亿元"
+    }
+  ],
+  "api_pitfalls": [
+    {
+      "id": "PITFALL-01",
+      "name": "Wind 别名双计陷阱（本轮回溯新发现）",
+      "symptom": "多代码同时请求「每日净流入额 + 区间累计净流入额」时，对存在 .OF 与交易所后缀双别名的 ETF，区间累计值变为真实值的 2 倍；逐日行中 .OF 与 .SH/.SZ 显示相同数值",
+      "evidence": "510300 12/14–12/18：双请求得区间累计 302.3324，逐日求和 1.4307+4.9388+4.251+27.8987+112.6469=151.1661，单独查区间累计 151.1662；560010 115.3063 vs 57.6532；159922 72.4859 vs 36.2429；而无 .OF 返回的 588080 均为 148.035",
+      "defense": "① 区间资金量只单独请求「区间累计净流入额」，不与「每日净流入额」合并请求；② 按 Wind 代码去重后逐日求和交叉验证；③ 与权威媒体同日同标的数值抽检"
+    },
+    {
+      "id": "PITFALL-02",
+      "name": "Wind 快照「贴水率」字段口径不一致（既有）",
+      "symptom": "510300 快照贴水率 −0.731%，而 (收盘价/NAV−1) 为 −0.055%",
+      "defense": "弃用快照贴水率，统一自算 (收盘价/当日单位净值−1)×100%；与十年极值抽验一致"
+    },
+    {
+      "id": "PITFALL-03",
+      "name": "跨数据商与跨口径不可直接混比",
+      "symptom": "上海证券报引 Choice 测算 510050 12/22–12/24 净流入 47.91 亿，Wind 逐日求和 34.0156 亿（差 −29.0%）；银河「净申购额」与 Wind「净流入额」在 159915 12/07 为 34.66 vs 34.8399（差 0.52%）",
+      "defense": "主源固定 Wind；Choice/银河等仅作交叉参考；跨源差异>10% 的条目列入待核查清单，不纳入核心结论"
+    },
+    {
+      "id": "PITFALL-04",
+      "defense": "按9个跟踪指数分别筛选后合并去重；单批 get_fund_price_indicators / get_fund_performance 实测10只代码稳定，严格串行防QPS",
+      "name": "Wind search_funds 单次返回截断（标的池扩容新发现）",
+      "symptom": "search_funds 单次返回上限约100条，全市场跨指数筛选会静默截断并漏掉头部ETF（如510300、159915未出现在100条内）"
+    },
+    {
+      "id": "PITFALL-05",
+      "defense": "入池阈值与右侧存量柱统一用「流通市值」；存量规模不引用「基金规模」字段",
+      "name": "「基金规模」与「流通市值」口径差（标的池扩容新发现）",
+      "symptom": "get_fund_price_indicators「基金规模」与「流通市值」不是同一口径，前者可能明显滞后（510330：393亿 vs 971亿）"
+    },
+    {
+      "id": "PITFALL-06",
+      "defense": "解析器同时兼容两种列名；仍坚持只单独请求区间累计字段（PITFALL-01）",
+      "name": "区间净流入列名变体（标的池扩容新发现）",
+      "symptom": "get_fund_performance 区间列名存在两种变体：「近一周净流入额」与「近一周的区间累计净流入额」"
+    },
+    {
+      "id": "PITFALL-07",
+      "name": "单日区间累计措辞歧义陷阱（本轮新池复算发现）",
+      "symptom": "对单日日期查询「X日的区间累计净流入额」时，Wind 返回并非当日净流入额而是另一滚动窗口累计值；同一标的 515330.SH 在 2026-11-26 得 -0.8956 亿，而「每日净流入额」为 0 亿",
+      "evidence": "510300.SH 2026-11-26：区间累计措辞 51.5329 亿 vs 每日净流入额 7.0802 亿；515330.SH：-0.8956 vs 0；而 2026-10-14~2026-12-15 的区间累计措辞与逐日求和一致（旧3只 2906.7006 亿 = 旧回溯值 2906.701）",
+      "defense": "跨多日区间用「区间累计净流入额」并核对逐日求和；单日研报回溯一律用「每日净流入额」并指定当日；对短窗口先做 1–2 只单只交叉验证再批量取数"
+    },
+    {
+      "id": "PITFALL-08",
+      "name": "单日每日净流入额返回前后1日（R01路径A新发现）",
+      "symptom": "查询 2026-11-20 的「每日净流入额」时，Wind 返回同一 ETF 的 11/19 与 11/20 两行，列名显式为「2026年11月20日前后1日的每日净流入额」；若不按日期列过滤会把两日相加（错得约 2×）",
+      "evidence": "510300.SH 11/19 75.1308 亿、11/20 145.8335 亿；按日期列仅取 11/20 后，18 只候选篮子合计 928.882 亿，与中信研报单日最大增持 934 亿仅差 −0.55%",
+      "defense": "单日逐日查询必须读取返回表中的日期列并严格按目标日期过滤；若列名含「前后1日」或返回行数>代码数，先按日期列去重再汇总，并用逐只 1–2 个标的交叉验证"
+    },
+    {
+      "id": "PITFALL-09",
+      "name": "Wind MCP 同一指标跨批单位漂移（亿元/百万元/元）",
+      "symptom": "get_fund_performance 返回「成交额」「每日净流入额」「区间累计净流入额」时，unit 字段在不同批次间会在「亿元 / 百万元 / 元」之间切换（如 12/22 成交额 B14 批返回亿元、其余 15 批返回百万元；12/24 中证1000 批返回亿元、其余返回百万元；12/7 中证A100 批返回元、其余返回百万元），若按固定单位汇总会产生 100× 量级错误",
+      "evidence": "510300.SH 12/22 在两批分别返回 19559.1919（百万元）与 195.5919（亿元），经 get_fund_kline 的 TURNOVER=19559191869 元交叉验证，均等于 195.5919 亿元；588080.SH 12/24 返回 7462.2407 百万元 = 74.6224 亿，与 R06 单只 75.06 亿差 −0.58%",
+      "defense": "每一批取数都必须读取 columns[].unit 并按「亿元×1 / 百万元÷100 / 元÷1e8」逐批换算成亿元后再求和；跨批汇总前用 1–2 只重叠标的与 get_fund_kline 交叉验证量级"
+    },
+    {
+      "id": "PITFALL-10",
+      "name": "Wind MCP 同一响应内跨列单位混用（元 / 万元 / 百万元 / 亿元）",
+      "symptom": "get_fund_performance 单次查询五档区间累计净流入额时，同一行不同列可使用不同单位：如 159215.SZ 批中近一周~近半年为「百万元」而近一年为「亿元」；510530.SH 批中近一周为「元」而其余四档为「百万元」；588150.SH 批中前三档为「百万元」而后两档为「亿元」；589980.SH 批中近一周为「万元」、近一月~近半年为「百万元」、近一年为「亿元」。列名还存在「近一周净流入额 / 近一周累计净流入额 / 近一周的累计净流入额」三变体。",
+      "evidence": "2026-12-26 门槛 10亿→1亿扩容新增 51 只（6 批串行）中，5 批出现同响应跨列单位混用；若按 PITFALL-09 的「逐批统一单位」处理会产生 100×~1e8× 量级错误。原始逐列单位底稿见 data/raw_refs/universe_1yi_added51_20261225.json。",
+      "defense": "必须按 columns[] 逐列读取 unit 再换算成亿元（元×1e-8 / 万元×1e-4 / 百万元×1e-2 / 亿元×1），不得按批次套用单一单位；列名兼容「区间累计净流入额 / 净流入额 / 的累计净流入额」三变体（PITFALL-06 扩展）。"
+    },
+    {
+      "id": "PITFALL-11",
+      "name": "Wind 存量份额截面滞后一天（2026-12-28 增量沙箱裁定）",
+      "symptom": "588060.SH 等 5 只流通市值差异，根因是 Wind 存量份额截面滞后一天，不是「流通份额 vs 总份额」口径差",
+      "evidence": "上交所官方 ETF 规模接口 COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L（STAT_DATE=2026-12-25，TOT_VOL 万份）与腾讯隐含份额 5/5 吻合（比值 0.99983～1.00035）；588060.SH 官方 216.0714 亿份 vs Wind 114.0714 亿份，差 102.0000 亿份，对应 12-25 单日净申购约 80.33 亿元，与存量 Wind w1=81.6755 亿元吻合",
+      "defense": "Wind 份额字段与交易所官方规模接口交叉核验；份额截面滞后标的以交易所官方 TOT_VOL 为基准核对，不据此调判定阈值"
+    },
+    {
+      "id": "PITFALL-12",
+      "name": "09:15 后腾讯行情切当日实时值（时间守卫）",
+      "symptom": "09:15 后腾讯 qt.gtimg.cn 行情切为当日实时值，若继续用于 T−1 截面会覆盖历史快照",
+      "defense": "腾讯行情仅 09:15 前用于 T−1 截面；09:15 后补跑统一走历史日 K 线取 T−1 收盘价，禁用腾讯实时快照"
+    },
+    {
+      "id": "PITFALL-13",
+      "name": "深交所规模接口需 txtDm 单查并指数退避重试",
+      "symptom": "深交所规模接口批量查询易失败/限流，需按 txtDm 逐个查询",
+      "defense": "深交所规模接口按 txtDm 单查，并指数退避重试 6 次；交易所接口 502 时指数退避"
+    },
+    {
+      "id": "PITFALL-14",
+      "name": "交易所不提供历史逐日单位净值（常量净值口径 B 级偏低根因）",
+      "symptom": "按「Δ交易所份额 × T−1 常量净值」复算 12-18～12-25 近一周 25 只，得 18A/7B/0C/0D；7 条 B 级方向一致但幅度系统性偏低",
+      "evidence": "根因是交易所历史份额序列不提供历史逐日单位净值，常量净值无法捕捉净值变动",
+      "defense": "改用历史日 K 线不复权逐日收盘价替代常量净值（PITFALL-16），消除主要偏差；不据此调判定阈值"
+    },
+    {
+      "id": "PITFALL-15",
+      "name": "深交所跨市场指数别名未归一漏核心标的",
+      "symptom": "深交所跨市场指数代码别名 399300→000300、399905→000905，未归一将漏掉 159919、159922、159925 等 7 只核心标的",
+      "defense": "标的池构建时先把深交所跨市场指数别名归一（399300→000300、399905→000905）再筛选；剔除 39 只增强/策略/主题 ETF"
+    },
+    {
+      "id": "PITFALL-16",
+      "name": "历史日 K 线三级来源切换解决 PITFALL-14 偏差",
+      "symptom": "回测需要逐日收盘价，但天勤缺快期账户、东财 push2his 部分 502、需标的级兜底",
+      "evidence": "三级切换：天勤（缺快期账户）→ 东财 push2his（12/25 成功，其余 502）→ 腾讯历史日 K 线 web.ifzq.gtimg.cn/appstock/app/kline/kline 标的级兜底（13/25）；回测公式 Σ((shares_t − shares_{t−1}) × close_t_kline) / 1e8，结果 25/25 完成，23A/2B/0C/0D；2 条 B 级 510500.SH +2.06%、588000.SH −2.02%，常量净值口径下 588000.SH −13.03% 仍待核查折算/分红或申赎确认时点",
+      "defense": "历史日 K 线用不复权逐日收盘价替代常量净值；来源按「天勤 → 东财 push2his → 腾讯历史日 K 线」三级降级切换，逐级记录来源与接口"
+    }
+  ],
+  "reports": [
+    {
+      "id": "R01",
+      "org": "中信证券",
+      "title": "从「托」底到「筑」底：积极稳市成效几何？",
+      "author": "张铭楷、裘翔",
+      "published": "2026-12-18",
+      "data_date": "2026-10-14~2026-12-15",
+      "scope": "18只主要宽基ETF / 稳市资金净买入",
+      "url": "https://finance.sina.com.cn/stock/marketresearch/2026-12-18/doc-inkepahu6144246.shtml"
+    },
+    {
+      "id": "R02",
+      "org": "东吴证券",
+      "title": "活跃资金情绪仍存——资金流跟踪系列（二十六）",
+      "author": "陈刚、蒋珺逸",
+      "published": "2026-12-23",
+      "data_date": "2026-12-14~2026-12-18",
+      "scope": "股票型ETF / 主要宽基ETF / 单只ETF",
+      "url": "https://finance.sina.cn/2026-12-23/detail-inkfamzm1198918.d.html"
+    },
+    {
+      "id": "R03",
+      "org": "中国证券报",
+      "title": "大资金持续增持宽基ETF 市场凝聚底部共识",
+      "author": "王鹤静",
+      "published": "2026-12-21",
+      "data_date": "2026-12-14~2026-12-18",
+      "scope": "Wind / 一周资金净流入前十ETF",
+      "url": "https://epaper.cs.com.cn/zgzqb/images/2026-12/21/J07/zqXB0721.pdf"
+    },
+    {
+      "id": "R04",
+      "org": "银河证券基金研究中心（中国基金报引）",
+      "title": "继续加仓！宽基ETF「吸金」超百亿元",
+      "author": "中国基金报",
+      "published": "2026-11-27",
+      "data_date": "2026-11-26",
+      "scope": "全市场1626只股票ETF（含跨境）/ 按跟踪指数净流入",
+      "url": "https://www.chnfund.com/article/AR100fa6ba-ab70-b33d-3a86-3a252d4388c0"
+    },
+    {
+      "id": "R05",
+      "org": "观点网 / 银河证券分类口径",
+      "title": "ETF资金净流入159.90亿元 华泰柏瑞沪深300ETF居首",
+      "author": "观点网",
+      "published": "2026-12-08",
+      "data_date": "2026-12-07",
+      "scope": "Wind 净流入额 / 银河分类口径净申购额",
+      "url": "https://finance.sina.com.cn/stock/estate/integration/2026-12-08/doc-inkcktpw2894324.shtml.md"
+    },
+    {
+      "id": "R06",
+      "org": "中国基金报",
+      "title": "12月24日ETF净流入超70亿，宽基ETF吸金83.77亿",
+      "author": "王思文",
+      "published": "2026-12-25",
+      "data_date": "2026-12-24",
+      "scope": "Wind / 全市场1662只股票ETF / 头部公募单只",
+      "url": "https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20261225142640950e2dc2"
+    },
+    {
+      "id": "R07",
+      "org": "上海证券报",
+      "title": "534亿元，进场抄底",
+      "author": "赵明超",
+      "published": "2026-12-24",
+      "data_date": "2026-12-22~2026-12-24",
+      "scope": "Choice 测算 / 股票型ETF与单只",
+      "url": "https://www.cnstock.com/commonDetail/847204"
+    },
+    {
+      "id": "R08",
+      "org": "国际金融报",
+      "title": "宽基ETF放量，资金在押注什么？",
+      "author": "夏悦超",
+      "published": "2026-12-26",
+      "data_date": "2026-12-01~2026-12-24",
+      "scope": "本月以来单只净流入超百亿",
+      "url": "https://news.qq.com/rain/a/20261226A001FD00"
+    },
+    {
+      "id": "R09",
+      "org": "财联社 / 央视网",
+      "title": "稳市资金托底力度有多大？宽基ETF放量50%，连续14天净流入",
+      "author": "财联社",
+      "published": "2026-12-23",
+      "data_date": "2026-12-01~2026-12-22 及 11月/9月28日以来",
+      "scope": "Wind / 全市场宽基ETF",
+      "url": "https://finance.cctv.cn/2026/12/23/ARTIJimEnFDDLEwyqiZnHsHB261223.shtml"
+    },
+    {
+      "id": "R10",
+      "org": "第一财经",
+      "title": "主力资金净流出、ETF持续吸筹，A股资金分化释放何种信号",
+      "author": "第一财经",
+      "published": "2026-12-24",
+      "data_date": "2026-12-22~2026-12-24",
+      "scope": "Wind / 股票型ETF与沪深300ETF",
+      "url": "https://www.yicai.com/news/103505892.html"
+    },
+    {
+      "id": "R11",
+      "org": "银河证券沈阳兴华北街营业部（投教）",
+      "title": "宽基ETF持续净申购，资金流向的数据梳理",
+      "author": "李志怀",
+      "published": "2026-12 下旬",
+      "data_date": "2026-12-15/16",
+      "scope": "公开报道约数整理（非研究所口径）",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzk3NTU4MDMzMQ==&mid=2247485793&idx=1&sn=2512ad2cff97b767596d3fc30975d818"
+    }
+  ],
+  "universe_rule": {
+    "threshold": "最新流通市值 ≥ 1亿元",
+    "index_scope": [
+      "上证50",
+      "沪深300",
+      "中证A500",
+      "中证500",
+      "中证1000",
+      "中证2000",
+      "创业板指",
+      "科创50",
+      "科创100"
+    ],
+    "excluded": "增强策略ETF（5只）及 .OF 非交易所代码 589573.OF",
+    "source": "Wind Finance MCP: search_funds（按9指数分筛全量被动ETF，不限规模，PITFALL-04）→ get_fund_price_indicators（逐列读 columns[].unit 归一化后以流通市值≥1亿最终确认，PITFALL-05/09/10）",
+    "refreshed_at": "2026-12-26 15:30",
+    "count": 124,
+    "count_before": 73,
+    "added_count": 51,
+    "added_float_mv_yi": 215.8966,
+    "core_layer": {
+      "threshold": "最新流通市值 ≥ 10亿元",
+      "count": 73,
+      "purpose": "保留为研报复现与 P1-1/P1-2 历史对照层；历史回溯记录按当时样本池如实保留，不篡改"
+    },
+    "note": "Wind search_funds 单次约100条静默截断，必须按9指数分筛；price_indicators「基金规模」与「流通市值」口径差（PITFALL-05）；本轮实测 51 只新增标的 51/51 全字段完整，流通市值与全市场枚举误差<1元；get_fund_performance 同一响应内跨列单位混用元/万元/百万元/亿元（PITFALL-10），必须逐列读 columns[].unit。"
+  },
+  "valuation_basis": {
+    "primary": "最新场内流通市值 = 流通份额 × 收盘价",
+    "primary_note": "ETF 无限售/非流通股，一级申赎份额与二级份额同权流通，故流通市值＝总市值（124 只池实测 float_mv 与 shares×close 误差 0.0）",
+    "control": "资产净值 AUM = 流通份额 × 当日单位净值（NAV）",
+    "gap_pct": 0.046,
+    "gap_yi": 7.5937,
+    "primary_total_yi": 16647.3303,
+    "control_total_yi": 16639.7366,
+    "rejected": "Wind 快照「基金规模」为滞后报告期口径（PITFALL-05：510330 393.08 亿 vs 流通市值 971.12 亿，份额×NAV 971.19 亿），不得作存量规模",
+    "cross_border_caveat": "跨境 QDII 6 只十年偏离极值 +46.89% 至 −8.50%，两口径不可互换，单独成图",
+    "p1_anchor": "与券商/基金公司「基金规模 AUM」对照（P1-1 全市场总量参照列）时用 AUM 口径并标注数据商、指标名与截止日",
+    "core_layer_anchor": "≥10亿元核心层 73 只：流通市值 ¥16,431.43 亿 vs AUM ¥16,424.03 亿，差 7.41 亿 / 0.045%（历史研报复现口径保留）"
+  },
+  "contract": {
+    "exchange_shares_primary_v1": {
+      "role": "复现校验主源 + Wind 不可用时的降级通道（与 D-006 Wind 主源不冲突）",
+      "established_at": "2026-12-28",
+      "rules": [
+        "沪深交易所历史份额序列为复现校验主源",
+        "腾讯 qt.gtimg.cn 仅在 09:15 前用于 T−1 截面（PITFALL-12）",
+        "东财退出当日截面",
+        "Wind 历史落盘值仅作对照基线"
+      ],
+      "cross_check": "31 只交易所官方份额 vs 腾讯隐含份额，最大绝对差 79 份（159361.SZ），31/31 一致"
+    }
+  },
+  "reliable_data_sources": [
+    "交易所官网",
+    "万得（Wind）",
+    "东方财富",
+    "同花顺",
+    "腾讯行情",
+    "Tushare",
+    "Rice Quant 米宽",
+    "天勤"
+  ],
+  "data_source_switch_discipline": "按字段级优先级切换；串行、每批 ≤10 只；交易所 502 指数退避 6 次；跨源差异 >10% 列待核查、不纳入核心结论、不调阈值凑一致；切换前后完整记录「源 → 接口 → 原始字段 → 数据日期 → 取数时间 → 计算规则 → 单位」",
+  "ds_tianqin": {
+    "authorization_state": "DEFERRED",
+    "decision": "用户指示暂缓执行、仅作备选数据源；2026-12-28 实测：免费账户可登录、可取期货行情，但无 ETF/股票行情权限（需付费购买），ETF 数据源免费方案不可行，维持暂缓",
+    "known_username": "qCloud",
+    "credential_policy": "不索取、不保存密码，不在对话或项目文件存放凭据；后续启用须经环境变量 / 权限 600 凭据文件 / 用户本机运行三种安全通道，并确认 ETF 证券行情权限",
+    "code_adaptation": "TQ_USER/TQ_PASSWORD、adj_type=None、wait_update(deadline=) 已保留，默认不主动认证",
+    "connectivity_verification": {
+      "date": "2026-12-28",
+      "login": "成功（凭据经 /workspace/tq_auth.txt，权限 600，用户自填）",
+      "network": "已建立 wss://free-api.shinnytech.com/t/nfmd/front/mobile",
+      "futures_md": "可用：KQ.m@SHFE.rb 螺纹主连，最新价 2955，行情时间 2026-12-28 22:59:59",
+      "etf_md": "不可用：SSE.510050 报「您的账户不支持查看…需要购买」，升级页 https://www.shinnytech.com/tqsdk-buy/",
+      "conclusion": "免费账户仅含期货行情，股票/ETF 行情需付费；天勤作 ETF 观察台数据源需先购买股票行情权限"
+    }
+  }
+}
