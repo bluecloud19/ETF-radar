@@ -114,9 +114,9 @@
       "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
     },
     "automations": {
-      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-027 当前实际执行主源 exchange_shares_primary_v1 / 17 项 PITFALL 待同步 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
-      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-025 账号级运行态回写）",
-      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-025 账号级运行态回写）"
+      "18871183": "每 A 股交易日 08:55 主报（D-027 17 项 PITFALL 与 exchange_shares_primary_v1 当前实际执行主源已同步 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
+      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-027 17 项 PITFALL 与当前实际执行主源已同步 + D-025 账号级运行态回写）",
+      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-027 17 项 PITFALL 与当前实际执行主源已同步 + D-025 账号级运行态回写）"
     },
     "automation_result_paths_policy": {
       "readability": "automation_get.resultPaths 返回 /task/<runtime_id> 字符串属账号级元数据线索；runtime 每次触发独立，本会话 /task 不存在，文件系统不互通，不可据此读取运行日志或断言成功/失败",

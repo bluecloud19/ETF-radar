@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T17:40:03+08:00",
+  "generated_at": "2026-12-29T20:11:47+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,9 +9,9 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "16b4f077b021b72de52e0ede84543bcb29b86aa1fd9111fbf03e8d999e9fbb3f",
-      "bytes": 41298,
-      "mtime": "2026-12-29 17:38:25",
+      "sha256": "6691287c972561c02b6bd0ccb0e49fb1f93482af3d3310e4debdafe8536154ed",
+      "bytes": 41526,
+      "mtime": "2026-12-29 20:11:45",
       "note": "最新决策 D-024"
     },
     {
@@ -25,16 +25,16 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "ead4e33d8191df4ed2186c0711d79e791df48c5549d7dad1b3066ac4b494ba5c",
-      "bytes": 8509,
-      "mtime": "2026-12-29 17:39:03"
+      "sha256": "57b40369db14822ce1c8114fb8207c481f7a98a92c377b9193060d1f30facdb3",
+      "bytes": 8761,
+      "mtime": "2026-12-29 20:11:45"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
-      "sha256": "2475b574f49bfbdcdd83d5b6957ed281c98ba5937d0a4230fc445d86c44039c5",
-      "bytes": 6797,
-      "mtime": "2026-12-29 17:39:03"
+      "sha256": "07394d45ae638dd7b2643bcda325bd3213a715d74051ddeba02305dc81b5a446",
+      "bytes": 6895,
+      "mtime": "2026-12-29 20:11:45"
     },
     {
       "path": "requirements.lock",
@@ -63,9 +63,9 @@
     {
       "path": "etf-watch/未解决问题总账.md",
       "role": "总账",
-      "sha256": "13403af8778ffde04eb2e26a6bb16ad13100f92a0133c39d09cfe110ff17b21d",
-      "bytes": 34877,
-      "mtime": "2026-12-29 17:39:32",
+      "sha256": "ab33a70bc38d01e42a9cec8eee63305af9ffd75833522cc2bf668b3b08a6f49c",
+      "bytes": 34941,
+      "mtime": "2026-12-29 20:11:45",
       "note": "A29/B13/C1/D9 主汇总"
     },
     {
