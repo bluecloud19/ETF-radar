@@ -24,6 +24,8 @@
     "trading_calendar_source": "SRC-SSE-CALENDAR（上证函〔2026〕4229号，2026-12-23 发布）",
     "threshold_updated_at": "2026-12-26 15:30",
     "threshold_change": "10亿元/73只 → 1亿元/124只（+51只，+¥215.90亿存量）；保留≥10亿元核心层73只作为研报复现对照层",
+    "current_primary_provider_d028": "RQData TRIAL / ricequant_daily_primary_v1（D-028，2026-12-29 升为当前实际执行主源；上方 primary_provider=Wind Finance MCP 为 12-26 历史回溯复算底稿口径，保留留痕）",
+    "pitfalls_count": 18,
     "items": 43,
     "counts": {
       "A 一致": 29,

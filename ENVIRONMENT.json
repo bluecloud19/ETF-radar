@@ -70,21 +70,25 @@
       "openpyxl"
     ],
     "on_demand_candidates": {
-      "tqsdk": "天勤：免费账户可取期货行情，SSE.510050 ETF 行情需付费；D-020 维持 DEFERRED；仅授权后按需安装",
+      "tqsdk": "天勤：免费账户可取期货行情，SSE.510050 ETF 行情需付费；D-028 暂定备选、维持 DEFERRED；购权后按 5.2 影子契约重新评估",
       "rqalpha": "米筐回测框架：账号/套餐未提供，暂不安装",
-      "ricequant": "米筐数据 SDK：独立 venv 安装 rqsdk 1.8.3 / rqdatac 3.8.5（未动主线 Python 环境），TRIAL license 已激活（1 GiB 流量、剩 20 天）；已只读完成 124/124 份额与不复权收盘价影子探针，未改主产物、未升主源"
+      "ricequant": "米筐数据 SDK：独立 venv 安装 rqsdk 1.8.3 / rqdatac 3.8.5（未动主线 Python 环境），TRIAL license 已激活（1 GiB 流量、剩 19 天）；D-028 升为当前实际执行主源 ricequant_daily_primary_v1"
     },
     "ricequant_probe_20261229": {
       "venv_path": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1daa-328769455000/rq-venv（会话级，新会话须重建）",
       "installed": "rqsdk 1.8.3 + rqdatac 3.8.5（清华源，未装系统 Python）",
       "service_port": "rqdatad-pro.ricequant.com:16011 REACHABLE 0.03s",
-      "license_state": "TRIAL_ACTIVE（2026-12-29 用户上传 344 字节许可证 .txt，完整文件即 license key，URI 形式为 tcp://license:<完整文件>@rqdatad-pro.ricequant.com:16011；配额 license_type=TRIAL、bytes_limit=1073741824、remaining_days=20、已用约 34 MB）",
-      "mounted_skills": ["ricequant", "rqdata-python"],
+      "license_state": "TRIAL_ACTIVE（2026-12-29 用户上传 344 字节许可证 .txt，完整文件即 license key，URI 形式为 tcp://license:<完整文件>@rqdatad-pro.ricequant.com:16011；配额 license_type=TRIAL、bytes_limit=1073741824、remaining_days=19、已用约 34 MB）",
+      "mounted_skills": [
+        "ricequant",
+        "rqdata-python"
+      ],
       "credential_channel": "用户将许可证串存为非空 .txt 上传至 /root/uploads，仅在单次进程内读入内存变量构造 URI，不打印、不写 /workspace、不进 Git",
       "shadow_probe": "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json：124/124 份额与不复权收盘价覆盖；流通市值合计 16947.9623 亿 vs 主报 16952.1 亿（−4.1377 亿，A）；近1周 803.595 亿 vs 803.9 亿（−0.305 亿，A）；近3月 9457.4426 亿 vs 9543.4 亿（−85.9574 亿，−0.90%，B）；m6 可算 123/124、y1 可算 120/124；PITFALL-18 二次确认（510300.SH size 2719.7831 亿 vs 自算 2715.6115 亿）",
       "e1_e6_three_way": "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json：E1 6/6 A、E2 4/4 A、E3 3/3 A 复现 Wind 逐日并闭合 T43 −29% 为 Choice 跨数据商差、E4 单日过滤与研报/Wind 均 A、E5 588060.SH 与交易所官方 216.0714 亿份 A 且 159915.SZ 增量 25.03 亿份确证 PITFALL-17、E6 核心层 73 只逐日净值 68A/5B 而常量净值 52A/21B 定量复现 PITFALL-14",
-      "next_verification": "E1–E6 三方对照已完成，待用户裁决是否起草 D-028 起候选主源升级并同步三条自动化 prompt；不得在主源裁决前覆盖主产物",
-      "main_artifacts_untouched": true
+      "next_verification": "下一交易日 08:55 主报 / 09:05 复检实跑验收自动化 runtime 的米筐 venv 与凭据注入；TRIAL 约 2027-01-17 到期前须续期或回退 exchange_shares_primary_v1 并标 PARTIAL",
+      "main_artifacts_untouched": true,
+      "decision_d028": "CURRENT_PRIMARY_D028：ricequant_daily_primary_v1 升为当前实际执行主源；exchange_shares_primary_v1 降为核验/降级通道，Wind MCP 备用源之一，天勤暂定备选/DEFERRED；PITFALL-18 正式并入 18 项 api_pitfalls"
     },
     "restore_cmd": "sudo pip3 install -r /workspace/requirements.lock  # 仅当 preflight 报核心依赖缺失时执行"
   },
@@ -99,10 +103,10 @@
       "TqSdk 天勤"
     ],
     "check_cmd": "python3 /workspace/scripts/preflight.py --json",
-    "policy": "连接器按会话挂载；Wind D-027 标注区块文档 BLOCKED_NO_ACCOUNT，但 2026-12-29 晚间 Wind MCP 重新挂载并只读取数成功（124/124 m6/y1 + 560430.SH m3 影子补齐），按用户指示暂作备用源之一，D-027 主源契约未撤销、D-028 待裁决；D-006 保留为契约目标，现行主源仍为 exchange_shares_primary_v1；米筐/天勤按 D-027 决定⑥与 5.2 影子运行契约按需恢复；不得在无连接器时编造取数结果",
+    "policy": "连接器按会话挂载；D-028 现行主源为米筐 RQData（ricequant_daily_primary_v1，独立 venv + 用户上传 TRIAL license 单次进程读入，剩 19 天）；D-027 exchange_shares_primary_v1 降为核验/降级通道，Wind MCP 备用源之一（PITFALL-18 自算口径）、D-006 契约目标仍标 BLOCKED_NO_ACCOUNT；天勤暂定备选/DEFERRED，D-029 起评估正式升级；不得在无连接器时编造取数结果",
     "session_updates_20261229": {
       "wind_finance": "本会话已挂载并只读取数成功，影子证据落 etf-watch/data/raw_shadow/wind/（未改主产物、未升主源）；候选 PITFALL-18：Wind 上交所流通市值按 份额×单位净值、深交所按 份额×收盘价，须一律自算 份额×收盘价",
-      "ricequant": "ricequant / rqdata-python skill 已挂载，独立 venv + SDK + TRIAL license 已通，124/124 只读影子探针与 E1–E6 三方对照均落 etf-watch/data/raw_shadow/ricequant/；PITFALL-18 二次确认、E3 T43 −29% 归因闭合、E6 定量复现 PITFALL-14；D-028 主源裁决待定"
+      "ricequant": "ricequant / rqdata-python skill 已挂载，独立 venv + SDK + TRIAL license 已通，124/124 影子探针与 E1–E6 三方对照均落 etf-watch/data/raw_shadow/ricequant/；D-028 升为当前实际执行主源，PITFALL-18 正式并入 18 项 api_pitfalls，三条自动化待同步"
     }
   },
   "credentials": {
@@ -116,7 +120,7 @@
       "/root/.codebuddy/.tq_auth",
       "/workspace/tq_auth.txt"
     ],
-    "status_this_session": "天勤凭据不存在（会话级隔离，历史存在不代表本会话存在）；GitHub 单仓 Fine-grained PAT 与米筐 TRIAL license 均由用户上传并在单次进程中读取，未落盘；米筐 TRIAL 剩 20 天",
+    "status_this_session": "天勤凭据不存在（会话级隔离，历史存在不代表本会话存在）；GitHub 单仓 Fine-grained PAT 与米筐 TRIAL license 均由用户上传并在单次进程中读取，未落盘；米筐 TRIAL 剩 19 天",
     "cloud_git_push": {
       "verified_at": "2026-12-29",
       "mechanism": "账号级 GitHub OAuth 连接器无私有仓库权限；用户上传单仓 Fine-grained PAT（仅 bluecloud19/ETF-radar、仅 Contents: Read and write、90 天），沙箱单次进程内读入 GH_TOKEN，以显式 URL git push 推送，不改 origin、不落明文、输出脱敏",
@@ -139,9 +143,9 @@
       "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
     },
     "automations": {
-      "18871183": "每 A 股交易日 08:55 主报（D-027 17 项 PITFALL 与 exchange_shares_primary_v1 当前实际执行主源已同步 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
-      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-027 17 项 PITFALL 与当前实际执行主源已同步 + D-025 账号级运行态回写）",
-      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-027 17 项 PITFALL 与当前实际执行主源已同步 + D-025 账号级运行态回写）"
+      "18871183": "每 A 股交易日 08:55 主报（D-028 18 项 PITFALL 与 ricequant_daily_primary_v1 当前实际执行主源 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
+      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-028 18 项 PITFALL 与当前实际执行主源 + D-025 账号级运行态回写）",
+      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-028 18 项 PITFALL 与当前实际执行主源 + D-025 账号级运行态回写）"
     },
     "automation_result_paths_policy": {
       "readability": "automation_get.resultPaths 返回 /task/<runtime_id> 字符串属账号级元数据线索；runtime 每次触发独立，本会话 /task 不存在，文件系统不互通，不可据此读取运行日志或断言成功/失败",

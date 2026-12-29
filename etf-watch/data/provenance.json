@@ -23,7 +23,9 @@
     ],
     "trading_calendar_source": "SRC-SSE-CALENDAR（上证函〔2026〕4229号，2026-12-23 发布）",
     "threshold_updated_at": "2026-12-26 15:30",
-    "threshold_change": "10亿元/73只 → 1亿元/124只（+51只，+¥215.90亿存量）；保留≥10亿元核心层73只作为研报复现对照层"
+    "threshold_change": "10亿元/73只 → 1亿元/124只（+51只，+¥215.90亿存量）；保留≥10亿元核心层73只作为研报复现对照层",
+    "current_primary_provider_d028": "RQData TRIAL / ricequant_daily_primary_v1（D-028，2026-12-29 升为当前实际执行主源；上方 primary_provider=Wind Finance MCP 为 12-26 历史回溯复算底稿口径，保留留痕）",
+    "pitfalls_count": 18
   },
   "sources": [
     {
@@ -339,6 +341,17 @@
       "symptom": "2026-12-29 主报发现 27 只深交所标的腾讯 f[72] 份额较交易所官方份额滞后一交易日（159915.SZ 差 25.03 亿份，与 Wind 12-28 单日净申购 +25.03 亿份/+55.35 亿元吻合）",
       "defense": "禁用腾讯 f[72] 作份额来源；份额以沪深交易所官方 TOT_VOL 为准，腾讯仅用于 09:15 前 T−1 价格/净值截面；单日净流入复算与 Wind 精确一致（159922.SZ 68.94 vs 69.05、159915.SZ 55.31 vs 55.35，A 级）",
       "evidence": "12-29 08:55 主报执行汇报与 appendix_provenance.md；D-026 背景、D-027 决定③"
+    },
+    {
+      "id": "PITFALL-18",
+      "name": "Wind/米筐源端「流通市值」与米筐 size 字段按份额×单位净值计算，须一律自算份额×不复权收盘价",
+      "symptom": "2026-12-29 Wind 影子探针实测上交所标的流通市值字段按 份额×单位净值、深交所按 份额×收盘价；米筐 get_daily_units.size 同为期末总净资产值（份额×单位净值），510300.SH 两源均报 2719.7831 亿 vs 现行契约自算 份额×收盘价 2715.6115 亿，差 +4.1716 亿",
+      "defense": "D-028 米筐主源一律禁用 size / 源端流通市值字段作存量流通市值；统一按 units×不复权收盘价/1e8 自算（size 仅用于推导单位净值 nav=size/units）；Wind 备用源同样适用；与 D-027 前现行主源口径保持一致",
+      "evidence": [
+        "etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json",
+        "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json",
+        "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json"
+      ]
     }
   ],
   "reports": [
@@ -516,7 +529,7 @@
     "Rice Quant 米宽",
     "天勤"
   ],
-  "data_source_switch_discipline": "按字段级优先级切换；串行、每批 ≤10 只；交易所 502 指数退避 6 次；跨源差异 >10% 列待核查、不纳入核心结论、不调阈值凑一致；切换前后完整记录「源 → 接口 → 原始字段 → 数据日期 → 取数时间 → 计算规则 → 单位」",
+  "data_source_switch_discipline": "D-028 现行主源 ricequant_daily_primary_v1（米筐 RQData）；不可用时按独立通道启用 exchange_shares_primary_v1 核验/降级源、Wind MCP 备用源之一（两者均禁 size/上交所流通市值字段作流通市值，一律自算份额×收盘价，见 PITFALL-18），严禁并行静默混采；串行、每批 ≤10 只；交易所 502 指数退避 6 次；跨源差异 >10% 列待核查、不纳入核心结论、不调阈值凑一致；切换前后完整记录「源 → 接口 → 原始字段 → 数据日期 → 取数时间 → 计算规则 → 单位」",
   "ds_tianqin": {
     "authorization_state": "DEFERRED",
     "decision": "用户指示暂缓执行、仅作备选数据源；2026-12-28 实测：免费账户可登录、可取期货行情，但无 ETF/股票行情权限（需付费购买），ETF 数据源免费方案不可行，维持暂缓",
@@ -533,10 +546,13 @@
     }
   },
   "ds_ricequant": {
-    "authorization_state": "TRIAL_ACTIVE",
-    "decision": "仅预留候选主源执行空间；依 D-027 决定⑥与 5.2 影子运行契约推进，正式升级须经 D-028 起新决策，不覆盖主产物、不改现行主源",
+    "authorization_state": "CURRENT_PRIMARY_D028（TRIAL_ACTIVE，配额 1 GiB / 剩 19 天，约 2027-01-17 到期）",
+    "decision": "D-028 升为当前实际执行主源 ricequant_daily_primary_v1；D-027 的 exchange_shares_primary_v1 降为核验/降级通道（仅在米筐不可用时独立启用并记录原因），Wind MCP 备用源之一，天勤暂定备选/DEFERRED；不覆盖历史锚点口径与 A29/B13/C1/D9 主汇总",
     "probe_date": "2026-12-29",
-    "mounted_skills": ["ricequant", "rqdata-python"],
+    "mounted_skills": [
+      "ricequant",
+      "rqdata-python"
+    ],
     "venv": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1daa-328769455000/rq-venv（会话级）",
     "sdk_installed": "rqsdk 1.8.3 + rqdatac 3.8.5（隔离 venv，未动主线 Python 环境）",
     "service_port": "rqdatad-pro.ricequant.com:16011 REACHABLE 0.03s",
@@ -552,16 +568,27 @@
     "code_map": ".SH -> .XSHG, .SZ -> .XSHE",
     "shadow_evidence": "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json（124/124 份额与不复权收盘价；流通市值 16947.9623 vs 主报 16952.1 亿 A、近1周 803.595 vs 803.9 亿 A、近3月 9457.4426 vs 9543.4 亿 B/−0.90%；m6 可算 123/124、y1 可算 120/124；560430.SH 份额始于 2026-12-15，m3 为空属上市不足而非数据源缺陷）",
     "e1_e6_three_way": "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json（5.2 影子契约三方对照证据：E1 单只 6/6 A、E2 别名双计 4/4 A 且对 2× 陷阱免疫、E3 逐日独立复现 Wind 3/3 A 并定位 T43 −29.0% 属 Choice 跨数据商口径差、E4 单日过滤 927.8923 vs 934/928.882 均 A 且未过滤高估 +54.1%、E5 588060.SH 12-25 份额与交易所官方 216.0714 亿份 A 且 159915.SZ 12-28 增量 25.03 亿份确证 PITFALL-17、E6 核心层 73 只逐日净值 vs Wind w1 68A/5B 而常量净值 52A/21B 定量复现 PITFALL-14）",
-    "next_verification": "E1–E6 已完成，待用户裁决是否起草 D-028 起候选主源升级；TRIAL 剩 20 天须关注配额与续期；天勤股票/ETF 行情权限待用户确认"
+    "next_verification": "下一交易日 08:55 主报 / 09:05 复检实跑验收三条自动化 runtime 的米筐 venv 与凭据注入；TRIAL 约 2027-01-17 到期前须续期或回退 exchange_shares_primary_v1 并标 PARTIAL",
+    "primary_formula": {
+      "code_map": ".SH→.XSHG, .SZ→.XSHE",
+      "unit_net_value": "nav = size / units",
+      "float_mv_yi": "units × close(adjust_type=none) / 1e8（PITFALL-18 禁用 size 作流通市值）",
+      "interval_flow_yi": "Σ_{t∈(a,b]} Δunits_t × nav_t / 1e8（a 为区间前一交易日）",
+      "deviation_pct": "(close / nav − 1) × 100%",
+      "weekly_pool": "all_instruments(type=ETF) 按 underlying_name 筛9指数 + 剔除增强策略/.OF + get_daily_units/get_price 自算流通市值 ≥1亿；core_layer_codes=≥10亿73只"
+    }
   },
   "candidate_pitfalls": [
     {
       "id": "PITFALL-18",
       "name": "Wind 沪深流通市值计算口径不一致，须一律自算 份额×收盘价",
-      "status": "CONFIRMED_BY_WIND_AND_RICEQUANT_PROBE（未并入现行 17 项 api_pitfalls，待 D-028 裁决）",
+      "status": "MERGED_INTO_API_PITFALLS_18（D-028 决定③正式并入现行 18 项 api_pitfalls）",
       "symptom": "2026-12-29 Wind 影子探针实测上交所标的流通市值字段按 份额×单位净值、深交所按 份额×收盘价；米筐 get_daily_units.size 同为期末总净资产值（份额×单位净值），510300.SH 两源均报 2719.7831 亿 vs 现行契约自算 份额×收盘价 2715.6115 亿，差 +4.1716 亿",
-      "defense": "若采信 Wind 或米筐作备用/候选源，一律禁用其 size/流通市值字段，统一按 份额×不复权收盘价 自算；与 D-027 现行主源口径保持一致",
-      "evidence": ["etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json", "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json"]
+      "defense": "已固化至 api_pitfalls PITFALL-18 与三条自动化 prompt；米筐主源仅用 size 推导 nav=size/units，流通市值一律 units×收盘价 自算",
+      "evidence": [
+        "etf-watch/data/raw_shadow/wind/wind_capability_probe_20261228.json",
+        "etf-watch/data/raw_shadow/ricequant/ricequant_probe_20261228.json"
+      ]
     }
   ]
 }

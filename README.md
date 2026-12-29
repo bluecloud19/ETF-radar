@@ -8,7 +8,7 @@
 | 事实类型 | 唯一权威位置 | 说明 |
 |---|---|---|
 | 当前进度 / 待办 | **任务清单（TaskList）** | 三层：ETF 观察台 / Statistical Thinking / 跨项目治理 |
-| 关键决策 / 更正 | **`/workspace/DECISIONS.md`** | 跨项目 ADR 决策日志（D-001～D-027；D-027 裁决 Wind 无账号长期阻塞、`exchange_shares_primary_v1` 升为当前实际执行主源、17 项 PITFALL 合并） |
+| 关键决策 / 更正 | **`/workspace/DECISIONS.md`** | 跨项目 ADR 决策日志（D-001～D-028；D-027 裁决 Wind 无账号长期阻塞与 17 项 PITFALL 合并，D-028 裁决米筐 `ricequant_daily_primary_v1` 升为当前实际执行主源、18 项 PITFALL 合并、天勤暂定备选） |
 | 跨会话续接契约 | `HANDOFF.json`、`ENVIRONMENT.json`、`ARTIFACTS.json`、`requirements.lock` | 五层契约（D-024）：进度/环境/产物哈希/依赖锁；开工先跑 `scripts/preflight.py` |
 | 账号级运行态真相 | 资料库《ETF观察台_运行态_最新.md》（`pRLuADbxt9NuROYwKNVzLF`） | D-025 设计 / D-026 实证：自动回写未生效，当前由路径 A 人工回写兜底；`resultPaths` 仅元数据线索，会话级 `NOT_RUN` 不代表账号级未运行；12-29 主报 PARTIAL + 复检 STILL_INCOMPLETE，两 runtime 工作区分叉 |
 | 操作硬规则 | **`/workspace/AGENT.md`** | 跨项目纪律（SSOT / 一致性扫描 / 术语 / 新会话环境核验，七条） |
@@ -29,7 +29,7 @@
 | **派生物（可重建）** | `index.html`、`daily_report.md`、`weekly/*.md` | 由脚本重跑生成 |
 | | `FIG2_双柱图预览.png`、`搜索方式反思_汇报一页.html` | 一次性产物 |
 | **脚本** | `render.py`、`quant_checks.py`、`provenance_check.py`、`completeness_check.py`、`refresh_references.py`、`trading_calendar.py`、`weekly_review.py` | 工具，唯一入口 `render.py` |
-| **环境与试验清单** | `新会话环境核验与接口恢复清单.md`、`数据源稳定性试验方案.md`、`跨会话续接工程框架_调研与方案.md` | 开工第 -1 步（D-023）、候选主源评估（任务 #5/#6，D-027 已裁决现行主源、候选升级 D-028 起）与五层框架调研（D-024） |
+| **环境与试验清单** | `新会话环境核验与接口恢复清单.md`、`数据源稳定性试验方案.md`、`跨会话续接工程框架_调研与方案.md` | 开工第 -1 步（D-023）、数据源稳定性试验（任务 #5 已完成 E1–E6、D-028 裁决米筐升现行主源；天勤暂定备选、后续升级 D-029 起）与五层框架调研（D-024） |
 | **续接门禁脚本** | `/workspace/scripts/preflight.py`、`check_consistency.py`、`refresh_artifacts.py`、`pack_handoff.sh`、`push_remote.sh` | D-024/D-025：开工只读门禁、编辑后一致性扫描、产物哈希刷新、交接打包、远端 Git 推送（私有远端 `github.com/bluecloud19/ETF-radar` 已由用户本机首推至 `98b4987`，云端沙箱凭用户上传单仓 90 天 Fine-grained PAT 单次进程直推至 `725389e`；runtime clone 与 B3 仍待验） |
 
 ## 三、Statistical Thinking（`/workspace/statistical-thinking/`）

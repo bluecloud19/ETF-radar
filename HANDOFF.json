@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-029",
-  "checkpoint_at": "2026-12-29T23:54:07+08:00",
+  "checkpoint_id": "cp-030",
+  "checkpoint_at": "2026-12-30T00:04:40+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "/workspace/DECISIONS.md",
@@ -12,7 +12,7 @@
     "environment": "/workspace/ENVIRONMENT.json",
     "artifacts": "/workspace/ARTIFACTS.json"
   },
-  "decisions_latest": "D-027",
+  "decisions_latest": "D-028",
   "agent_rules_count": 7,
   "task_snapshot": [
     {
@@ -33,17 +33,17 @@
     {
       "id": 4,
       "status": "pending",
-      "subject": "数据源时效与可靠性复核已实证：Wind 无账号长期阻塞，D-027 裁决 exchange_shares_primary_v1 升为当前实际执行主源；稳定性仍待 E1–E6 与候选源验证"
+      "subject": "数据源稳定性与可靠性复核已闭环：E1–E6 实证完成，D-028 裁决米筐升为当前实际执行主源；稳定性待下一交易日双任务实跑验收"
     },
     {
       "id": 5,
-      "status": "in_progress",
-      "subject": "数据源稳定性试验与券商/基金公司研报对比检验（今日主线）"
+      "status": "completed",
+      "subject": "数据源稳定性试验与券商/基金公司研报对比检验（E1–E6 三方对照已完成并起草 D-028）"
     },
     {
       "id": 6,
       "status": "pending",
-      "subject": "预留米筐（RiceQuant）与天勤（TqSdk）候选主源执行空间"
+      "subject": "米筐已升为当前实际执行主源；Wind 备用源之一，天勤行情暂定备选/DEFERRED（D-028）"
     },
     {
       "id": 7,
@@ -60,19 +60,20 @@
     "开工第 -1 步：python3 /workspace/scripts/preflight.py（PASS 才动手；FAIL 先恢复；UNKNOWN 如实报告）",
     "以 check_consistency.py --library 扫描本地 + 资料库 + 三条自动化引用点",
     "按 D-026 路径 A 人工回写兜底读取/更新账号级运行态文档；#1/#4 已实证未通过，待下一交易日验证 runtime clone 后重验 B3 闭环",
-    "#5 E1–E6 三方对照已完成（米筐影子证据 data/raw_shadow/ricequant/e1_e6_three_way_20261229.json）：待用户裁决是否起草 D-028 起候选主源升级并同步三条自动化 prompt；候选源正式升级须经新决策裁决，不得先行覆盖主产物",
+    "D-028 现行主源 ricequant_daily_primary_v1（米筐 RQData TRIAL，剩 19 天）：下一交易日 08:55 / 09:05 双任务实跑验收自动化 runtime 的 venv 与凭据注入；不可用时按独立通道启用 exchange_shares_primary_v1 核验/降级源并标 PARTIAL，Wind MCP 备用之一（PITFALL-18 自算）",
     "云端自推复用：单次进程内读取用户上传的单仓 90 天 Fine-grained PAT，显式 URL git push（不改 origin、不落明文），PAT 约 2027-03-29 到期前重生成同范围凭据；详见 AGENT.md 第七条第 5.1 项与 ENVIRONMENT.json credentials.cloud_git_push",
-    "米筐 TRIAL_ACTIVE：124/124 只读影子探针与 E1–E6 三方对照均已落 data/raw_shadow/ricequant/；E3 T43 −29.0% 归因闭合为 Choice 跨数据商口径差（WL-CROSS-01 仍 OPEN）；TRIAL 剩 20 天关注配额与续期"
+    "TRIAL 约 2027-01-17 到期前续期或回退 exchange_shares_primary_v1；天勤暂定备选/DEFERRED，购权后按 5.2 影子契约重新评估并起草 D-029 起新决策"
   ],
   "unresolved_questions": [
     "12-29 双任务实证（D-026）：主报 PARTIAL（降级通道 + 99 只 m6/y1 空 + 560430.SH m3 空）、复检 STILL_INCOMPLETE（09:44 启动超 09:12 红线未补跑），且两 runtime 工作区副本分叉（124 只/12-28 vs 25 只/12-25），B3 闭环未成立；账号级真相已由路径 A 人工补写《ETF观察台_运行态_最新.md》",
     "D-025 账号级自动回写未生效：09:05 汇报明示 Overview 回传被权限拒绝，当前固化「路径 A 人工回写」兜底（D-026 决定③）",
     "远端 Git：用户本机经路径 A1 推送至 98b4987 后，云端沙箱凭单仓 90 天 Fine-grained PAT 直接提交并推送至 725389e（已在线复核 /repos 200 且 permissions.push=true、git ls-remote 一致）；自动化 runtime 能否 clone 同一私有仓库尚未实证，B3 闭环仍待下一交易日双任务验收（D-026 决定④）",
     "Wind 无账号长期阻塞（D-027 裁决，D-006 标注 BLOCKED_NO_ACCOUNT）：m6/y1 99 只与 560430.SH m3 已由 Wind MCP 影子补取实证可补；按用户指示 Wind 暂作备用源之一、D-027 主源契约未撤销、D-028 待裁决；候选 PITFALL-18（Wind 沪深流通市值口径不一致，须自算 份额×收盘价）待并入裁决",
-    "米筐：TRIAL_ACTIVE（1 GiB / 剩 20 天），124/124 只读影子探针 + E1–E6 三方对照已实证（E1 6/6 A、E2 4/4 A、E3 3/3 A 复现 Wind 逐日且 T43 −29.0% 定位 Choice 口径差、E4 单日过滤 A、E5 PITFALL-11/17 第三方确证、E6 逐日净值 68A/5B 优于常量净值 52A/21B）；是否起草 D-028 主源升级待用户拍板；天勤是否购买股票/ETF 行情权限待用户确认；E5/E6 的 31 只交易所逐只底稿与 25 只增量沙箱逐只名单未落盘，采用可得权威锚点与 73 只核心层全量替代对照，未编造逐条基准"
+    "米筐：TRIAL_ACTIVE（1 GiB / 剩 20 天），124/124 只读影子探针 + E1–E6 三方对照已实证（E1 6/6 A、E2 4/4 A、E3 3/3 A 复现 Wind 逐日且 T43 −29.0% 定位 Choice 口径差、E4 单日过滤 A、E5 PITFALL-11/17 第三方确证、E6 逐日净值 68A/5B 优于常量净值 52A/21B）；是否起草 D-028 主源升级待用户拍板；天勤是否购买股票/ETF 行情权限待用户确认；E5/E6 的 31 只交易所逐只底稿与 25 只增量沙箱逐只名单未落盘，采用可得权威锚点与 73 只核心层全量替代对照，未编造逐条基准",
+    "D-028 落地验收待实证：三条自动化 runtime 的米筐 venv/凭据注入、09:15 前 T−1 截面时效与下一交易日 08:55/09:05 双任务实跑；TRIAL 剩 19 天（约 2027-01-17 到期），到期前须续期或回退核验/降级通道并标 PARTIAL；B3 闭环仍挂账"
   ],
   "do_not_touch": [
-    "D-006 Wind 契约目标标注 BLOCKED_NO_ACCOUNT 与 D-020/D-027 exchange_shares_primary_v1 当前实际执行主源定位；全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
+    "D-006 Wind 契约目标标注 BLOCKED_NO_ACCOUNT、D-028 现行主源 ricequant_daily_primary_v1 与 D-027 exchange_shares_primary_v1 降为核验/降级通道的定位；Wind 与天勤分别维持备用源之一与暂定备选/DEFERRED；全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
     "全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
     "运行态 data/run_state.json、data/recheck_state.json、data/latest.json（未经实跑不得手工改写）",
     "凭据明文（仅环境变量 / 权限 600 文件 / 用户本机运行）",
@@ -183,6 +184,13 @@
       "target": "etf-watch/data/raw_shadow/ricequant/e1_e6_three_way_20261229.json / provenance.json ds_ricequant / ENVIRONMENT.json / HANDOFF.json / 数据源稳定性试验方案.md / 未解决问题总账.md / DECISIONS.md D-027 执行回写",
       "hash_verified_by": "scripts/check_consistency.py",
       "note": "E1–E6 按 5.2 契约完成三方对照；E3 闭合 T43 −29.0% 为 Choice 口径差，E6 定量复现 PITFALL-14；不覆盖主产物、不改 D-027 主源契约、不占用 D-028"
+    },
+    {
+      "step_id": "D-028",
+      "level": "idem_write",
+      "target": "DECISIONS.md / AGENT.md / HANDOFF.json / ENVIRONMENT.json / ARTIFACTS.json / provenance.json（17→18 项 api_pitfalls）/ 未解决问题总账.md / 数据源稳定性试验方案.md / 新会话环境核验与接口恢复清单.md / README.md / 三条自动化 18871183+18881267+18877667 / 资料库续接提示词",
+      "hash_verified_by": "scripts/check_consistency.py",
+      "note": "米筐升为当前实际执行主源 ricequant_daily_primary_v1；exchange_shares_primary_v1 降核验/降级通道、Wind 备用之一、天勤暂定备选；PITFALL-18 正式并入；调度/闸门/09:12 红线/D-025 回写不变；D-029 起为后续候选主源升级编号"
     }
   ],
   "remotes": {
