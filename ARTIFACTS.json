@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-29T20:11:47+08:00",
+  "generated_at": "2026-12-29T20:50:54+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,25 +9,25 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "6691287c972561c02b6bd0ccb0e49fb1f93482af3d3310e4debdafe8536154ed",
-      "bytes": 41526,
-      "mtime": "2026-12-29 20:11:45",
+      "sha256": "74673252d0a2451c9b9dda748eff0c5ae267b1d5433bf1310d4c528dd60fb50e",
+      "bytes": 42335,
+      "mtime": "2026-12-29 20:50:46",
       "note": "最新决策 D-024"
     },
     {
       "path": "AGENT.md",
       "role": "SSOT-硬规则",
-      "sha256": "24a85ba0007c3d66c04d7d835a803d1311f6bb8ce5eaf975a3c5a2da475c7b26",
-      "bytes": 6155,
-      "mtime": "2026-12-29 10:52:44",
+      "sha256": "6a1c66a5f121c1009d30e6d5361b517187c7adddd0c2e7c1eb25ec4a09648f10",
+      "bytes": 7595,
+      "mtime": "2026-12-29 20:50:34",
       "note": "7 条"
     },
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "57b40369db14822ce1c8114fb8207c481f7a98a92c377b9193060d1f30facdb3",
-      "bytes": 8761,
-      "mtime": "2026-12-29 20:11:45"
+      "sha256": "6a1e2570dd3ee29c6d0171aaf0b755a7c10737247917d9103b1c7f4586ee9452",
+      "bytes": 9323,
+      "mtime": "2026-12-29 20:50:54"
     },
     {
       "path": "ENVIRONMENT.json",

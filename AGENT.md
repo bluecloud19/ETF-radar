@@ -50,5 +50,10 @@
 1. **开工前第 -1 步**：新会话先做环境核验（查 `/workspace` 是否为空、查已挂载连接器与工具、查 `pip` 依赖、查凭据文件、查 `date` 与运行态、查 `DECISIONS.md` 最新编号与 `AGENT.md` 条款数是否一致），再读总账、核对任务与动手改文件。清单见 `etf-watch/新会话环境核验与接口恢复清单.md`。
 2. **会话级 vs 账号级边界**：`/workspace` 文件、`pip` 依赖、凭据文件与连接器挂载按会话隔离，须重新核验并**按本轮任务按需恢复**，不做全量重装；资料库文档与账号级自动化共享，不重复配置。
 3. **事实纪律**：不得把「本会话未挂载连接器/未装包」表述为「历史未安装」或「数据源缺陷」；自动化在账号级运行而本会话状态文件未同步时，如实标注「无法实证」，不把 `NOT_RUN` 当成实跑成功或失败；不得以降级源冒充主源，不得用凭据明文落盘（凭据通道按 D-020）。
+3.1 **连接器三层表述模板（硬约束，D-023 执行回写）**：凡涉及连接器/接口可用性，必须先跑 `scripts/preflight.py` 并分层表述，禁止把单层证据外推为全局结论——
+  - **本会话层**：`list_installed_plugins` / `ToolSearch` / 工具调用只能证明「当前会话未挂载或未开放」，标准写法为「当前会话未挂载 X 连接器」；**禁用**「无 X 插件」「未安装 X」「连重连对象都没有」。
+  - **账号级 / 客户端层**：是否存在入口、能否重连或重新授权属 `UNKNOWN`，须由用户在客户端连接器列表确认，或在持有该 runtime 日志的会话实证；不得由本会话插件列表外推「账号级无入口」。
+  - **历史 / 授权资源层**：历史是否安装、账号是否具备授权分属两件事，均须实证；若账号级运行报 `OAuth 17009` 且用户确认无账号，准确定性为「账号授权资源缺失（`BLOCKED_NO_ACCOUNT`，D-027）」，不得写成「接口未安装」或「数据源缺陷」。
+  - 自检：若同一段文字既断言「无入口」又建议用户「去客户端确认入口」，即为违规，须改写为 `UNKNOWN`。
 4. **编号唯一性**：跨会话交接文档（如资料库《续接提示词》）与本地 `DECISIONS.md` 若各自分配决策 ID，须在开工第 -1 步核对最新编号；冲突时先裁决并同步全部引用点，不沿用双义 ID 续写。
-5. **机器门禁与五层契约（D-024）**：开工第 -1 步先跑 `python3 /workspace/scripts/preflight.py`（只读、无副作用、不联网：`FAIL` 禁止改文件/阻断自动化，`UNKNOWN` 如实报告不硬续）；收尾跑 `scripts/check_consistency.py --library`。交接以 `HANDOFF.json` / `ENVIRONMENT.json` / `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）/ `requirements.lock` 为准，依赖锁文件只读；远端 Git 未启用前不得把本地 Git 冒充主线远端。
+5. **机器门禁与五层契约（D-024）**：开工第 -1 步先跑 `python3 /workspace/scripts/preflight.py`（只读、无副作用、不联网：`FAIL` 禁止改文件/阻断自动化，`UNKNOWN` 如实报告不硬续）；收尾跑 `scripts/check_consistency.py --library`。交接以 `HANDOFF.json` / `ENVIRONMENT.json` / `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）/ `requirements.lock` 为准，依赖锁文件只读；远端 Git 已于 D-026 执行回写启用（`origin=https://github.com/bluecloud19/ETF-radar.git`，基线 `6b2acc4`），跨会话主线以远端为准，推送凭据走本机安全通道、不落明文；远端 runtime clone 与 B3 闭环仍待下一交易日实证，不得提前宣称已通过。

@@ -146,6 +146,13 @@
       "level": "non_idem_write",
       "target": "automations 18871183 / 18881267 / 18877667",
       "note": "主源契约措辞同步至 D-027（BLOCKED_NO_ACCOUNT + exchange_shares_primary_v1 当前实际执行主源 + 17 项 PITFALL），在线回读验证；调度时间、preflight 前置、交易日闸门、09:12 红线与 D-025 回写段落不变"
+    },
+    {
+      "step_id": "D-023-connector-wording",
+      "level": "idem_write",
+      "target": "AGENT.md 第七条第 3.1 项 / 第 5 项、etf-watch/新会话环境核验与接口恢复清单.md、DECISIONS.md（D-023 变更历史）",
+      "hash_verified_by": "scripts/check_consistency.py",
+      "note": "补入连接器三层表述模板硬约束（本会话未挂载 / 账号级 UNKNOWN / 历史与授权资源须实证），禁用「无插件/未安装/连重连对象都没有」；同步修正远端 Git 已启用表述；不占用 D-028 编号"
     }
   ],
   "remotes": {
