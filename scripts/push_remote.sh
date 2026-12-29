@@ -12,10 +12,17 @@ if ! git remote get-url origin >/dev/null 2>&1; then
   echo "[INFO] 当前仅本地 Git 主线生效，远端 Git 尚未启用（D-024 决定③）。" >&2
   exit 1
 fi
-python3 scripts/preflight.py >/dev/null || {
-  echo "[FAIL] preflight 未通过，禁止推送" >&2
+# 沿用 D-024 门禁语义：FAIL 阻断，UNKNOWN 仅告警不阻断
+# （人工模式 preflight 对会话隔离项固定返回 UNKNOWN=2，若不带 --automation 会永久阻断推送）
+preflight_json="$(python3 scripts/preflight.py --automation --json)"
+preflight_overall="$(printf '%s' "$preflight_json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["overall"])')"
+if [ "$preflight_overall" = "FAIL" ]; then
+  echo "[FAIL] preflight=FAIL，禁止推送" >&2
   exit 1
-}
+fi
+if [ "$preflight_overall" = "UNKNOWN" ]; then
+  echo "[WARN] preflight=UNKNOWN（会话隔离项属预期），继续执行推送（D-024）" >&2
+fi
 git add -A
 git commit -m "etf-watch handoff checkpoint $(date +%Y-%m-%dT%H:%M:%S%z)" || true
 git push -u origin "$(git branch --show-current)"
