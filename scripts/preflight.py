@@ -86,21 +86,29 @@ def check_credentials():
 
 
 def check_time_and_state():
+    """区分会话级副本陈旧与账号级自动化已运行（D-025）。"""
     run = load_json(ETF / "data/run_state.json") or {}
     recheck = load_json(ETF / "data/recheck_state.json") or {}
     latest = load_json(ETF / "data/latest.json") or {}
+    env = load_json(ROOT / "ENVIRONMENT.json") or {}
+    doc = (env.get("account_level_assets") or {}).get("library_nodes", {}).get("runtime_state_doc")
     data_date = (latest.get("meta") or {}).get("data_date")
     rs, rcs = run.get("status"), recheck.get("status")
     if rs == "NOT_RUN" or rcs == "NOT_RUN":
+        account = (
+            f"账号级真相须读资料库《ETF观察台_运行态_最新.md》(node_id={doc})（D-025）"
+            if doc else "D-025 账号级运行态文档尚未登记"
+        )
         return "UNKNOWN", (
-            f"run_state={rs}, recheck_state={rcs}, latest.meta.data_date={data_date}；"
-            "运行态未同步或尚未触发，禁止臆断实跑成功/失败"
+            f"会话级副本陈旧：run_state={rs}, recheck_state={rcs}, latest.meta.data_date={data_date}；"
+            f"仅说明本会话 /workspace 未被自动化写入，不代表账号级自动化未运行；{account}；"
+            "禁止据会话级 NOT_RUN 或 resultPaths 元数据断言实跑成功/失败"
         )
     gen = run.get("generated_at") or ""
     fetch = run.get("wind_fetch_time") or ""
     if gen and fetch and gen < fetch:
         return "FAIL", f"时间戳倒挂：generated_at({gen}) 早于 wind_fetch_time({fetch})"
-    return "PASS", f"run_state={rs}, recheck_state={rcs}, data_date={data_date}"
+    return "PASS", f"会话级运行态：run_state={rs}, recheck_state={rcs}, data_date={data_date}"
 
 
 def check_doc_versions():
@@ -151,7 +159,12 @@ def main():
     else:
         overall = "PASS"
 
-    payload = {"overall": overall, "mode": "automation" if args.automation else "manual", "checks": results}
+    payload = {
+        "overall": overall,
+        "mode": "automation" if args.automation else "manual",
+        "checks": results,
+        "boundary_note": "会话级 /workspace 与每次自动化独立 runtime 不互通；automation_get.resultPaths 仅为账号级元数据线索，跨会话运行真相以资料库《ETF观察台_运行态_最新.md》为准（D-025）",
+    }
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))
     else:

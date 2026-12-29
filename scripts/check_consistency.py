@@ -92,8 +92,10 @@ def main():
         try:
             out = subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL)
             md = json.loads(out)["data"]["markdown"]
-            if "D-024" not in md or "步骤 -1" not in md or "七条硬规则" not in md:
-                issues.append("资料库续接提示词与本地 D-024 / 步骤 -1 / 七条硬规则不同步")
+            if "D-025" not in md or "步骤 -1" not in md or "七条硬规则" not in md:
+                issues.append("资料库续接提示词与本地 D-025 / 步骤 -1 / 七条硬规则不同步")
+            if "pRLuADbxt9NuROYwKNVzLF" not in md:
+                issues.append("资料库续接提示词缺少 D-025 账号级运行态文档指针")
             else:
                 lib_state = "PASS"
         except Exception as exc:
@@ -102,7 +104,7 @@ def main():
 
     print("CONSISTENCY:", "PASS" if not issues else "FAIL")
     print(f"  decisions_latest={ids[-1] if ids else None}, agent_rules={rules}, library={lib_state}")
-    print("  online_checks_required: 三条自动化 18871183 / 18881267 / 18877667 须经平台工具核对 preflight 前置与 D-024 引用")
+    print("  online_checks_required: 三条自动化 18871183 / 18881267 / 18877667 须经平台工具核对 preflight 前置与 D-025 运行态回写引用")
     for it in issues:
         print("  [ISSUE]", it)
     return 0 if not issues else 1

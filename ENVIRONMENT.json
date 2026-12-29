@@ -3,8 +3,9 @@
   "scope": "ETF 观察台主线（etf-watch-mainline）",
   "boundary": {
     "session_scoped": ["/workspace 文件", "pip3 依赖", "凭据文件", "MCP/连接器挂载", "TaskList 会话任务"],
-    "account_scoped": ["资料库文档", "三条自动化（18871183/18881267/18877667）"],
-    "rule": "新会话开工前必须重新核验会话级项并按本轮任务按需恢复；账号级资产不重复配置；不得把会话隔离误记为历史未安装或数据源缺陷（D-023 第七条）"
+    "runtime_scoped": ["每次自动化触发的独立 sandbox", "/task/<runtime_id> 运行产物", "该次运行写入的 /workspace 副本"],
+    "account_scoped": ["资料库文档", "三条自动化（18871183/18881267/18877667）", "automation_get.resultPaths 元数据", "资料库《ETF观察台_运行态_最新.md》（D-025）"],
+    "rule": "新会话开工前必须重新核验会话级项并按本轮任务按需恢复；账号级资产不重复配置；不得把会话隔离误记为历史未安装或数据源缺陷（D-023 第七条）；不得把 automation_get.resultPaths 当作本会话可读产物，也不得据会话级 NOT_RUN 断言账号级自动化未运行（D-025）"
   },
   "workspace_bundle": {
     "canonical_path": "/workspace",
@@ -50,13 +51,19 @@
       "unresolved_ledger": "koIpudsr4MNMh1LoEghKq4",
       "playbook_visual_copy": "d73j2fKRK6iSxm5itv0CFf",
       "incremental_migration_checklist": "0ld1P71MTKfEI8KVA2cTcX",
+      "runtime_state_doc": "pRLuADbxt9NuROYwKNVzLF",
       "stale_daily_report_20261225": "ecOZRgfRLaHjoz7hrkNv9n",
       "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
     },
     "automations": {
-      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-006/D-020 主源契约 + D-024 preflight 开工前置）",
-      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑",
-      "18877667": "每周六 09:00 研报复现复盘与标的池刷新"
+      "18871183": "每 A 股交易日 08:55 主报（D-021 16 项 PITFALL + D-006/D-020 主源契约 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
+      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-025 账号级运行态回写）",
+      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-025 账号级运行态回写）"
+    },
+    "automation_result_paths_policy": {
+      "readability": "automation_get.resultPaths 返回 /task/<runtime_id> 字符串属账号级元数据线索；runtime 每次触发独立，本会话 /task 不存在，文件系统不互通，不可据此读取运行日志或断言成功/失败",
+      "truth_source_for_cross_session": "资料库《ETF观察台_运行态_最新.md》（D-025 起由三条自动化在每次运行末尾覆写）",
+      "fallback": "若运行态文档仍为初始化模板，向用户索取该次运行的结果文本或产物 zip"
     }
   },
   "sandbox_restore": {

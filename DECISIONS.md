@@ -169,8 +169,16 @@
 ### D-024 · 跨会话续接工程框架立项：五层契约、preflight 门禁与远端 Git 主线载体
 - **状态**：现行（2026-12-29 确立）
 - **背景**：D-023 只是对「漏环境」打补丁。依据《跨会话续接工程框架_调研与方案.md》对腾讯云（Agent = Model + Harness、会话历史不是状态、Cube Sandbox 快照）、阿里云（Agent 状态四层含执行环境、Checkpoint 落在副作用边界）、CSDN（硬约束落文件、交接契约四要素、依赖锁即源代码、服务端 CI 门禁）的一手调研，本项目五次断链（主线空目录、TaskList 未带入、AGENT.md 第七条缺失与 D-021 双义、资料库旧版副本、接口/依赖/凭据消失）的根因是交接只固化了文件层，缺环境层与机器可验的恢复门禁。
-- **决定**：① **立项五层续接契约**：L1 身份与进度 `HANDOFF.json`、L2 决策与约束（唯一编号 + 一致性扫描）、L3 产物与溯源 `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）、L4 环境与能力 `ENVIRONMENT.json` + `requirements.lock` + `pack_handoff.sh`、L5 校验与恢复 `scripts/preflight.py` + `scripts/check_consistency.py`；② **阶段一（止损）与阶段二（防漂移）本轮落地**，把 D-023 的开工第 -1 步升级为机器可验门禁；③ **采纳远端 Git 作为主线真相载体（阶段三）**：本轮先建本地 Git 仓库、`.gitignore` 与 `scripts/push_remote.sh` 预留远端指针，因当前 `gh` 未登录且无远端 URL，待用户提供仓库地址或授权后启用，不从零伪造远端，也不把本地 Git 冒充远端已生效；④ **preflight 以「FAIL 阻断、UNKNOWN 告警」接入三条自动化（18871183/18881267/18877667）的开工前置**：脚本只读、无副作用、不联网，检查工作区/连接器/依赖/凭据通道/时间与运行态/文档版本六项；`FAIL` 时如实汇报并停止，不覆盖看板；`UNKNOWN`（如账号级运行态本会话不可见）写入 `run_state.notes` 后继续执行，避免假警报阻断交易日报；调度时间、交易日闸门、16 项 PITFALL 与 D-020 主源契约全程不变；⑤ 候选主源（米筐/天勤）评估与影子运行仍须经 D-025 起的新决策裁决，本决策不改变主源。
+- **决定**：① **立项五层续接契约**：L1 身份与进度 `HANDOFF.json`、L2 决策与约束（唯一编号 + 一致性扫描）、L3 产物与溯源 `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）、L4 环境与能力 `ENVIRONMENT.json` + `requirements.lock` + `pack_handoff.sh`、L5 校验与恢复 `scripts/preflight.py` + `scripts/check_consistency.py`；② **阶段一（止损）与阶段二（防漂移）本轮落地**，把 D-023 的开工第 -1 步升级为机器可验门禁；③ **采纳远端 Git 作为主线真相载体（阶段三）**：本轮先建本地 Git 仓库、`.gitignore` 与 `scripts/push_remote.sh` 预留远端指针，因当前 `gh` 未登录且无远端 URL，待用户提供仓库地址或授权后启用，不从零伪造远端，也不把本地 Git 冒充远端已生效；④ **preflight 以「FAIL 阻断、UNKNOWN 告警」接入三条自动化（18871183/18881267/18877667）的开工前置**：脚本只读、无副作用、不联网，检查工作区/连接器/依赖/凭据通道/时间与运行态/文档版本六项；`FAIL` 时如实汇报并停止，不覆盖看板；`UNKNOWN`（如账号级运行态本会话不可见）写入 `run_state.notes` 后继续执行，避免假警报阻断交易日报；调度时间、交易日闸门、16 项 PITFALL 与 D-020 主源契约全程不变；⑤ 候选主源（米筐/天勤）评估与影子运行仍须经 D-026 起的新决策裁决，本决策不改变主源。
 - **变更历史**：无。教训补记：每出一个问题就追加提示词是反模式，须转为外置、结构化、版本化、可校验的工程框架；依赖锁文件视为源代码，检查点落在副作用边界并校验产物哈希。
+
+---
+
+### D-025 · 账号级运行态真相回写：区分 resultPaths 元数据与会话级副本陈旧
+- **状态**：现行（2026-12-29 确立）
+- **背景**：2026-12-29 用户确认 08:55 主报与 09:05 复检两条自动化均已运行完毕（09:05 任务实际启动于 09:44），但本会话实证：`automation_get.resultPaths` 可见 `/task/2137713665544269824` 等账号级运行目录字符串，而本会话 `/task` 目录不存在、全盘 `find` 仅命中 `/proc/*/task`；本会话 `AGENTOS_RUNTIME_ID=2137576530308845568` 与 CUBE 沙箱 `cubebox-...` 与上述运行 runtime 不同，根文件系统为会话专属 overlay；`data/run_state.json` mtime 仍为 12-26 10:39、`latest.json` 仍为 12-25，12-29 08:00 后 `/workspace` 的改动全为本会话自写。即每次自动化触发在**独立 runtime 沙箱**中执行，写的是自己沙箱的 `/workspace` 与 `/task/<runtime_id>`，账号级元数据可见与会话级产物不可读并不矛盾；09:44 启动属平台调度排队层，本会话不可观测，而 D-024 的 preflight 只读、实测 0.1 秒级，不可能造成 39 分钟延迟。
+- **决定**：① **边界明文化**：`resultPaths` 仅作账号级元数据线索、不等于本会话可读产物；会话级 `NOT_RUN` 只说明本会话副本陈旧，不得据此断言账号级自动化未运行或成功/失败。该边界写入 `HANDOFF.json.automation_result_paths` 与 `ENVIRONMENT.json.boundary/automation_result_paths_policy`；② **preflight 语义升级**：`scripts/preflight.py`「时间与运行态」项区分「会话级副本陈旧」与「账号级已运行」，指明跨会话真相文件，退出码语义（PASS/FAIL/UNKNOWN 与 `--automation` 下 FAIL 阻断、UNKNOWN 告警）不变；③ **新增账号级运行态真相文档**：资料库《ETF观察台_运行态_最新.md》（`node_id=pRLuADbxt9NuROYwKNVzLF`，https://www.workbuddy.cn/space/d/pRLuADbxt9NuROYwKNVzLF），三条自动化（18871183/18881267/18877667）在每次运行末尾按统一模板覆写 run_date、target_data_date、status、preflight 结果、实际启动/完成时间、数据源与降级、取数时间、checked_codes、missing_fields、pitfalls_triggered、研报回溯摘要与关键指标；若回写失败须在汇报中显式标注并附完整摘要；④ 本决策不改变主源契约、判定阈值、三条自动化调度时间与交易日闸门语义；⑤ 候选主源（米筐/天勤）评估与影子运行的新决策编号顺延为 **D-026 起**。
+- **变更历史**：将 D-024 决定⑤中的「D-025 起」顺延为「D-026 起」，避免编号占用冲突。教训补记：跨会话交接除文件层与环境层外，还须有**运行态层**外置到账号级共享位置；`resultPaths` 是线索而非证据。
 
 ---
 

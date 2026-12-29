@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-024",
-  "checkpoint_at": "2026-12-29T10:50:00+08:00",
+  "checkpoint_id": "cp-025",
+  "checkpoint_at": "2026-12-29T11:27:53+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "/workspace/DECISIONS.md",
@@ -12,7 +12,7 @@
     "environment": "/workspace/ENVIRONMENT.json",
     "artifacts": "/workspace/ARTIFACTS.json"
   },
-  "decisions_latest": "D-024",
+  "decisions_latest": "D-025",
   "agent_rules_count": 7,
   "task_snapshot": [
     {"id": 1, "status": "pending", "subject": "验证 B3 首次交易日端到端实跑（对应原任务 #31）"},
@@ -22,17 +22,17 @@
     {"id": 5, "status": "in_progress", "subject": "数据源稳定性试验与券商/基金公司研报对比检验（今日主线）"},
     {"id": 6, "status": "pending", "subject": "预留米筐（RiceQuant）与天勤（TqSdk）候选主源执行空间"},
     {"id": 7, "status": "completed", "subject": "补写新会话环境核验与接口恢复清单，并消解 D-021 双义编号冲突"},
-    {"id": 8, "status": "in_progress", "subject": "建立跨会话续接工程框架（D-024 立项执行中）"}
+    {"id": 8, "status": "completed", "subject": "建立跨会话续接工程框架（D-024 五层契约与门禁）"}
   ],
   "next_actions": [
     "开工第 -1 步：python3 /workspace/scripts/preflight.py（PASS 才动手；FAIL 先恢复；UNKNOWN 如实报告）",
     "以 check_consistency.py 扫描本地 + 资料库 + 三条自动化引用点",
-    "取得持有自动化运行日志的会话/资料库快照后验收 #1，再执行 #4 数据源时效与可靠性复核",
-    "推进 #5 数据源稳定性试验 E1–E6；候选主源影子运行须先经 D-025 起新决策裁决",
+    "先读资料库《ETF观察台_运行态_最新.md》（D-025 账号级运行态真相）验收 #1，再执行 #4 数据源时效与可靠性复核；若仍为初始化模板则向用户索取运行结果",
+    "推进 #5 数据源稳定性试验 E1–E6；候选主源影子运行须先经 D-026 起新决策裁决",
     "用户提供远端 Git 仓库地址或授权后执行 scripts/push_remote.sh 启用阶段三主线载体"
   ],
   "unresolved_questions": [
-    "12-29 08:55/09:05 自动化运行态未同步到本会话：run_state/recheck_state 仍为 NOT_RUN（mtime 12-26 10:39），latest.json data_date=2026-12-25，既不能断言成功也不能断言失败",
+    "12-29 08:55/09:05 自动化在账号级已运行，但产物落在各自独立 runtime 沙箱：本会话 run_state/recheck_state 仍为 NOT_RUN（mtime 12-26 10:39）、latest.json data_date=2026-12-25；D-025 已要求回写账号级《ETF观察台_运行态_最新.md》，在读到该文档真实回写前既不能断言成功也不能断言失败",
     "远端 Git 仓库地址/授权尚未提供（gh 未登录），阶段三本地 Git 已就绪、远端未启用",
     "Wind Finance 连接器恢复方式、米筐账号/套餐与接入方式、天勤是否购买股票/ETF 行情权限待用户确认"
   ],
@@ -44,13 +44,17 @@
     "三条自动化的调度时间与交易日闸门退出码语义"
   ],
   "automation_result_paths": {
-    "note": "仅作线索；本会话 /task 目录不存在，须在持有运行结果目录的会话/资料库读取",
+    "note": "仅作账号级元数据线索，不等于本会话可读产物：每次自动化触发创建独立 runtime，/task/<runtime_id> 属于该次运行沙箱；本会话 /task 目录不存在，全盘 find 仅命中 /proc/*/task，故不能据此断言实跑成功或失败（2026-12-29 实证）",
+    "readability": "账号级元数据可见（automation_get.resultPaths）≠ 会话级文件系统可读；运行产物须从触发该次运行的会话导出，或读 D-025 账号级运行态文档",
+    "account_runtime_state_doc": "资料库《ETF观察台_运行态_最新.md》 https://www.workbuddy.cn/space/d/pRLuADbxt9NuROYwKNVzLF （node_id=pRLuADbxt9NuROYwKNVzLF，见 ENVIRONMENT.json account_level_assets.library_nodes.runtime_state_doc）",
     "18871183": ["/task/2137713665544269824", "/task/2137351279360147456", "/task/2136988889808433152"],
     "18881267": ["/task/2137726267863486464", "/task/2137365174061760512", "/task/2137000917834964992"]
   },
   "side_effects": [
     {"step_id": "D-024", "level": "idem_write", "target": "/workspace/DECISIONS.md", "hash_verified_by": "ARTIFACTS.json"},
     {"step_id": "phase1-2", "level": "idem_write", "target": "HANDOFF.json / ENVIRONMENT.json / requirements.lock / ARTIFACTS.json / scripts/*", "hash_verified_by": "scripts/check_consistency.py"},
-    {"step_id": "automation-preflight", "level": "non_idem_write", "target": "automations 18871183 / 18881267 / 18877667", "note": "仅在步骤 -1 前置，FAIL 阻断、UNKNOWN 告警"}
+    {"step_id": "automation-preflight", "level": "non_idem_write", "target": "automations 18871183 / 18881267 / 18877667", "note": "仅在步骤 -1 前置，FAIL 阻断、UNKNOWN 告警"},
+    {"step_id": "D-025", "level": "idem_write", "target": "DECISIONS.md / HANDOFF.json / ENVIRONMENT.json / scripts/preflight.py / 资料库《ETF观察台_运行态_最新.md》", "hash_verified_by": "scripts/check_consistency.py"},
+    {"step_id": "D-025-automation", "level": "non_idem_write", "target": "automations 18871183 / 18881267 / 18877667 + 资料库运行态文档", "note": "每次运行末尾覆写账号级运行态；调度时间不变"}
   ]
 }
