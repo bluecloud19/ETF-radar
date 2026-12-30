@@ -47,44 +47,49 @@ def to_display(code: str) -> str:
     return code
 
 
-def _scalar(df_or_series, col: str, row_key=None):
-    """稳健提取 DataFrame/Series 标量值，兼容不同 RQData 版本返回结构。"""
-    import pandas as pd
+def _date_key(v) -> str:
+    """把 Timestamp / datetime / date / 'YYYY-MM-DD' / 'YYYYMMDD' / 20261224 归一为 YYYYMMDD。"""
+    return str(v).replace("-", "").replace("/", "")[:8]
 
-    obj = df_or_series
-    if isinstance(obj, pd.DataFrame):
-        if col not in obj.columns:
-            raise KeyError(f"缺少列 {col}，实际列={list(obj.columns)}")
-        s = obj[col]
-        if row_key is not None and row_key in s.index:
-            return float(s.loc[row_key])
-        return float(s.iloc[-1])
-    if isinstance(obj, pd.Series):
-        return float(obj[col] if col in obj.index else obj.iloc[-1])
-    raise TypeError(f"无法解析返回类型 {type(obj)}")
+
+def _to_float(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
 
 
 def _row_values(df, field: str, date_str: str) -> dict:
-    """按日期取一行字段字典；date_str 为 YYYY-MM-DD。"""
+    """按日期取一行数值字段字典；兼容 DatetimeIndex / date 索引 / 字符串或整数索引 / 日期列。"""
     import pandas as pd
 
     if not isinstance(df, pd.DataFrame):
         raise TypeError(f"{field} 返回非 DataFrame: {type(df)}")
-    idx = df.index
-    if isinstance(idx, pd.DatetimeIndex):
-        target = pd.Timestamp(date_str)
-        if target in idx:
-            return {c: float(df.loc[target, c]) for c in df.columns}
-        # 非交易日则不猜，报错
-        raise KeyError(f"{field} 无 {date_str} 行，可用日期={[str(x.date()) for x in idx]}")
-    # 兼容日期为列或字符串索引
-    if date_str in idx:
-        return {c: float(df.loc[date_str, c]) for c in df.columns}
-    if "date" in df.columns:
-        hit = df[df["date"].astype(str).str.startswith(date_str)]
-        if len(hit):
-            return {c: float(hit.iloc[0][c]) for c in df.columns if c != "date"}
-    raise KeyError(f"{field} 无 {date_str} 行")
+    target = _date_key(date_str)
+
+    def pick(row):
+        out = {}
+        for c in df.columns:
+            val = _to_float(row[c])
+            if val is not None:
+                out[c] = val
+        return out
+
+    # 1) 索引匹配（Timestamp / date / str / int 均可）
+    for key in df.index:
+        if _date_key(key) == target:
+            return pick(df.loc[key])
+
+    # 2) 日期列匹配
+    for col in df.columns:
+        if str(col).lower() in ("date", "trading_date", "trade_date", "datetime", "end_date"):
+            for i, val in enumerate(df[col]):
+                if _date_key(val) == target:
+                    return pick(df.iloc[i])
+
+    hint = (f"shape={df.shape}, index_type={type(df.index).__name__}, "
+            f"index_sample={[str(x) for x in list(df.index)[:8]]}, columns={list(df.columns)}")
+    raise KeyError(f"{field} 无 {date_str} 行；{hint}")
 
 
 def main() -> int:
@@ -126,7 +131,7 @@ def main() -> int:
 
     # 交易日校验：仅在 target_date 非交易日时给出提示，不静默改日期
     try:
-        tdays = [str(d.date()) for d in rqdatac.get_trading_dates(args.prev_date, args.date)]
+        tdays = [str(d)[:10] for d in rqdatac.get_trading_dates(args.prev_date, args.date)]
         if args.date not in tdays or args.prev_date not in tdays:
             print(f"WARN: 交易日表 {args.prev_date}~{args.date} = {tdays}，请核对日期参数", file=sys.stderr)
     except Exception as e:
