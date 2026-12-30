@@ -412,8 +412,8 @@ def write_reports(res, base):
     lines += ["## 三、口径校准台账（事后修订记录）", "",
               "首轮复算暴露以下口径问题；修正后的判定属**事后口径校准**，须在后续每日刷新样本上前瞻验证，不可视为事前预注册检验。", "",
               "| 检验 | 首轮暴露的问题 | 修正方式 |", "|---|---|---|"]
-    for a, b, c in res.get("calibration_log", []):
-        lines.append(f"| {a} | {b} | {c} |")
+    for row in res.get("calibration_log", []):
+        lines.append(f"| {row['check']} | {row['issue']} | {row['fix']} |")
     lines += ["", "## 四、数据溯源与口径", "", f"- **数据源**：{m['source']}", ""]
     lines += [
         "- **偏离度**：统一 `(收盘价 / 当日单位净值 − 1) × 100%`；已弃用 Wind 快照「贴水率」字段。",
