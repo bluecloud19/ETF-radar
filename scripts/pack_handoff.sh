@@ -10,6 +10,7 @@ python3 scripts/preflight.py --json >/dev/null || {
 }
 zip -q -r "$OUT" \
   DECISIONS.md AGENT.md README.md HANDOFF.json ENVIRONMENT.json ARTIFACTS.json \
+  TODO.md 跨电脑衔接清单.md \
   requirements.lock scripts etf-watch \
   -x '*/__pycache__/*' '*/.DS_Store' '*.pyc' "${OUT##*/}"
 echo "HANDOFF_BUNDLE=$OUT"
