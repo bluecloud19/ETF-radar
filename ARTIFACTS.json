@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-31T00:27:00+08:00",
+  "generated_at": "2026-12-31T01:17:56+08:00",
   "data_date": "2026-12-29",
   "run_state_status": "OK",
   "recheck_state_status": "NOT_RUN",
@@ -137,7 +137,7 @@
       "role": "审计结果",
       "sha256": "4a811ad282342dca8f2a10d08b8dd5ff6d81604e0678e0bc24fa7beeb3eed83e",
       "bytes": 6371,
-      "mtime": "2026-12-31 00:25:00",
+      "mtime": "2026-12-31 01:17:50",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "17 SVG 全通过"
     }
@@ -146,18 +146,18 @@
     {
       "path": "etf-watch/index.html",
       "role": "派生物-看板",
-      "sha256": "9615376c6b1fea88cc2e74531b002da3b3c0b56afe098122bc63be4d041b2751",
-      "bytes": 248966,
-      "mtime": "2026-12-31 00:25:00",
+      "sha256": "5fd76fc8f7440ce668737c8da3d89fd30dc3972b156679a4ff672a65ca265eb3",
+      "bytes": 249491,
+      "mtime": "2026-12-31 01:17:50",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "15 FIG"
     },
     {
       "path": "etf-watch/daily_report.md",
       "role": "派生物-日报",
-      "sha256": "e45a4b9bf1c98682e4529ed45bf1a50dd3abfde2d15cc324e9fe019e9376f020",
-      "bytes": 83750,
-      "mtime": "2026-12-31 00:25:00",
+      "sha256": "030daaeba74c66318dc4105bfce65ff375c157f1842f246e3c53d738b6da9cb7",
+      "bytes": 84275,
+      "mtime": "2026-12-31 01:17:50",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "含 124 只宽表"
     },
@@ -166,7 +166,7 @@
       "role": "派生物-量化检验",
       "sha256": "97396732b46b6aba265f47b264fa68afe2f3528726586137f572f56e632b47f0",
       "bytes": 14565,
-      "mtime": "2026-12-31 00:25:00",
+      "mtime": "2026-12-31 01:17:50",
       "rebuild_cmd": "python3 etf-watch/quant_checks.py"
     },
     {

@@ -34,6 +34,15 @@ VERIFIED_CASES = {
         "wind_prev_float_mv_yi": 89.0,     # Wind 流通值 89 亿（申购前）
         "ratio_pct": 89.8,                 # 79.95 / 89 ≈ 90%（按事件前市值口径）
         "source": "Wind 终端截图（用户 2026-12-30 提供，见 TODO.md 任务 3）",
+        # 本机/手工复核（D-028 维度，不改 D-030 云端主源）：
+        # etf-watch/data/raw_shadow/ricequant/verify_588060_20261225.json
+        "rqdata_nav": 0.7838,              # size/units，与 Wind 一致（差 0）
+        "rqdata_daily_flow_yi": 79.9476,   # 102 亿份 × 0.7838，与 Wind 零偏差
+        "rqdata_prev_float_mv_yi": 89.4319776,
+        "rqdata_ratio_pct": 89.3949,
+        "rqdata_dev_pct": 0.0255,          # close/nav − 1，几乎平价
+        "rqdata_close_proxy_bias_pct": 0.0255,  # 公开接口 close_proxy 79.968 相对精确值偏高
+        "rqdata_evidence": "data/raw_shadow/ricequant/verify_588060_20261225.json",
     }
 }
 
@@ -74,14 +83,33 @@ def explain(row: dict, sample_stats: dict | None = None) -> str:
             f"按 Wind 事件前流通值 {v['wind_prev_float_mv_yi']:.0f} 亿算占比约 {v['ratio_pct']:.0f}%；"
             f"公开接口复算与 Wind 精确值偏差 {abs(row['daily_flow_yi']-v['daily_flow_yi'])/v['daily_flow_yi']*100:.2f}%。"
         )
-    dev_note = (f"当日偏离度 {row.get('dev_pct', 0):+.3f}%"
-                if row["nav_source"] != "close_proxy" else "当日偏离度因历史官方 NAV 不可得未核实")
+        if "rqdata_daily_flow_yi" in v:
+            parts.append(
+                f"本机 RQData 逐日净值复核（size/units = {v['rqdata_nav']:.4f}）："
+                f"单日净申赎 {v['rqdata_daily_flow_yi']:.4f} 亿元、占事件前流通市值 "
+                f"{v['rqdata_prev_float_mv_yi']:.2f} 亿的 {v['rqdata_ratio_pct']:.2f}%，与 Wind 零偏差；"
+                f"公开接口 close_proxy 较之偏高 {v['rqdata_close_proxy_bias_pct']:.4f}%。"
+                f"复核证据 {v['rqdata_evidence']}，属 D-028 本机/手工维度，不改写 D-030 云端主源字段。"
+            )
+    if v and "rqdata_dev_pct" in v:
+        dev_note = (f"当日偏离度 {row.get('dev_pct', 0):+.3f}%（逐日净值口径）"
+                    if row["nav_source"] != "close_proxy"
+                    else f"当日偏离度约 {v['rqdata_dev_pct']:+.4f}%（本机 RQData 逐日净值复核）")
+    else:
+        dev_note = (f"当日偏离度 {row.get('dev_pct', 0):+.3f}%"
+                    if row["nav_source"] != "close_proxy" else "当日偏离度因历史官方 NAV 不可得未核实")
     parts.append(
         "机制候选（L1 描述，不升级因果）：①单只 or 少数机构大额一级市场申购/赎回；"
         "②做市商为应对二级流动性冲击的申赎与库存调整；③折溢价套利（"
         f"{dev_note}、成交额 ¥{row.get('amount_yi', 0):,.2f} 亿可辅助观察）。"
         "具体成因须结合申赎清单、做市与公告核实，不作因果断言。"
     )
+    if v and "rqdata_dev_pct" in v:
+        parts.append(
+            "因当日几乎平价（偏离度约 "
+            f"{v['rqdata_dev_pct']:+.4f}%），③折溢价套利驱动可能性低，L1 主候选仍为①/②；"
+            "本句为权重提示，不构成因果断言。"
+        )
     parts.append(
         "资金面含义：大额申购会即时扩张存量规模并压低溢价（或加深折价）、同时稀释后续占比分母；"
         "五档区间净流入采用端点差分×收盘价近似（PITFALL-14，系统性偏低），与本单日逐日口径不可直接相加或混称精确。"

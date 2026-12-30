@@ -1,0 +1,43 @@
+{
+  "role": "本机/手工复核（D-028 ricequant_daily_primary_v1；D-030 不改云端主源）",
+  "code": "588060.SH",
+  "date": "2026-12-25",
+  "prev_date": "2026-12-24",
+  "units_prev": 11407140000.0,
+  "units_now": 21607140000.0,
+  "delta_units_yi": 102.0,
+  "size_prev": 9145104138.0,
+  "size_now": 16935676332.000002,
+  "nav_prev": 0.8017,
+  "nav": 0.7838,
+  "nav_source": "rqdata_size_div_units",
+  "close_prev": 0.802,
+  "close_now": 0.784,
+  "volume_now": 11408884803.0,
+  "total_turnover_now": 8985194525.0,
+  "daily_flow_yi": 79.94760000000001,
+  "prev_float_mv_yi": 89.4319776,
+  "prev_float_mv_alt_yi": 91.4852628,
+  "ratio_pct": 89.39486987258573,
+  "dev_pct": 0.02551671344730444,
+  "caliber": "Δunits × (size/units)_t / 1e8；分母 = units_{t-1} × close_t（不复权，PITFALL-18 自算）",
+  "comparisons": {
+    "wind": {
+      "flow_diff_yi": 1.4210854715202004e-14,
+      "flow_diff_pct": 1.7775211157310545e-14,
+      "nav_diff": 0.0,
+      "units_prev_diff": 0.0,
+      "units_now_diff": 0.0
+    },
+    "exchange_close_proxy": {
+      "flow_diff_yi": -0.02039999999999509,
+      "flow_diff_pct": -0.02551020408162651
+    },
+    "daily_anomalies_json": {
+      "nav_source": "close_proxy",
+      "flow_diff_yi": -0.02039999999999509,
+      "flow_diff_pct": -0.02551020408162651,
+      "ratio_diff_pp": -0.023130127414276558
+    }
+  }
+}
