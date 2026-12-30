@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 
 import quant_checks
+import daily_anomaly
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "latest.json"
@@ -727,9 +728,9 @@ def chart_deviation_funnel(uni):
     rows = [(r["float_mv"] / 1e8, dev_of(r), r["name"]) for r in uni]
     xmin, xmax = 3.0, 3000.0
     ymin, ymax = -0.33, 0.37
-    plot_l, plot_r, plot_t, plot_b = 76, 806, 78, 368
+    plot_l, plot_r, plot_t, plot_b = 76, 806, 78, 464
     side_x = 836
-    height = 452
+    height = 552
 
     sx = lambda x: plot_l + (math.log10(x) - math.log10(xmin)) / (math.log10(xmax) - math.log10(xmin)) * (plot_r - plot_l)
     sy = lambda y: plot_b - (y - ymin) / (ymax - ymin) * (plot_b - plot_t)
@@ -750,9 +751,7 @@ def chart_deviation_funnel(uni):
         out.append(f'<line x1="{plot_l}" y1="{y:.1f}" x2="{plot_r}" y2="{y:.1f}" stroke="{RULE_SOFT}" stroke-dasharray="2 3"/>')
         txt(out, plot_l - 10, y + 4, f"{t:+.1f}%", "sv-mini", "end", MUTED)
     out.append(f'<line x1="{plot_l}" y1="{sy(0):.1f}" x2="{plot_r}" y2="{sy(0):.1f}" stroke="{GRAY}" stroke-width="1" stroke-dasharray="4 4"/>')
-    txt(out, plot_l + 8, sy(0) - 6, "理论零偏离 0%", "sv-mini", "start", INK)
     out.append(f'<line x1="{plot_l}" y1="{sy(mu):.1f}" x2="{plot_r}" y2="{sy(mu):.1f}" stroke="{INK}" stroke-width="1.2"/>')
-    txt(out, plot_l + 8, sy(mu) - 6, f"同类中心 μ̂ {fmt(mu,3,True)}%", "sv-mini", "start", INK)
 
     # 控制限带（99.8% 浅带 + 95% 稍深带）
     xs = [xmin * (xmax / xmin) ** (i / 80) for i in range(81)]
@@ -764,8 +763,15 @@ def chart_deviation_funnel(uni):
         for pts in (up, dn):
             path = "M " + " L ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
             out.append(f'<path d="{path}" fill="none" stroke="{stroke}" stroke-width="1.1" stroke-dasharray="3 3" opacity="{op}"/>')
+    # 两条控制限在大市值段收窄，水平错开标注避免上下叠印
     txt(out, sx(2100), sy(mu + 3.09 * funnel_sigma(2100, fp)) - 6, "99.8%", "sv-mini", "middle", AMBER)
-    txt(out, sx(2100), sy(mu + 1.96 * funnel_sigma(2100, fp)) - 6, "95%", "sv-mini", "middle", BLUE)
+    txt(out, sx(900), sy(mu + 1.96 * funnel_sigma(900, fp)) - 6, "95%", "sv-mini", "middle", BLUE)
+
+    # 基准线标签置于控制限带之后，避免被半透明色带覆盖而变淡；μ̂ 与 0 接近时两端分置
+    mu_anchor = "end" if abs(sy(mu) - sy(0)) < 20 else "start"
+    mu_x = plot_r - 8 if mu_anchor == "end" else plot_l + 8
+    txt(out, plot_l + 8, sy(0) - 6, "理论零偏离 0%", "sv-mini", "start", INK)
+    txt(out, mu_x, sy(mu) - 6, f"同类中心 μ̂ {fmt(mu,3,True)}%", "sv-mini", mu_anchor, INK)
 
     # 观测点：仅越 99.8% 者标编号（对应右侧清单），越 95% 者加深，其余灰点
     outliers = []
@@ -788,13 +794,13 @@ def chart_deviation_funnel(uni):
     out.append(f'<line x1="{side_x-12}" y1="{plot_t}" x2="{side_x-12}" y2="{plot_b}" stroke="{RULE}"/>')
     txt(out, side_x, plot_t + 6, f"核查清单 · 越 99.8%（{len(outliers)}）", "sv-panel")
     for i, (name, x, v, z) in enumerate(outliers):
-        y = plot_t + 28 + i * 24
+        y = plot_t + 28 + i * 34
         c = RED if v > mu else GREEN
         out.append(f'<circle cx="{side_x+5}" cy="{y-4}" r="3.5" fill="{c}"/>')
         txt(out, side_x + 15, y, f"{i+1}. {name}", "sv-mini", "start", INK)
-        txt(out, side_x + 15, y + 12, f"{fmt(x,0)}亿 · {fmt(v,2,True)}% · {z:.0f}σ", "sv-mini", "start", MUTED)
+        txt(out, side_x + 15, y + 17, f"{fmt(x,0)}亿 · {fmt(v,2,True)}% · {z:.0f}σ", "sv-mini", "start", MUTED)
     txt(out, side_x, plot_b - 6, f"σ∞={fp['sig_inf']:.4f}% · σ小={fp['sig_small']:.4f}%", "sv-mini", "start", MUTED)
-    txt(out, side_x, plot_b + 8, f"x_ref={fp['x_ref']:.1f}亿 · n={len(uni)}", "sv-mini", "start", MUTED)
+    txt(out, side_x, plot_b + 12, f"x_ref={fp['x_ref']:.1f}亿 · n={len(uni)}", "sv-mini", "start", MUTED)
     return svg_close(out)
 
 
@@ -814,7 +820,7 @@ def chart_fixed_rank_windows(by_index, idx_order):
     top, bot = 88, 338
     zero = bot - (0 - vmin) / (vmax - vmin) * (bot - top)
     sy = lambda v: bot - (v - vmin) / (vmax - vmin) * (bot - top)
-    height = 440
+    height = 500
     panels = [(66, 522, "m3", "近3月净申赎"), (578, 1034, "y1", "近1年净申赎")]
 
     # 秩相关（近3月 vs 近1年）
@@ -857,10 +863,10 @@ def chart_fixed_rank_windows(by_index, idx_order):
             tx, ty = (x + bw / 2, y0 - 5 if v >= 0 else y0 + 12)
             txt(out, tx, ty, f"{v:+,.0f}", "sv-mini", "middle", c)
             lx = pl + i * step + step / 2
-            ly = bot + 14
-            out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="end" transform="rotate(-35 {lx:.1f} {ly:.1f})" class="sv-mini">{esc(SHORT.get(k,k))}</text>')
-    out.append(f'<line x1="{panels[0][1]+28}" y1="{top-34}" x2="{panels[0][1]+28}" y2="{bot+62}" stroke="{RULE}"/>')
-    txt(out, W / 2, bot + 62,
+            ly = bot + 50
+            out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="end" transform="rotate(-48 {lx:.1f} {ly:.1f})" class="sv-mini">{esc(SHORT.get(k,k))}</text>')
+    out.append(f'<line x1="{panels[0][1]+28}" y1="{top-34}" x2="{panels[0][1]+28}" y2="{bot+108}" stroke="{RULE}"/>')
+    txt(out, W / 2, bot + 108,
         f"位次迁移（3M→1Y）：{jumps[0][1]} {jumps[0][2]}→{jumps[0][3]}、{jumps[1][1]} {jumps[1][2]}→{jumps[1][3]}；排序键固定为近3月，右图为同一批指数的换窗结果",
         "sv-mini", "middle", MUTED)
     return svg_close(out)
@@ -1553,6 +1559,11 @@ def main():
         f'<tr><td>FIG {n}</td><td>{esc(FIG_RELATION[n][0])}</td><td>{esc(FIG_RELATION[n][1])}</td>'
         f'<td>{esc(FIG_RELATION[n][2])}</td></tr>'
         for n in range(1, 16))
+    # 单日资金流异常板块（TODO 任务 3；数据由 fetch_exchange.py --anomaly-only 生成）
+    anom_path = BASE / "data" / "daily_anomalies.json"
+    anom = json.loads(anom_path.read_text(encoding="utf-8")) if anom_path.exists() else None
+    daily_anomaly_panel = daily_anomaly.build_anomaly_panel(anom)
+
     appendix_panels = f"""
 <div class="section-rule">APPENDIX · 统计敏感性与发布前检查（D-022）</div>
 
@@ -1842,6 +1853,8 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-s
 
 {mr_table}
 
+{daily_anomaly_panel}
+
 {appendix_panels}
 
 <div class="section-rule">APPENDIX · 明细数据与口径</div>
@@ -1919,6 +1932,7 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-s
     audit = accessibility_audit(html)
     with (BASE / "daily_report.md").open("a", encoding="utf-8") as f:
         f.write(build_visual_checks_md(tb, fr, wind, audit))
+        f.write(daily_anomaly.build_anomaly_md(anom))
     print(f"generated: {BASE/'index.html'}, {BASE/'daily_report.md'}, {BASE/'data'/'accessibility_audit.json'}")
     print(f"accessibility: fig={audit['fig_count']} pass={audit['fig_all_pass']} contrast_min={audit['text_contrast_min']} aa={audit['text_contrast_aa_pass']}")
     print(f"total_mv={total_mv:.1f}亿, m3={tot['m3']:.1f}亿, small_growth_m3={small_growth_m3:.1f}亿 ({sg_m3_pct:.1f}%)")

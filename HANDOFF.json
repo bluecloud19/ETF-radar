@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-034",
-  "checkpoint_at": "2026-12-30T17:02:07+08:00",
+  "checkpoint_id": "cp-035",
+  "checkpoint_at": "2026-12-31T00:25:41+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "/workspace/DECISIONS.md",
@@ -58,7 +58,7 @@
   ],
   "next_actions": [
     "跨电脑续接入口：/workspace/跨电脑衔接清单.md（含续接提示词、四类交付物、环境准备、换机演练验收清单；注意 preflight.py 第20行硬编码 ROOT=/workspace，项目须位于 /workspace 根）",
-    "下一交易日三项待办（详见 /workspace/TODO.md，已核实背景）：① FIG13/FIG14 残余数据标签重叠修正（Playwright 逐图截图核验）；② 腾讯云服务器部署 RQData+Git 完整落地方案（步骤细致可操作）；③ 单日资金流异常捕捉+实时解读（588060.SH 12-25 单日净申赎精确值已核实 = 79.95 亿元 Wind 口径、占事件前流通市值约 90%，当前系统仅五档区间净流入、无单日净申赎）",
+    "三项待办已于 2026-12-31 落地（详见 /workspace/TODO.md）：① FIG13/FIG14 残余标签重叠已修正（Playwright 逐图截图核验 15 张 svg.chart，真实重叠/溢出清零、AA 4.86）；② 腾讯云服务器部署 RQData+Git 完整方案已产出 docs/腾讯云服务器部署方案.md；③ 单日资金流异常捕捉+实时解读已补齐（fetch_exchange.py --anomaly-only + daily_anomaly.py + 日报/看板板块；588060.SH 12-25 官方份额差 102.00 亿份×收盘价 0.784 = 79.968 亿，占事件前市值 89.4%，与 Wind 精确值 79.9476 亿偏差 0.03%；注意 115 亿份是 12-24→12-29 跨日累计差，非单日差）",
     "开工第 -1 步：python3 /workspace/scripts/preflight.py（PASS 才动手；FAIL 先恢复；UNKNOWN 如实报告）",
     "以 check_consistency.py --library 扫描本地 + 资料库 + 自动化引用点",
     "D-029 载体 + D-030 主源 + 调度合并已落地（2026-12-30）：云端自动化仅保留 18871183 单任务「主报→复检」，载体 git clone 拉 public 主线、主源公开接口组合；18881267 已删除、18877667 已暂停（周六刷池降本机/手工）；待下一交易日 08:55 实跑验收 B3 闭环",
@@ -208,6 +208,13 @@
       "target": "资料库《续接提示词_统计分析与ETF观察台》（node_id=0v9l4U75CBvmOHhHFmjlE3）+ TODO.md + 跨电脑衔接清单.md + HANDOFF.json",
       "hash_verified_by": "scripts/check_consistency.py",
       "note": "资料库续接提示词同步至 D-030（含三条自动化终态、fetch_exchange.py、588060.SH 单日净申赎精确值 79.95 亿/占事件前市值约 90%、跨电脑衔接清单入口）；TODO.md 任务 3 精确值与口径修正（45%→90%）；HANDOFF cp-033→cp-034"
+    },
+    {
+      "step_id": "continuation-three-todos-20261231",
+      "level": "idem_write",
+      "target": "etf-watch/render.py + etf-watch/fetch_exchange.py + etf-watch/daily_anomaly.py + etf-watch/data/daily_anomalies.json + docs/腾讯云服务器部署方案.md + TODO.md + 跨电脑衔接清单.md + HANDOFF.json + ARTIFACTS.json",
+      "hash_verified_by": "scripts/check_consistency.py",
+      "note": "跨电脑续接三项待办落地：FIG13/14 标签重叠修正（Playwright 逐图核验、AA 4.86）；腾讯云服务器部署 RQData+Git 完整方案；单日资金流异常捕捉+解读（12-25 588060.SH 官方份额差 102 亿份×收盘价 0.784 = 79.968 亿，占事件前市值 89.4%，与 Wind 79.9476 亿偏差 0.03%，报告能自动标出显著异常）；同步清单 cp-033→cp-035、45%→90%、115 亿份→102 亿份单日差口径校正；未改 D-030 主源/阈值/运行态，未做 git push（本会话无 PAT）"
     }
   ],
   "remotes": {

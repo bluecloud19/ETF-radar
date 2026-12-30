@@ -38,6 +38,7 @@ import requests
 import pandas as pd
 
 import trading_calendar
+import daily_anomaly
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data"
@@ -164,20 +165,31 @@ def fetch_tencent(codes: list[tuple[str, str]]) -> dict[str, dict]:
     return out
 
 
-def fetch_sse_nav(code: str) -> float | None:
-    """上交所官方单位净值（commonQuery.do，FUNDID2=code，NAV 去全角￥）。"""
+def fetch_sse_nav_info(code: str) -> tuple[float | None, int | None]:
+    """上交所官方单位净值（commonQuery.do，FUNDID2=code，NAV 去全角￥）与净值日期 TRADING_DAY。"""
     url = ("https://query.sse.com.cn/commonQuery.do"
            "?sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C"
            f"&FUNDID2={code}")
     r = _get(url, {"User-Agent": UA, "Referer": SSE_REFERER})
     res = r.json().get("result", [])
     if not res:
-        return None
+        return None, None
     nav_str = str(res[0].get("NAV", "")).replace("￥", "").replace(",", "")
     try:
-        return float(nav_str)
+        nav = float(nav_str)
     except ValueError:
-        return None
+        nav = None
+    td = res[0].get("TRADING_DAY")
+    try:
+        td_int = int(td)
+    except (TypeError, ValueError):
+        td_int = None
+    return nav, td_int
+
+
+def fetch_sse_nav(code: str) -> float | None:
+    """兼容旧调用：只返回 NAV 数值。"""
+    return fetch_sse_nav_info(code)[0]
 
 
 def fetch_szse_nav(date_str: str) -> dict[str, float]:
@@ -214,11 +226,80 @@ def split_code(c: str) -> tuple[str, str]:
     return code, mkt.lower()
 
 
+def run_anomaly_scan(target: date, cal: dict, latest: dict) -> dict:
+    """逐日份额单日净申赎扫描（TODO 任务 3），只写 data/daily_anomalies.json。
+
+    不触碰 latest.json / run_state.json（HANDOFF do_not_touch）。
+    目标日 NAV 仅在官方净值日期与目标日一致时采用，否则用当日不复权收盘价代理
+    并显式标 nav_source=close_proxy（PITFALL-14 / D-030 诚实边界）。
+    """
+    prev = trading_day_back(target, 1, cal)
+    target_int = int(target.strftime("%Y%m%d"))
+    sse_now, sse_prev = fetch_sse_shares(target.isoformat()), fetch_sse_shares(prev.isoformat())
+    sz_now, sz_prev = fetch_szse_shares(target.isoformat()), fetch_szse_shares(prev.isoformat())
+    entries = ([(u["code"], u["name"], "A股宽基") for u in latest["universe"]]
+               + [(c["code"], c["name"], "跨境QDII") for c in latest["cross_border"]])
+
+    rows: list[dict] = []
+    missing: list[str] = []
+    for code, name, group in entries:
+        c6, mkt = split_code(code)
+        s_now = (sse_now if mkt == "sh" else sz_now).get(c6)
+        s_prev = (sse_prev if mkt == "sh" else sz_prev).get(c6)
+        try:
+            k = fetch_kline(mkt, c6, target_int)
+        except RuntimeError:
+            k = None
+        close = k.get("close") if k else None
+        if s_now is None or s_prev is None or not close:
+            missing.append(code)
+            continue
+        nav, nav_source = close, "close_proxy"
+        if mkt == "sh":
+            try:
+                n, td = fetch_sse_nav_info(c6)
+                if n and td == target_int:
+                    nav, nav_source = n, "official_nav"
+            except RuntimeError:
+                pass
+        flow_yi = (s_now - s_prev) * nav / 1e8
+        prev_mv_yi = s_prev * close / 1e8
+        ratio_pct = flow_yi / prev_mv_yi * 100 if prev_mv_yi > 0 else 0.0
+        dev_pct = (close / nav - 1) * 100 if nav else 0.0
+        rows.append({
+            "code": code, "name": name, "group": group, "date": target.isoformat(),
+            "shares_prev": s_prev, "shares_now": s_now,
+            "delta_shares_yi": round((s_now - s_prev) / 1e8, 4),
+            "close": close, "nav": nav, "nav_source": nav_source,
+            "daily_flow_yi": round(flow_yi, 4),
+            "prev_float_mv_yi": round(prev_mv_yi, 4),
+            "ratio_pct": round(ratio_pct, 3),
+            "dev_pct": round(dev_pct, 3),
+            "amount_yi": round(k.get("amount", 0) / 1e8, 4),
+        })
+        time.sleep(0.03)
+
+    result = daily_anomaly.scan(
+        rows, target.isoformat(), prev.isoformat(),
+        caliber=("单日净申赎 = (份额_t − 份额_{t−1}) × 当日NAV / 1e8（逐日精确口径）；"
+                 "异常强度 = |单日净申赎| / (份额_{t−1} × 当日不复权收盘价 / 1e8) × 100%；"
+                 "NAV 官方日期不等于目标日时用收盘价代理并标 close_proxy；"
+                 "与五档区间端点差分近似（PITFALL-14）区分，禁止混称精确"),
+    )
+    result["missing"] = missing
+    result["generated_at"] = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
+    out_path = DATA / "daily_anomalies.json"
+    out_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    return result
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="取数目标交易日 YYYY-MM-DD（默认上一交易日）")
     ap.add_argument("--write", action="store_true", help="落盘写 latest.json（默认 dry-run）")
     ap.add_argument("--out", default=None, help="raw 中间结果输出路径（可选）")
+    ap.add_argument("--anomaly-only", action="store_true",
+                    help="只扫描逐日份额单日净申赎并写 data/daily_anomalies.json（不触碰 latest.json/run_state.json）")
     args = ap.parse_args()
 
     cal = trading_calendar.load_calendar()
@@ -233,6 +314,22 @@ def main() -> int:
     # 读 latest.json 现状
     latest_path = DATA / "latest.json"
     d = json.loads(latest_path.read_text(encoding="utf-8"))
+    if args.anomaly_only:
+        res = run_anomaly_scan(target, cal, d)
+        print(json.dumps({
+            "target_date": res["date"],
+            "prev_trading_date": res["prev_trading_date"],
+            "scanned": res["sample_stats"]["scanned"],
+            "missing": len(res["missing"]),
+            "anomaly_count": res["anomaly_count"],
+            "extreme_count": res["extreme_count"],
+            "top3": [{"code": a["code"], "name": a["name"],
+                      "daily_flow_yi": a["daily_flow_yi"], "ratio_pct": a["ratio_pct"],
+                      "level": a["level"], "nav_source": a["nav_source"]}
+                     for a in res["anomalies"][:3]],
+            "written": str(DATA / "daily_anomalies.json"),
+        }, ensure_ascii=False, indent=2))
+        return 0
     uni = d["universe"]
     xb = d["cross_border"]
 
@@ -421,6 +518,13 @@ def main() -> int:
             "missing_fields": missing_fields,
         })
         rs_path.write_text(json.dumps(rs, ensure_ascii=False, indent=2), encoding="utf-8")
+        # 单日资金流异常扫描（TODO 任务 3）：独立落 data/daily_anomalies.json，不写运行态
+        anom = run_anomaly_scan(target, cal, d)
+        summary["daily_anomalies"] = {
+            "scanned": anom["sample_stats"]["scanned"],
+            "anomaly_count": anom["anomaly_count"],
+            "extreme_count": anom["extreme_count"],
+        }
         summary["written"] = True
     else:
         summary["written"] = False
