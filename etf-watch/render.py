@@ -15,6 +15,7 @@ from pathlib import Path
 
 import quant_checks
 import daily_anomaly
+import raise_stake_monitor
 
 BASE = Path(__file__).resolve().parent
 DATA = BASE / "data" / "latest.json"
@@ -1563,6 +1564,10 @@ def main():
     anom_path = BASE / "data" / "daily_anomalies.json"
     anom = json.loads(anom_path.read_text(encoding="utf-8")) if anom_path.exists() else None
     daily_anomaly_panel = daily_anomaly.build_anomaly_panel(anom)
+    # 举牌线缓冲监测板块（公开接口反推，D-030 维度；数据由 raise_stake_monitor.py 生成）
+    stake_path = BASE / "data" / "stake_line_monitor.json"
+    stake = json.loads(stake_path.read_text(encoding="utf-8")) if stake_path.exists() else None
+    stake_line_panel = raise_stake_monitor.build_panel(stake) if stake else ""
 
     appendix_panels = f"""
 <div class="section-rule">APPENDIX · 统计敏感性与发布前检查（D-022）</div>
@@ -1855,6 +1860,8 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-s
 
 {daily_anomaly_panel}
 
+{stake_line_panel}
+
 {appendix_panels}
 
 <div class="section-rule">APPENDIX · 明细数据与口径</div>
@@ -1933,6 +1940,8 @@ footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-s
     with (BASE / "daily_report.md").open("a", encoding="utf-8") as f:
         f.write(build_visual_checks_md(tb, fr, wind, audit))
         f.write(daily_anomaly.build_anomaly_md(anom))
+        if stake:
+            f.write(raise_stake_monitor.build_md(stake))
     print(f"generated: {BASE/'index.html'}, {BASE/'daily_report.md'}, {BASE/'data'/'accessibility_audit.json'}")
     print(f"accessibility: fig={audit['fig_count']} pass={audit['fig_all_pass']} contrast_min={audit['text_contrast_min']} aa={audit['text_contrast_aa_pass']}")
     print(f"total_mv={total_mv:.1f}亿, m3={tot['m3']:.1f}亿, small_growth_m3={small_growth_m3:.1f}亿 ({sg_m3_pct:.1f}%)")
