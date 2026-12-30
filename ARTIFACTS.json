@@ -9,10 +9,10 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "c5d5bbaad5c3b962bdc3d17d7f309927f80adeb0b2574c7db6c137bf80514d25",
-      "bytes": 52180,
-      "mtime": "2026-12-30 12:53:16",
-      "note": "最新决策 D-030"
+      "sha256": "cc39ad50d97f0477d9547d48d3f57ac30a716d2499911cd5b3e7f5a9098f3df7",
+      "bytes": 55433,
+      "mtime": "2026-12-30 14:11:14",
+      "note": "最新决策 D-030（D-029 载体转向正文已回写）"
     },
     {
       "path": "AGENT.md",
@@ -25,9 +25,9 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "2f61c0724b9bb9af37572ae596b054678ab7b4c1eb99bcddd458cc62ef2a6592",
-      "bytes": 14296,
-      "mtime": "2026-12-30 11:50:20"
+      "sha256": "ee4e1e4cc1be5db4d50b04a0dad47ebd05ca5d0d6adf79a16690c6d623ff333a",
+      "bytes": 14386,
+      "mtime": "2026-12-30 14:12:22"
     },
     {
       "path": "ENVIRONMENT.json",
@@ -63,9 +63,9 @@
     {
       "path": "etf-watch/未解决问题总账.md",
       "role": "总账",
-      "sha256": "bb2a7e647f13d71e5e5b667bba8f40e4885aebe61d8fc97e32f84346d88ec3e7",
+      "sha256": "6b3441dd2ba91407611687021c6baa363aee4e4f6fa38b534f7ed0a95083eee2",
       "bytes": 43852,
-      "mtime": "2026-12-30 12:46:59",
+      "mtime": "2026-12-30 14:11:16",
       "note": "A29/B13/C1/D9 主汇总"
     },
     {

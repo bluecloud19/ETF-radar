@@ -77,7 +77,7 @@
     "全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
     "运行态 data/run_state.json、data/recheck_state.json、data/latest.json（未经实跑不得手工改写）",
     "凭据明文（仅环境变量 / 权限 600 文件 / 用户本机运行）",
-    "三条自动化的调度时间与交易日闸门退出码语义"
+    "三条自动化的调度时间与交易日闸门退出码语义（D-029 决定③ 09:05 提前/合并属 do_not_touch，执行前须用户明确授权）"
   ],
   "automation_result_paths": {
     "note": "仅作账号级元数据线索，不等于本会话可读产物：每次自动化触发创建独立 runtime，/task/<runtime_id> 属于该次运行沙箱；本会话 /task 目录不存在，全盘 find 仅命中 /proc/*/task，故不能据此断言实跑成功或失败（2026-12-29 实证）",

@@ -29,7 +29,7 @@
 | **派生物（可重建）** | `index.html`、`daily_report.md`、`weekly/*.md` | 由脚本重跑生成 |
 | | `FIG2_双柱图预览.png`、`搜索方式反思_汇报一页.html` | 一次性产物 |
 | **脚本** | `render.py`、`quant_checks.py`、`provenance_check.py`、`completeness_check.py`、`refresh_references.py`、`trading_calendar.py`、`weekly_review.py` | 工具，唯一入口 `render.py` |
-| **环境与试验清单** | `新会话环境核验与接口恢复清单.md`、`数据源稳定性试验方案.md`、`跨会话续接工程框架_调研与方案.md` | 开工第 -1 步（D-023）、数据源稳定性试验（任务 #5 已完成 E1–E6、D-028 裁决米筐升现行主源；天勤暂定备选、后续升级 D-029 起）与五层框架调研（D-024） |
+| **环境与试验清单** | `新会话环境核验与接口恢复清单.md`、`数据源稳定性试验方案.md`、`跨会话续接工程框架_调研与方案.md` | 开工第 -1 步（D-023）、数据源稳定性试验（任务 #5 已完成 E1–E6、D-028 裁决米筐升现行主源；天勤暂定备选、后续升级 D-031 起）与五层框架调研（D-024） |
 | **续接门禁脚本** | `/workspace/scripts/preflight.py`、`check_consistency.py`、`refresh_artifacts.py`、`pack_handoff.sh`、`push_remote.sh` | D-024/D-025：开工只读门禁、编辑后一致性扫描、产物哈希刷新、交接打包、远端 Git 推送（私有远端 `github.com/bluecloud19/ETF-radar` 已由用户本机首推至 `98b4987`，云端沙箱凭用户上传单仓 90 天 Fine-grained PAT 单次进程直推至 `725389e`；runtime clone 与 B3 仍待验） |
 
 ## 三、Statistical Thinking（`/workspace/statistical-thinking/`）
