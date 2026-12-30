@@ -524,7 +524,7 @@
         "kline_sh": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/{code}?select=date,open,high,low,close,volume,amount&begin=-20&end=-1",
         "kline_sz": "https://yunhq.sse.com.cn:32042/v1/sz1/dayk/{code}?select=date,open,high,low,close,volume,amount&begin=-20&end=-1",
         "nav_sse": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C&FUNDID2={code}（NAV 带全角￥，须去符号；Referer: https://www.sse.com.cn/）",
-        "nav_szse": "https://fund.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1945&TABKEY=tab1（ETF列表+净值 xlsx；Referer: https://fund.szse.cn/）",
+        "nav_szse": "https://www.sse.org.cn/api/report/ShowReport?SHOWTYPE=xls&CATALOGID=1953&txtQueryDate={date}&tab1PAGENO=1&random={rnd}&TABKEY=tab1（开放式基金净值，字段 Code/Name/Size/NAV，单页1024行；Referer: https://www.szse.cn/；注：2026-12-30 复核，原 CATALOGID=1945 为「当前规模」表、非净值，已订正为 1953）",
         "quote_tencent": "https://qt.gtimg.cn/q={code}（09:15 前 T−1 截面，PITFALL-12）"
       }
     }

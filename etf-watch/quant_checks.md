@@ -194,7 +194,7 @@
 
 ## 四、数据溯源与口径
 
-- **数据源**：交易所公开接口组合（D-030）：上交所 commonQuery.do 份额 + 深交所 fund.szse.cn 份额 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 NAV/IOPV；Wind Finance MCP（get_fund_info 申购赎回状态 + get_fund_performance 日频收盘价/单位净值/IOPV溢折率）
+- **数据源**：交易所公开接口组合（D-030）：上交所 commonQuery.do 份额/NAV + 深交所 fund.szse.cn 份额 + 深交所 www.sse.org.cn CATALOGID=1953 净值 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 IOPV/兜底；Wind Finance MCP（get_fund_info 申购赎回状态 + get_fund_performance 日频收盘价/单位净值/IOPV溢折率）
 
 - **偏离度**：统一 `(收盘价 / 当日单位净值 − 1) × 100%`；已弃用 Wind 快照「贴水率」字段。
 - **事件序列**：`510300.OF` 与 `510300.SH` 数值重复已去重；自算偏离与该序列 Wind「IOPV溢折率」平均绝对差约 0.05pp。

@@ -1,8 +1,8 @@
 {
   "meta": {
     "data_date": "2026-12-29",
-    "generated_at": "2026-12-30 15:35",
-    "source": "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额 + 深交所 fund.szse.cn 份额 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 NAV/IOPV",
+    "generated_at": "2026-12-30 15:56",
+    "source": "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额/NAV + 深交所 fund.szse.cn 份额 + 深交所 www.sse.org.cn CATALOGID=1953 净值 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 IOPV/兜底",
     "flow_unit": "亿元",
     "deviation_formula": "(收盘价 / 当日单位净值 - 1) × 100%",
     "coverage": "9个A股宽基指数，最新流通市值 ≥1亿元的纯被动ETF共124只（已排除5只增强策略ETF）；另设6只跨境QDII对照。标的池清单见 data/universe.json",
@@ -18,7 +18,7 @@
       "new_pitfall": "PITFALL-10：同一响应内跨列单位混用（元/万元/百万元/亿元），必须逐列读 columns[].unit"
     },
     "flow_caliber": "五档净流入 = Δ份额 × 当日收盘价（端点差分近似，PITFALL-14 B级偏低，禁止宣称精确；逐日精确 ΣΔunits×nav 仅本机/手工米筐可得）",
-    "nav_note": "NAV 为最新披露单位净值（A股对应 T-1 收盘净值；跨境 QDII 遵循官方披露日、可能滞后）",
+    "nav_note": "NAV 沪市=上交所 commonQuery.do、深市=www.sse.org.cn 开放式基金净值（CATALOGID=1953）；跨境 QDII 官方列表缺失/滞后时用腾讯兜底并标注",
     "iopv_note": "IOPV 无公开历史接口，取腾讯实时参考净值（[78]），仅作锚偏移辅助检验"
   },
   "style_buckets": {
@@ -2204,7 +2204,7 @@
       "name": "日经ETF华夏",
       "close": 2.024,
       "nav": 1.957,
-      "iopv": 1.97,
+      "iopv": 1.9693,
       "max_dev": 21.0049,
       "max_date": "2024-01-23",
       "min_dev": -2.7628,
@@ -2216,7 +2216,7 @@
       "name": "恒生科技ETF华夏",
       "close": 0.439,
       "nav": 0.4385,
-      "iopv": 0.4374,
+      "iopv": 0.4373,
       "max_dev": 9.4346,
       "max_date": "2025-04-07",
       "min_dev": -7.0618,

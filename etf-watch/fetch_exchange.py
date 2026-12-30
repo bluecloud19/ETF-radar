@@ -164,6 +164,41 @@ def fetch_tencent(codes: list[tuple[str, str]]) -> dict[str, dict]:
     return out
 
 
+def fetch_sse_nav(code: str) -> float | None:
+    """上交所官方单位净值（commonQuery.do，FUNDID2=code，NAV 去全角￥）。"""
+    url = ("https://query.sse.com.cn/commonQuery.do"
+           "?sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C"
+           f"&FUNDID2={code}")
+    r = _get(url, {"User-Agent": UA, "Referer": SSE_REFERER})
+    res = r.json().get("result", [])
+    if not res:
+        return None
+    nav_str = str(res[0].get("NAV", "")).replace("￥", "").replace(",", "")
+    try:
+        return float(nav_str)
+    except ValueError:
+        return None
+
+
+def fetch_szse_nav(date_str: str) -> dict[str, float]:
+    """深交所官方开放式基金净值（www.sse.org.cn CATALOGID=1953，返回 {code: nav}）。"""
+    rnd = __import__("random").random()
+    url = ("https://www.sse.org.cn/api/report/ShowReport"
+           "?SHOWTYPE=xls&CATALOGID=1953"
+           f"&txtQueryDate={date_str}&tab1PAGENO=1&random={rnd}&TABKEY=tab1")
+    r = _get(url, {"User-Agent": UA, "Referer": "https://www.szse.cn/"}, timeout=30)
+    df = pd.read_excel(io.BytesIO(r.content), header=0)
+    out: dict[str, float] = {}
+    for _, row in df.iterrows():
+        try:
+            code = str(int(row["Code"])).zfill(6)
+            nav = float(row["NAV"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        out[code] = nav
+    return out
+
+
 def _chunks(seq, size):
     for i in range(0, len(seq), size):
         yield seq[i:i + size]
@@ -229,7 +264,21 @@ def main() -> int:
             kline_map[code] = k
         time.sleep(0.05)
 
-    # ---- 3. nav/iopv：腾讯批量 ----
+    # ---- 3. nav：沪=上交所 commonQuery.do 逐只；深=www.sse.org.cn CATALOGID=1953 全量；腾讯仅 IOPV + 兜底 ----
+    sse_nav_map: dict[str, float | None] = {}
+    for code, mkt in sh_codes:
+        try:
+            sse_nav_map[code] = fetch_sse_nav(code)
+        except RuntimeError:
+            sse_nav_map[code] = None
+        time.sleep(0.05)
+
+    szse_nav_map: dict[str, float] = {}
+    try:
+        szse_nav_map = fetch_szse_nav(target.isoformat())
+    except RuntimeError:
+        pass
+
     tencent: dict[str, dict] = {}
     for batch in _chunks(sh_codes + sz_codes, 45):
         try:
@@ -260,7 +309,9 @@ def main() -> int:
         miss = []
         close = kline_map.get(code, {}).get("close")
         amount = kline_map.get(code, {}).get("amount")
-        nav = tencent.get(code, {}).get("nav")
+        nav = sse_nav_map.get(code) if mkt == "sh" else szse_nav_map.get(code)
+        if nav is None:
+            nav = tencent.get(code, {}).get("nav")  # 兜底（跨境 QDII 等官方列表缺失/滞后）
         iopv = tencent.get(code, {}).get("iopv")
         shares_now = shares_of(code, "now")
 
@@ -306,10 +357,12 @@ def main() -> int:
 
     new_xb = []
     for c in xb:
-        code, _ = split_code(c["code"])
+        code, mkt = split_code(c["code"])
         row = dict(c)
         close = kline_map.get(code, {}).get("close")
-        nav = tencent.get(code, {}).get("nav")
+        nav = sse_nav_map.get(code) if mkt == "sh" else szse_nav_map.get(code)
+        if nav is None:
+            nav = tencent.get(code, {}).get("nav")  # 跨境 QDII 兜底（官方列表滞后/缺失）
         iopv = tencent.get(code, {}).get("iopv")
         if close is None:
             close = c.get("close")
@@ -328,11 +381,11 @@ def main() -> int:
     meta["data_date"] = target.isoformat()
     meta["generated_at"] = datetime.now(CST).strftime("%Y-%m-%d %H:%M")
     meta["source"] = (
-        "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额 + 深交所 fund.szse.cn 份额"
-        " + yunhq 沪深日K 收盘/成交额 + 腾讯行情 NAV/IOPV"
+        "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额/NAV + 深交所 fund.szse.cn 份额"
+        " + 深交所 www.sse.org.cn CATALOGID=1953 净值 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 IOPV/兜底"
     )
     meta["flow_caliber"] = "五档净流入 = Δ份额 × 当日收盘价（端点差分近似，PITFALL-14 B级偏低，禁止宣称精确；逐日精确 ΣΔunits×nav 仅本机/手工米筐可得）"
-    meta["nav_note"] = "NAV 为最新披露单位净值（A股对应 T-1 收盘净值；跨境 QDII 遵循官方披露日、可能滞后）"
+    meta["nav_note"] = "NAV 沪市=上交所 commonQuery.do、深市=www.sse.org.cn 开放式基金净值（CATALOGID=1953）；跨境 QDII 官方列表缺失/滞后时用腾讯兜底并标注"
     meta["iopv_note"] = "IOPV 无公开历史接口，取腾讯实时参考净值（[78]），仅作锚偏移辅助检验"
 
     summary = {

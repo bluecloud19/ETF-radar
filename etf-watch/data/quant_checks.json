@@ -1,9 +1,9 @@
 {
   "meta": {
     "data_date": "2026-12-29",
-    "generated_at": "2026-12-30 15:35",
+    "generated_at": "2026-12-30 15:56",
     "quant_checked_at": "2026-12-26 09:25",
-    "source": "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额 + 深交所 fund.szse.cn 份额 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 NAV/IOPV；Wind Finance MCP（get_fund_info 申购赎回状态 + get_fund_performance 日频收盘价/单位净值/IOPV溢折率）",
+    "source": "交易所公开接口组合（D-030）：上交所 commonQuery.do 份额/NAV + 深交所 fund.szse.cn 份额 + 深交所 www.sse.org.cn CATALOGID=1953 净值 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 IOPV/兜底；Wind Finance MCP（get_fund_info 申购赎回状态 + get_fund_performance 日频收盘价/单位净值/IOPV溢折率）",
     "n_checks": 8,
     "alpha_bonferroni": 0.00625,
     "disclaimer": "以下为券商/基金公司公开方法论命题的量化复算与机制判别，不构成统计显著性检验或投资建议。"
@@ -474,14 +474,14 @@
       "name": "日经ETF华夏",
       "close": 2.024,
       "nav": 1.957,
-      "iopv": 1.97,
+      "iopv": 1.9693,
       "max_dev": 21.0049,
       "max_date": "2024-01-23",
       "min_dev": -2.7628,
       "min_date": "2020-03-18",
       "theme": "日经225",
       "dev": 3.4236075625958096,
-      "anchor_gap": 0.6642820643842473,
+      "anchor_gap": 0.6285130301481923,
       "p10y": 0.26028633660790945,
       "status": "开放申购|开放赎回"
     },
@@ -490,14 +490,14 @@
       "name": "恒生科技ETF华夏",
       "close": 0.439,
       "nav": 0.4385,
-      "iopv": 0.4374,
+      "iopv": 0.4373,
       "max_dev": 9.4346,
       "max_date": "2025-04-07",
       "min_dev": -7.0618,
       "min_date": "2022-03-16",
       "theme": "恒生科技",
       "dev": 0.11402508551880963,
-      "anchor_gap": 0.25085518814138563,
+      "anchor_gap": 0.273660205245152,
       "p10y": 0.43499339768184625,
       "status": "暂停申购|暂停赎回"
     }

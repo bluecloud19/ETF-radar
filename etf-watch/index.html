@@ -67,7 +67,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <div class="masthead">ETF WATCH · 宽基资金偏好与折溢价监测</div>
 <h1>资金继续向中小成长倾斜，跨境溢价已是供给问题</h1>
 <p class="deck">近3月大盘蓝筹仍承接主力，中小盘与成长科技合计占比 48.3%；A股宽基偏离均值仅 0.086%，而 纳指科技ETF景顺 溢价 +41.45% 逼近十年峰值。</p>
-<div class="metaline"><span>数据截至 2026-12-29 收盘｜生成于 2026-12-30 15:35（每交易日 08:55 主报 / 09:05 完备性复检）</span><span>9个A股宽基指数，最新流通市值 ≥1亿元的纯被动ETF共124只（已排除5只增强策略ETF）；另设6只跨境QDII对照。标的池清单见 data/universe.json</span></div>
+<div class="metaline"><span>数据截至 2026-12-29 收盘｜生成于 2026-12-30 15:56（每交易日 08:55 主报 / 09:05 完备性复检）</span><span>9个A股宽基指数，最新流通市值 ≥1亿元的纯被动ETF共124只（已排除5只增强策略ETF）；另设6只跨境QDII对照。标的池清单见 data/universe.json</span></div>
 </header>
 
 <div class="kpis">
@@ -753,12 +753,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <text x="234.0" y="248.0" text-anchor="end" class="sv-label" fill="#1A1A1A">日经ETF华夏</text>
 <text x="234.0" y="262.0" text-anchor="end" class="sv-mini" fill="#2B5B84">开放申购</text>
 <text x="357.4" y="248.0" text-anchor="start" class="sv-val" fill="#B94A3B">+3.42%</text>
-<text x="357.4" y="262.0" text-anchor="start" class="sv-mini" fill="#5A5F66">锚差 0.664% · 十年分位 26%</text>
+<text x="357.4" y="262.0" text-anchor="start" class="sv-mini" fill="#5A5F66">锚差 0.629% · 十年分位 26%</text>
 <rect x="309.0" y="275" width="1.3" height="18" fill="#B94A3B" opacity="0.85"/>
 <text x="234.0" y="288.0" text-anchor="end" class="sv-label" fill="#1A1A1A">恒生科技ETF华夏</text>
 <text x="234.0" y="302.0" text-anchor="end" class="sv-mini" fill="#8A5F1B">暂停申购</text>
 <text x="318.3" y="288.0" text-anchor="start" class="sv-val" fill="#B94A3B">+0.11%</text>
-<text x="318.3" y="302.0" text-anchor="start" class="sv-mini" fill="#5A5F66">锚差 0.251% · 十年分位 43%</text>
+<text x="318.3" y="302.0" text-anchor="start" class="sv-mini" fill="#5A5F66">锚差 0.274% · 十年分位 43%</text>
 </svg>
 <div class="callout"><b>反例与边界：</b>恒生科技ETF同样暂停申购却为 −0.46%，故「暂停申购」是必要非充分条件；换手强度与资金强度呈负秩相关（ρ=−0.667，n=9）但未过多重检验校正；「托底」获四窗口同号与 9/9 扩散支持，「筑底」仍待前瞻验证。</div>
 </figure>
@@ -1404,7 +1404,7 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-si
 <li><b>同类归并</b>：同一跟踪指数的不同管理人 ETF 合并统计资金与市值，偏离度取等权均值；标的池为 9 个指数下最新流通市值 ≥1 亿元的纯被动宽基 ETF 全量 124 只（排除 5 只增强策略 ETF；不含流通市值 &lt;1 亿产品 28 只与跨境 QDII 6 只）。内部保留 ≥10 亿元核心层 73 只作为研报复现与事件窗口对照层（历史回溯按当时样本池如实保留，不篡改）。</li>
 <li><b>可视化纪律</b>（对应 Poldrack《Statistical Thinking》逐章案例）：条形图零基线保证 lie factor = 1；展示十年区间与双期对照而非单一均值；先归一化（除以流通市值、除以十年度量）再比较；直接标注避免图例往返；异常跨境标的单独成图。</li>
 <li><b>反排行榜与换窗稳健性</b>（Spiegelhalter《The Art of Statistics》Fig 9.2；Mlodinow《The Drunkard's Walk》）：偏离度以随规模收窄的 95%/99.8% 控制限筛出核查对象，不对全体 ETF 按偏离率排榜；资金偏好以「固定排序键、只换时间窗」双图并列近3月与近1年，抑制排名可外推错觉。两图均为描述性检查，不含 p 值显著性宣称。</li>
-<li><b>颜色约定</b>：<span class="up">红色＝净流入/溢价</span>，<span class="down">绿色＝净流出/折价</span>（中国市场惯例）；货币符号默认 ¥。数据源：交易所公开接口组合（D-030）：上交所 commonQuery.do 份额 + 深交所 fund.szse.cn 份额 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 NAV/IOPV；量化检验新增 Wind 申购赎回状态与「9·24」日频序列（2026-12-26 09:25）。完整检验报告见 <code>quant_checks.md</code>。不构成投资建议。</li>
+<li><b>颜色约定</b>：<span class="up">红色＝净流入/溢价</span>，<span class="down">绿色＝净流出/折价</span>（中国市场惯例）；货币符号默认 ¥。数据源：交易所公开接口组合（D-030）：上交所 commonQuery.do 份额/NAV + 深交所 fund.szse.cn 份额 + 深交所 www.sse.org.cn CATALOGID=1953 净值 + yunhq 沪深日K 收盘/成交额 + 腾讯行情 IOPV/兜底；量化检验新增 Wind 申购赎回状态与「9·24」日频序列（2026-12-26 09:25）。完整检验报告见 <code>quant_checks.md</code>。不构成投资建议。</li>
 </ul>
 </details>
 
