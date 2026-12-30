@@ -57,6 +57,7 @@
     }
   ],
   "next_actions": [
+    "跨电脑续接入口：/workspace/跨电脑衔接清单.md（含续接提示词、四类交付物、环境准备、换机演练验收清单；注意 preflight.py 第20行硬编码 ROOT=/workspace，项目须位于 /workspace 根）",
     "下一交易日三项待办（详见 /workspace/TODO.md，已核实背景）：① FIG13/FIG14 残余数据标签重叠修正（Playwright 逐图截图核验）；② 腾讯云服务器部署 RQData+Git 完整落地方案（步骤细致可操作）；③ 单日资金流异常捕捉+实时解读（588060.SH 12-25 单日净申赎约80亿、占流通市值约45%，当前系统仅五档区间净流入、无单日净申赎）",
     "开工第 -1 步：python3 /workspace/scripts/preflight.py（PASS 才动手；FAIL 先恢复；UNKNOWN 如实报告）",
     "以 check_consistency.py --library 扫描本地 + 资料库 + 自动化引用点",
