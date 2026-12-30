@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-032",
-  "checkpoint_at": "2026-12-30T14:43:03+08:00",
+  "checkpoint_id": "cp-033",
+  "checkpoint_at": "2026-12-30T16:28:59+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "/workspace/DECISIONS.md",
@@ -57,6 +57,7 @@
     }
   ],
   "next_actions": [
+    "下一交易日三项待办（详见 /workspace/TODO.md，已核实背景）：① FIG13/FIG14 残余数据标签重叠修正（Playwright 逐图截图核验）；② 腾讯云服务器部署 RQData+Git 完整落地方案（步骤细致可操作）；③ 单日资金流异常捕捉+实时解读（588060.SH 12-25 单日净申赎约80亿、占流通市值约45%，当前系统仅五档区间净流入、无单日净申赎）",
     "开工第 -1 步：python3 /workspace/scripts/preflight.py（PASS 才动手；FAIL 先恢复；UNKNOWN 如实报告）",
     "以 check_consistency.py --library 扫描本地 + 资料库 + 自动化引用点",
     "D-029 载体 + D-030 主源 + 调度合并已落地（2026-12-30）：云端自动化仅保留 18871183 单任务「主报→复检」，载体 git clone 拉 public 主线、主源公开接口组合；18881267 已删除、18877667 已暂停（周六刷池降本机/手工）；待下一交易日 08:55 实跑验收 B3 闭环",
@@ -206,7 +207,7 @@
     "configured_at": "2026-12-29",
     "state": "cloud_sandbox_direct_push_verified",
     "baseline_commit": "98b4987",
-    "latest_commit": "154f295",
+    "latest_commit": "438cf78",
     "cloud_push_verified_at": "2026-12-29",
     "note": "用户本机路径 A1 推送至 98b4987 后，云端沙箱凭用户上传的单仓 90 天 Fine-grained PAT 直接提交并推送至 725389e（56811ae..725389e HEAD -> master）；origin 保持无凭据、token 不落明文；自动化 runtime clone 能力待下一交易日实跑验证；B3 仍挂账"
   }

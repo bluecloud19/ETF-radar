@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-30T15:56:32+08:00",
+  "generated_at": "2026-12-30T16:29:48+08:00",
   "data_date": "2026-12-29",
   "run_state_status": "OK",
   "recheck_state_status": "NOT_RUN",
@@ -25,9 +25,9 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "3eefde1f14df8205006aded19b9420c4c40c4e0a179fd61135b97a78caa91083",
-      "bytes": 15483,
-      "mtime": "2026-12-30 14:44:14"
+      "sha256": "695d2c3defeffcb35586cac5edc76616ff1b819620521ba9a92c4214d4accee6",
+      "bytes": 15915,
+      "mtime": "2026-12-30 16:29:41"
     },
     {
       "path": "ENVIRONMENT.json",
@@ -137,7 +137,7 @@
       "role": "审计结果",
       "sha256": "4a811ad282342dca8f2a10d08b8dd5ff6d81604e0678e0bc24fa7beeb3eed83e",
       "bytes": 6371,
-      "mtime": "2026-12-30 15:56:08",
+      "mtime": "2026-12-30 16:20:45",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "17 SVG 全通过"
     }
@@ -146,18 +146,18 @@
     {
       "path": "etf-watch/index.html",
       "role": "派生物-看板",
-      "sha256": "4f4fac4f358dc2f67b2807fb4696056db4a777c53d1ed47e9783211285443406",
-      "bytes": 246110,
-      "mtime": "2026-12-30 15:56:08",
+      "sha256": "3c20324af03be7598e374d44fbfd4d3d6532ddaab06ea466e42afa0034c9acc1",
+      "bytes": 246000,
+      "mtime": "2026-12-30 16:20:45",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "15 FIG"
     },
     {
       "path": "etf-watch/daily_report.md",
       "role": "派生物-日报",
-      "sha256": "50bed255c7fdb642c8ce9870532124f951970d4eeaab9d551e6dded9f0c7c255",
-      "bytes": 81404,
-      "mtime": "2026-12-30 15:56:08",
+      "sha256": "fd3f135a27c47ca628e6e76c82dc832aaf9bd2994c929d51f15493fa237429e2",
+      "bytes": 81406,
+      "mtime": "2026-12-30 16:20:45",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "含 124 只宽表"
     },
@@ -166,7 +166,7 @@
       "role": "派生物-量化检验",
       "sha256": "97396732b46b6aba265f47b264fa68afe2f3528726586137f572f56e632b47f0",
       "bytes": 14565,
-      "mtime": "2026-12-30 15:56:08",
+      "mtime": "2026-12-30 16:20:45",
       "rebuild_cmd": "python3 etf-watch/quant_checks.py"
     },
     {
