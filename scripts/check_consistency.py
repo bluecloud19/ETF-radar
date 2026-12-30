@@ -104,7 +104,7 @@ def main():
 
     print("CONSISTENCY:", "PASS" if not issues else "FAIL")
     print(f"  decisions_latest={ids[-1] if ids else None}, agent_rules={rules}, library={lib_state}")
-    print("  online_checks_required: 三条自动化 18871183 / 18881267 / 18877667 须经平台工具核对 preflight 前置与 D-025 运行态回写引用")
+    print("  online_checks_required: 自动化 18871183（ACTIVE 主报→复检单任务）须经平台工具核对 preflight 前置与 D-025 直写回写引用；18877667 已暂停、18881267 已删除")
     for it in issues:
         print("  [ISSUE]", it)
     return 0 if not issues else 1

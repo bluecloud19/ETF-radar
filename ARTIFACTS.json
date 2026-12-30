@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-30T11:50:01+08:00",
+  "generated_at": "2026-12-30T14:45:24+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,9 +9,9 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "cc39ad50d97f0477d9547d48d3f57ac30a716d2499911cd5b3e7f5a9098f3df7",
-      "bytes": 55433,
-      "mtime": "2026-12-30 14:11:14",
+      "sha256": "a9bb7084e09e5eff5d842598e121fbf369febeacbaa47b226f780284bbade74a",
+      "bytes": 56324,
+      "mtime": "2026-12-30 14:40:43",
       "note": "最新决策 D-030（D-029 载体转向正文已回写）"
     },
     {
@@ -19,22 +19,22 @@
       "role": "SSOT-硬规则",
       "sha256": "ac982c2a2c62a1c7c20d38012a72e62e095415f04e8d611144cdf2ff259373b6",
       "bytes": 8770,
-      "mtime": "2026-12-29 23:36:51",
+      "mtime": "2026-12-30 11:48:37",
       "note": "7 条"
     },
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "ee4e1e4cc1be5db4d50b04a0dad47ebd05ca5d0d6adf79a16690c6d623ff333a",
-      "bytes": 14386,
-      "mtime": "2026-12-30 14:12:22"
+      "sha256": "3eefde1f14df8205006aded19b9420c4c40c4e0a179fd61135b97a78caa91083",
+      "bytes": 15483,
+      "mtime": "2026-12-30 14:44:14"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
-      "sha256": "ff8eb03a1fcc225806c147df635169f0c81ae68cb457b0ad0bf1c2d4009b17b5",
-      "bytes": 11592,
-      "mtime": "2026-12-30 00:04:32"
+      "sha256": "e1395b32f06f333d05687835c87eda5166d1f79201cc0f8af86b36d11ed0dd91",
+      "bytes": 11606,
+      "mtime": "2026-12-30 14:44:53"
     },
     {
       "path": "requirements.lock",
@@ -49,15 +49,15 @@
       "role": "开工门禁",
       "sha256": "fc2250e172b300b1a94275bb9db25f92d4b6b9aa8ebd9eeda7b625e3e54b0d6a",
       "bytes": 8273,
-      "mtime": "2026-12-29 12:06:54",
+      "mtime": "2026-12-30 11:39:34",
       "note": "只读/无副作用/不联网"
     },
     {
       "path": "scripts/check_consistency.py",
       "role": "一致性扫描",
-      "sha256": "6180deaa4d292a3390a467eb60a1413b0227d77450f32a3be46b370f908ac1cd",
-      "bytes": 4858,
-      "mtime": "2026-12-29 11:30:43",
+      "sha256": "c004439113ec3656e112a9c5b28cf7ec7adbfdaca0dc49a1b4ba95b63297d7fd",
+      "bytes": 4905,
+      "mtime": "2026-12-30 14:45:18",
       "note": "本地+资料库"
     },
     {

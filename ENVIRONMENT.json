@@ -143,9 +143,9 @@
       "stale_web_20261225": "v53EMIs9mijCseJ7C6xVRy"
     },
     "automations": {
-      "18871183": "每 A 股交易日 08:55 主报（D-028 18 项 PITFALL 与 ricequant_daily_primary_v1 当前实际执行主源 + D-024 preflight 开工前置 + D-025 账号级运行态回写）",
-      "18881267": "每 A 股交易日 09:05 完备性复检与定点补跑（D-028 18 项 PITFALL 与当前实际执行主源 + D-025 账号级运行态回写）",
-      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（D-028 18 项 PITFALL 与当前实际执行主源 + D-025 账号级运行态回写）"
+      "18871183": "每 A 股交易日 08:55 主报→复检单任务（D-030 云端公开接口组合 + D-029 git clone 载体 + 18 项 PITFALL + D-024 preflight + D-025 直写回写）",
+      "18877667": "每周六 09:00 研报复现复盘与标的池刷新（已暂停 PAUSED，降本机/手工；本机/手工按 D-028 米筐主源）",
+      "note": "18881267（09:05 复检）已于 2026-12-30 删除，职责吞并进 18871183 单任务"
     },
     "automation_result_paths_policy": {
       "readability": "automation_get.resultPaths 返回 /task/<runtime_id> 字符串属账号级元数据线索；runtime 每次触发独立，本会话 /task 不存在，文件系统不互通，不可据此读取运行日志或断言成功/失败",
@@ -155,7 +155,7 @@
   },
   "sandbox_restore": {
     "local_git": "/workspace/.git（D-024 建立，本地主线真相与提交历史）",
-    "remote_git": "origin 已配置且首次推送完成（D-026 决定④，2026-12-29 用户经路径 A1 在本机执行 git push -u origin master，终端返回 branch 'master' set up to track 'origin/master'；基线提交 88db345，同步契约回写至 98b4987）；随后用户上传单仓 90 天 Fine-grained PAT，云端沙箱已直接提交并推送至 725389e（详见 credentials.cloud_git_push 与 AGENT.md 第七条第 5.1 项）；origin 保持无凭据 URL、token 不落明文；自动化 runtime 能否从同一远端 clone 尚未实证，须以下一交易日双任务实跑验收，不得提前宣称 B3 闭环",
+    "remote_git": "origin 已配置且首次推送完成（D-026 决定④，2026-12-29 用户经路径 A1 在本机执行 git push -u origin master，终端返回 branch 'master' set up to track 'origin/master'；基线提交 88db345，同步契约回写至 98b4987）；随后用户上传单仓 90 天 Fine-grained PAT，云端沙箱已直接提交并推送至 725389e（详见 credentials.cloud_git_push 与 AGENT.md 第七条第 5.1 项）；origin 保持无凭据 URL、token 不落明文；仓库转 public 后第 5 轮云端 runtime 浅克隆主线实测 PASS（HEAD=9e4fe0b），git clone 载体已确立（D-029 决定①）；B3 闭环待下一交易日 08:55 单任务实跑验收，不得提前宣称 B3 闭环",
     "fallback": "资料库续接提示词 + 主线 zip（pack_handoff.sh 生成）+ requirements.lock + preflight.py 门禁",
     "remote_git_url": "https://github.com/bluecloud19/ETF-radar.git",
     "remote_git_ready": true,
