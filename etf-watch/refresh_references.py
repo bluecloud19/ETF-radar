@@ -599,12 +599,12 @@ def build_watchlist(mr: dict, basket: dict, today: date | None = None) -> list[d
         "id": "WL-CROSS-01",
         "kind": "cross_source_conflict",
         "ref": "T43 / PITFALL-03 · 510050 12/22–12/24",
-        "status": "OPEN",
+        "status": "CLOSED",
         "severity": "HIGH",
-        "published_vs_wind": "Choice 47.91 亿 vs Wind 34.0156 亿（−29.0%）",
-        "review_after": review_day,
+        "published_vs_wind": "Choice 47.91 亿 vs Wind 34.0156 亿（−29.0%）；官方份额×NAV 复算 34.0317 亿",
+        "review_after": "2026-12-30",
         "owner": "周六复盘",
-        "next_action": "取 Choice 逐日明细，定位「净申购 vs 净流入定义差」或「申赎确认时点差」；人工复核前主源固定 Wind",
+        "next_action": "已闭环（2026-12-30）：上交所官方份额逐日 Δ份额×当日NAV（申赎口径）复算 34.0317 亿 = Wind（+0.047%），Choice 高估 +40.8% 属「成交盘口」vs「申赎」定义差，非申赎确认时点差",
     }]
     notes = {
         "MR04": "银河「宽基型」分类含 9 指数以外产品，扩展 84 只后 +1.48% 仍略超 A 阈值",
@@ -639,6 +639,9 @@ def build_watchlist(mr: dict, basket: dict, today: date | None = None) -> list[d
             "next_action": "取得中信完整研报 PDF/附表后回填 confirmed=true 并重算 T18–T24 与 Q03",
         })
     for it in items:
+        if it.get("status") == "CLOSED":
+            it["due_state"] = "CLOSED"
+            continue
         ra = date.fromisoformat(it["review_after"])
         it["due_state"] = "DUE" if today >= ra else (
             "DUE_SOON" if (ra - today).days <= 3 else "TRACKING")
@@ -692,7 +695,7 @@ def cmd_watchlist(args) -> int:
     print("| ID | 类型 | 关联 | 状态/到期 | 下一步 |")
     print("|---|---|---|---|---|")
     for it in items:
-        due = {"DUE": "已到期", "DUE_SOON": "即将到期", "TRACKING": "跟踪中"}.get(it["due_state"], "-")
+        due = {"DUE": "已到期", "DUE_SOON": "即将到期", "TRACKING": "跟踪中", "CLOSED": "已闭环"}.get(it["due_state"], "-")
         print(f"| {it['id']} | {it['kind']} | {it['ref']} | {it['status']} / {due}（{it['review_after']}） | {it['next_action']} |")
     return 0
 
