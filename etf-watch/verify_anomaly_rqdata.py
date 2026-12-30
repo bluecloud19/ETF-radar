@@ -75,10 +75,11 @@ def _row_values(df, field: str, date_str: str) -> dict:
                 out[c] = val
         return out
 
-    # 1) 索引匹配（Timestamp / date / str / int 均可）
-    for key in df.index:
-        if _date_key(key) == target:
-            return pick(df.loc[key])
+    # 1) 索引匹配（Timestamp / date / str / int 均可；兼容 MultiIndex 任一层命中日期）
+    for pos, key in enumerate(df.index):
+        parts = key if isinstance(key, tuple) else (key,)
+        if any(_date_key(part) == target for part in parts):
+            return pick(df.iloc[pos])
 
     # 2) 日期列匹配
     for col in df.columns:
