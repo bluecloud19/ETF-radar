@@ -518,6 +518,16 @@ def main() -> int:
             "missing_fields": missing_fields,
         })
         rs_path.write_text(json.dumps(rs, ensure_ascii=False, indent=2), encoding="utf-8")
+        # 举牌线缓冲快照（存量后果检查的数据依赖）：软依赖，失败仅记 warning 不阻断主报
+        try:
+            import raise_stake_monitor
+            stake = raise_stake_monitor.compute(raise_stake_monitor.DEFAULT_FUNDS, top=20)
+            (DATA / "stake_line_monitor.json").write_text(
+                json.dumps(stake, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            summary["stake_line_monitor"] = {"counts": stake["counts"]}
+        except Exception as exc:
+            summary["stake_line_monitor"] = {"error": f"{type(exc).__name__}: {str(exc)[:120]}"}
         # 单日资金流异常扫描（TODO 任务 3）：独立落 data/daily_anomalies.json，不写运行态
         anom = run_anomaly_scan(target, cal, d)
         summary["daily_anomalies"] = {
