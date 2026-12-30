@@ -164,7 +164,7 @@ def svg_open(title, subtitle, height, aria, tag=None):
         f'<text x="0" y="27" class="sv-kicker">{esc(title)}</text>',
     ]
     if evidence:
-        out.append(f'<text x="{W}" y="27" text-anchor="end" class="sv-mini" fill="{MUTED}">{esc(evidence)}</text>')
+        out.append(f'<text x="{W-12}" y="27" text-anchor="end" class="sv-mini" fill="{MUTED}">{esc(evidence)}</text>')
     out.append(f'<text x="0" y="41" class="sv-sub">{esc(subtitle)}</text>')
     return out
 
@@ -334,8 +334,8 @@ def chart_allocation_scatter(by_index, idx_order):
     ys = [by_index[k]["m3"] / tot_m3 * 100 for k in idx_order]
     xmax = max(xs) * 1.18
     ymax = max(max(ys), max(xs)) * 1.15
-    pad_l, pad_r, top, bottom = 76, 40, 62, 52
-    height = 520
+    pad_l, pad_r, top, bottom = 76, 40, 72, 52
+    height = 530
     ph = height - top - bottom
     sx = lambda v: pad_l + v / xmax * (W - pad_l - pad_r)
     sy = lambda v: top + ph - v / ymax * ph
@@ -362,7 +362,7 @@ def chart_allocation_scatter(by_index, idx_order):
 
     # 标签错位，并对原点附近的极小气泡使用合并引线标注
     offsets = {
-        "沪深300": (12, -12), "上证50": (-10, 16), "中证A500": (12, 18),
+        "沪深300": (12, -12), "上证50": (10, -14), "中证A500": (12, 18),
         "中证500": (12, 20), "中证1000": (-10, -16),
         "创业板指": (-10, -14), "科创50": (12, -12),
     }
@@ -446,7 +446,7 @@ def chart_cross_border(cross):
         out.append(f'<rect x="{sx(0):.1f}" y="{y-7:.1f}" width="{max(abs(sx(r["dev"])-sx(0)),1):.1f}" height="14" fill="{c}" opacity="0.86"/>')
         px = sx(r["max_dev"])
         out.append(f'<line x1="{px:.1f}" y1="{y-11}" x2="{px:.1f}" y2="{y+11}" stroke="{AMBER}" stroke-width="2.5"/>')
-        txt(out, px + 8, y + 4, f"峰值 +{fmt(r['max_dev'],1)}% · {r['max_date']}", "sv-mini", "start", MUTED)
+        txt(out, px, y - 15, f"峰值 +{fmt(r['max_dev'],1)}% · {r['max_date'][5:]}", "sv-mini", "middle", MUTED)
         txt(out, W - 6, y + 4, f"今 {fmt(r['dev'],2,True)}%", "sv-val", "end", c)
     return svg_close(out)
 
@@ -454,7 +454,7 @@ def chart_cross_border(cross):
 # ---------------------------------------------------------------- 图 7：十年高偏离场景时间轴
 def chart_scenarios(scenarios):
     order = sorted(scenarios, key=lambda s: s["date"][:10])
-    top, left, row_h = 68, 92, 52
+    top, left, row_h = 68, 140, 52
     height = top + len(order) * row_h + 20
     out = svg_open(
         "FIG 7 · 十年高偏离事件谱系：归并为六类机制",
@@ -467,13 +467,13 @@ def chart_scenarios(scenarios):
         c = RED if s["type"] == "溢价" else GREEN
         out.append(f'<circle cx="{left}" cy="{y+6}" r="6" fill="{c}"/>')
         years = sorted(set(re.findall(r"\d{4}", s["date"])))
-        label_date = (f"{years[0]} 多次" if len(years) == 1 else f"{years[0]}–{years[-1]} 多次") if "/" in s["date"] else s["date"][:10]
+        label_date = (f"{str(years[0])[2:]} 多次" if len(years) == 1 else f"{str(years[0])[2:]}–{str(years[-1])[2:]} 多次") if "/" in s["date"] else s["date"][:10]
         txt(out, left - 12, y + 10, label_date, "sv-mini", "end", MUTED)
         txt(out, left + 18, y + 6, s.get("mechanism", s["tag"]), "sv-panel", "start", c)
         txt(out, left + 190, y + 6, f"{s['type']} {s['peak']}｜{s['target']}", "sv-label", "start", INK)
         cause = s["cause"]
-        if len(cause) > 74:
-            cause = cause[:73] + "…"
+        if len(cause) > 55:
+            cause = cause[:54] + "…"
         txt(out, left + 18, y + 26, cause, "sv-mini", "start", MUTED)
         out.append(f'<line x1="{left}" y1="{y+row_h-12}" x2="{W-8}" y2="{y+row_h-12}" stroke="{RULE_SOFT}"/>')
     return svg_close(out)
@@ -725,7 +725,7 @@ def chart_deviation_funnel(uni):
     fp = funnel_params(uni)
     mu = fp["mu"]
     rows = [(r["float_mv"] / 1e8, dev_of(r), r["name"]) for r in uni]
-    xmin, xmax = 10.0, 3000.0
+    xmin, xmax = 3.0, 3000.0
     ymin, ymax = -0.33, 0.37
     plot_l, plot_r, plot_t, plot_b = 76, 806, 78, 368
     side_x = 836
@@ -740,7 +740,7 @@ def chart_deviation_funnel(uni):
         height, "按流通市值与收盘/NAV偏离度绘制的控制限漏斗图，仅越界标的进入核查清单",
     )
     # 网格与刻度
-    for t in [10, 30, 100, 300, 1000, 3000]:
+    for t in [3, 10, 30, 100, 300, 1000, 3000]:
         x = sx(t)
         out.append(f'<line x1="{x:.1f}" y1="{plot_t}" x2="{x:.1f}" y2="{plot_b}" stroke="{RULE_SOFT}" stroke-dasharray="2 3"/>')
         txt(out, x, plot_b + 17, f"{t}", "sv-mini", "middle", MUTED)
@@ -767,7 +767,7 @@ def chart_deviation_funnel(uni):
     txt(out, sx(2100), sy(mu + 3.09 * funnel_sigma(2100, fp)) - 6, "99.8%", "sv-mini", "middle", AMBER)
     txt(out, sx(2100), sy(mu + 1.96 * funnel_sigma(2100, fp)) - 6, "95%", "sv-mini", "middle", BLUE)
 
-    # 观测点：仅越 99.8% 者标名，越 95% 者加深，其余灰点
+    # 观测点：仅越 99.8% 者标编号（对应右侧清单），越 95% 者加深，其余灰点
     outliers = []
     for x, v, name in rows:
         lim95, lim998 = 1.96 * funnel_sigma(x, fp), 3.09 * funnel_sigma(x, fp)
@@ -778,24 +778,21 @@ def chart_deviation_funnel(uni):
             out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5.5" fill="{c}" stroke="{PAPER}" stroke-width="1.2"/>')
             outliers.append((name, x, v, z))
             dy = -10 if v > mu else 16
-            right_edge = cx > plot_r - 115
-            txt(out, cx + (-6 if right_edge else 0), cy + dy, name,
-                "sv-mini", "end" if right_edge else "middle", c)
+            txt(out, cx, cy + dy, str(len(outliers)), "sv-val", "middle", c)
         elif z > 1.96:
             out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.6" fill="{c}" opacity="0.72"/>')
         else:
             out.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.6" fill="{GRAY}" opacity="0.72"/>')
 
-    # 右侧核查清单
+    # 右侧核查清单（编号对应左图标注）
     out.append(f'<line x1="{side_x-12}" y1="{plot_t}" x2="{side_x-12}" y2="{plot_b}" stroke="{RULE}"/>')
-    txt(out, side_x, plot_t + 6, f"越 99.8% 控制限 · 核查清单（{len(outliers)}）", "sv-panel")
-    txt(out, side_x, plot_t + 24, "仅列异常者，不对全体偏离排名", "sv-mini")
-    for i, (name, x, v, z) in enumerate(outliers[:10]):
-        y = plot_t + 48 + i * 27
+    txt(out, side_x, plot_t + 6, f"核查清单 · 越 99.8%（{len(outliers)}）", "sv-panel")
+    for i, (name, x, v, z) in enumerate(outliers):
+        y = plot_t + 28 + i * 24
         c = RED if v > mu else GREEN
         out.append(f'<circle cx="{side_x+5}" cy="{y-4}" r="3.5" fill="{c}"/>')
-        txt(out, side_x + 15, y, name, "sv-mini")
-        txt(out, side_x + 15, y + 12, f"¥{num(x)}亿 · {fmt(v,3,True)}% · {z:.1f}σ", "sv-mini", "start", MUTED)
+        txt(out, side_x + 15, y, f"{i+1}. {name}", "sv-mini", "start", INK)
+        txt(out, side_x + 15, y + 12, f"{fmt(x,0)}亿 · {fmt(v,2,True)}% · {z:.0f}σ", "sv-mini", "start", MUTED)
     txt(out, side_x, plot_b - 6, f"σ∞={fp['sig_inf']:.4f}% · σ小={fp['sig_small']:.4f}%", "sv-mini", "start", MUTED)
     txt(out, side_x, plot_b + 8, f"x_ref={fp['x_ref']:.1f}亿 · n={len(uni)}", "sv-mini", "start", MUTED)
     return svg_close(out)
@@ -814,10 +811,10 @@ def chart_fixed_rank_windows(by_index, idx_order):
     vals = [by_index[k][p] for k in order for p in ("m3", "y1")]
     vmax = max(max(vals) * 1.08, 1000)
     vmin = min(min(vals) * 1.08, -1000)
-    top, bot = 78, 328
+    top, bot = 88, 338
     zero = bot - (0 - vmin) / (vmax - vmin) * (bot - top)
     sy = lambda v: bot - (v - vmin) / (vmax - vmin) * (bot - top)
-    height = 430
+    height = 440
     panels = [(66, 522, "m3", "近3月净申赎"), (578, 1034, "y1", "近1年净申赎")]
 
     # 秩相关（近3月 vs 近1年）
@@ -1168,7 +1165,7 @@ def wide_table_html(uni, tot, total_mv, fields):
         + "".join(f'<td align="right" class="{cls(tot[p])}">{fmt(tot[p],2,True)}</td>' for p in fields) + '</tr>'
     )
     return (
-        '<style>.etf-wide{border-collapse:collapse;width:100%;font-size:11px;font-variant-numeric:tabular-nums}'
+        '<style>.etf-wide{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-numeric:tabular-nums}'
         '.etf-wide th{padding:7px 8px;color:#5A5F66;font-weight:600;white-space:nowrap}'
         '.etf-wide th.t,.etf-wide td.t{text-align:left}'
         '.etf-wide td{padding:4px 8px;border-bottom:1px solid #ECE9E2;text-align:right;white-space:nowrap}'
@@ -1677,58 +1674,58 @@ def main():
 --sans:"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC",sans-serif;}}
 *{{box-sizing:border-box}}
 html{{-webkit-text-size-adjust:100%}}
-body{{margin:0;background:var(--warm);color:var(--ink);font:14px/1.65 var(--sans);font-variant-numeric:tabular-nums}}
+body{{margin:0;background:var(--warm);color:var(--ink);font:15px/1.7 var(--sans);font-variant-numeric:tabular-nums}}
 ::selection{{background:#EFE6D8;color:var(--ink)}}
 .wrap{{max-width:1160px;margin:0 auto;padding:32px 24px 64px}}
 header{{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:16px 0 14px;margin-bottom:32px}}
-.masthead{{font:700 12px/1.4 var(--sans);letter-spacing:.18em;color:var(--up);text-transform:uppercase}}
+.masthead{{font:700 12.5px/1.4 var(--sans);letter-spacing:.18em;color:var(--up);text-transform:uppercase}}
 h1{{margin:8px 0 6px;font:700 36px/1.18 var(--serif);letter-spacing:-.02em}}
-.deck{{margin:0;color:var(--muted);font-size:13px}}
-.metaline{{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}}
+.deck{{margin:0;color:var(--muted);font-size:14px}}
+.metaline{{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}}
 .kpis{{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:40px}}
 .kpi{{padding:16px 20px 16px 0;border-right:1px solid var(--rule)}}
 .kpi:not(:first-child){{padding-left:20px}}
 .kpi:last-child{{border-right:none}}
-.kpi-label{{font-size:11px;letter-spacing:.06em;color:var(--muted)}}
-.kpi-val{{font:700 27px/1.25 var(--serif);margin:6px 0 2px;letter-spacing:-.02em}}
-.kpi-sub{{font-size:11.5px;color:var(--muted)}}
+.kpi-label{{font-size:12px;letter-spacing:.06em;color:var(--muted)}}
+.kpi-val{{font:700 30px/1.2 var(--serif);margin:6px 0 2px;letter-spacing:-.02em}}
+.kpi-sub{{font-size:12.5px;color:var(--muted)}}
 .up{{color:var(--up)}} .down{{color:var(--down)}} .flat{{color:var(--muted)}}
 figure{{margin:0 0 40px;padding-bottom:28px;border-bottom:1px solid var(--rule)}}
-figcaption h2{{margin:0 0 8px;font:700 23px/1.32 var(--serif);letter-spacing:-.015em;max-width:46ch}}
-figcaption p{{margin:0 0 16px;font-size:12.5px;color:var(--muted);max-width:80ch}}
-.meta{{margin:0 0 16px;font-size:11px;color:var(--muted);letter-spacing:.02em}}
-.rel{{margin:0 0 6px;font-size:11px;color:var(--ink);letter-spacing:.01em}}
+figcaption h2{{margin:0 0 8px;font:700 24px/1.32 var(--serif);letter-spacing:-.015em;max-width:46ch}}
+figcaption p{{margin:0 0 16px;font-size:14px;color:var(--muted);max-width:80ch}}
+.meta{{margin:0 0 16px;font-size:12px;color:var(--muted);letter-spacing:.02em}}
+.rel{{margin:0 0 6px;font-size:12.5px;color:var(--ink);letter-spacing:.01em}}
 .rel::first-line{{font-weight:600}}
 .chart{{width:100%;height:auto;display:block;overflow:visible}}
-.sv-ekick{{font:700 9px var(--sans);letter-spacing:.18em}}
-.sv-kicker{{font:700 12px var(--sans);letter-spacing:.12em}}
-.sv-sub{{font:11.5px var(--sans)}}
-.sv-panel{{font:700 14px var(--serif)}}
-.sv-label{{font:12.5px var(--sans)}}
-.sv-val{{font:700 12px var(--serif)}}
-.sv-mini{{font:11px var(--sans)}}
+.sv-ekick{{font:700 10px var(--sans);letter-spacing:.18em}}
+.sv-kicker{{font:700 13.5px var(--sans);letter-spacing:.1em}}
+.sv-sub{{font:13px var(--sans)}}
+.sv-panel{{font:700 15px var(--serif)}}
+.sv-label{{font:14px var(--sans)}}
+.sv-val{{font:700 13.5px var(--serif)}}
+.sv-mini{{font:12px var(--sans)}}
 /* 语义色由元素 fill 属性决定：CSS 仅对未显式指定 fill 的文本给默认色，避免覆盖红/绿/灰标注 */
 .chart text:not([fill]){{fill:{INK}}}
 .chart .sv-kicker:not([fill]),.chart .sv-sub:not([fill]),.chart .sv-mini:not([fill]){{fill:{MUTED}}}
-.callout{{border-left:3px solid var(--up);padding:10px 16px;background:#F7F2EE;margin:18px 0 0;font-size:13px;max-width:92ch}}
+.callout{{border-left:3px solid var(--up);padding:10px 16px;background:#F7F2EE;margin:18px 0 0;font-size:14px;max-width:92ch}}
 .callout b{{color:var(--up)}}
-.section-rule{{display:flex;align-items:center;gap:14px;margin:44px 0 26px;font:700 12px var(--sans);letter-spacing:.16em;color:var(--muted)}}
+.section-rule{{display:flex;align-items:center;gap:14px;margin:44px 0 26px;font:700 12.5px var(--sans);letter-spacing:.16em;color:var(--muted)}}
 .section-rule::after{{content:"";flex:1;height:1px;background:var(--rule)}}
 details{{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}}
-summary{{cursor:pointer;font:700 14px var(--sans);color:var(--ink);padding:6px 0}}
+summary{{cursor:pointer;font:700 15px var(--sans);color:var(--ink);padding:6px 0}}
 details[open] summary{{margin-bottom:12px}}
 .scroll{{overflow-x:auto}}
-table{{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}}
+table{{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}}
 th,td{{padding:7px 8px;border-bottom:1px solid var(--soft);text-align:left;white-space:nowrap}}
 th{{font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule)}}
 td.num,th.num{{text-align:right}}
 tr.total{{background:#F4F1EB;font-weight:700}}
 .qtab td{{white-space:normal;vertical-align:top;min-width:130px}}
 .qtab td:first-child{{min-width:40px}}
-.method{{font-size:12px;color:var(--muted);max-width:90ch}}
+.method{{font-size:13px;color:var(--muted);max-width:90ch}}
 .method li{{margin:6px 0}}
-code{{background:#F0EDE6;padding:1px 5px;font-size:11.5px}}
-footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--muted)}}
+code{{background:#F0EDE6;padding:1px 5px;font-size:12px}}
+footer{{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)}}
 @media(max-width:960px){{.kpis{{grid-template-columns:repeat(2,1fr)}}.kpi:nth-child(2){{border-right:none}}.kpi:nth-child(3){{padding-left:0;border-top:1px solid var(--rule)}}.kpi:nth-child(4){{border-top:1px solid var(--rule)}}}}
 @media(max-width:640px){{h1{{font-size:28px}}.wrap{{padding:20px 16px 44px}}.kpis{{grid-template-columns:1fr}}.kpi,.kpi:not(:first-child){{padding:12px 0;border-right:none;border-top:1px solid var(--rule)}}.kpi:first-child{{border-top:none}}}}
 </style></head><body><div class="wrap">
