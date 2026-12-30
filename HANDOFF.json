@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-030",
-  "checkpoint_at": "2026-12-30T00:04:40+08:00",
+  "checkpoint_id": "cp-031",
+  "checkpoint_at": "2026-12-30T11:50:01+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "/workspace/DECISIONS.md",
@@ -12,7 +12,7 @@
     "environment": "/workspace/ENVIRONMENT.json",
     "artifacts": "/workspace/ARTIFACTS.json"
   },
-  "decisions_latest": "D-028",
+  "decisions_latest": "D-030",
   "agent_rules_count": 7,
   "task_snapshot": [
     {
@@ -73,7 +73,7 @@
     "D-028 落地验收待实证：三条自动化 runtime 的米筐 venv/凭据注入、09:15 前 T−1 截面时效与下一交易日 08:55/09:05 双任务实跑；TRIAL 剩 19 天（约 2027-01-17 到期），到期前须续期或回退核验/降级通道并标 PARTIAL；B3 闭环仍挂账"
   ],
   "do_not_touch": [
-    "D-006 Wind 契约目标标注 BLOCKED_NO_ACCOUNT、D-028 现行主源 ricequant_daily_primary_v1 与 D-027 exchange_shares_primary_v1 降为核验/降级通道的定位；Wind 与天勤分别维持备用源之一与暂定备选/DEFERRED；全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
+    "D-006 Wind 契约目标标注 BLOCKED_NO_ACCOUNT、D-028 现行主源 ricequant_daily_primary_v1（本机/手工维度，TRIAL 约 2027-01-17 到期）与 D-027 exchange_shares_primary_v1 核验/降级通道；D-030 云端自动化主源 exchange_shares_primary_v1 公开接口组合（云端无米筐 license 注入通道，接口 URL 见 provenance.json.contract.interface_urls）；Wind 与天勤分别维持备用源之一与暂定备选/DEFERRED；全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
     "全部判定阈值与 A 类 6 项 / D 类 4 项长期挂账（A29/B13/C1/D9 主汇总）",
     "运行态 data/run_state.json、data/recheck_state.json、data/latest.json（未经实跑不得手工改写）",
     "凭据明文（仅环境变量 / 权限 600 文件 / 用户本机运行）",

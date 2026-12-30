@@ -3,7 +3,7 @@
     "version": "2.0",
     "created_at": "2026-12-26 09:55",
     "rule_version": "ETF观察台规则v2（溯源 + 研报回溯核对 + 周度复现复盘）+ 标的池≥10亿扩容 + 73只池全量回溯复算 + R01路径A候选18只篮子复算 + 存量规模口径注释（场内流通市值 vs 资产净值AUM） + P1-1全市场总量参照 + P1-2政策节点事件窗口 + ≥1亿元门槛124只主池 + PITFALL-10逐列单位",
-    "primary_provider": "Wind Finance MCP",
+    "primary_provider": "交易所官方接口 exchange_shares_primary_v1（D-030 自动化主源）",
     "currency": "CNY(¥)",
     "flow_unit": "亿元",
     "principle": "所有进入观察台的数字必须能追到「数据源/接口 → 原始字段 → 数据日期 → 取数时间 → 计算规则」；凡与券商/基金公司/媒体公开分析不符者，必须如实记录并区分「数据源差异」与「分析方法/样本口径差异」，不得调阈值凑结论。",
@@ -508,15 +508,24 @@
   },
   "contract": {
     "exchange_shares_primary_v1": {
-      "role": "复现校验主源 + Wind 不可用时的降级通道（与 D-006 Wind 主源不冲突）",
+      "role": "云端自动化主源（D-030）：上交所/深交所官方份额 + yunhq 沪深日K + 官方NAV + 腾讯T−1截面；原为复现校验/降级通道，D-027 升为实际执行主源，D-030 补接口URL并定为主源",
       "established_at": "2026-12-28",
       "rules": [
-        "沪深交易所历史份额序列为复现校验主源",
+        "沪深交易所历史份额序列为自动化份额主源（D-030）",
         "腾讯 qt.gtimg.cn 仅在 09:15 前用于 T−1 截面（PITFALL-12）",
-        "东财退出当日截面",
+        "东财云端不可达（502），已从降级通道移除（D-030 决定③）",
         "Wind 历史落盘值仅作对照基线"
       ],
-      "cross_check": "31 只交易所官方份额 vs 腾讯隐含份额，最大绝对差 79 份（159361.SZ），31/31 一致"
+      "cross_check": "31 只交易所官方份额 vs 腾讯隐含份额，最大绝对差 79 份（159361.SZ），31/31 一致",
+      "interface_urls": {
+        "shares_sse": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_ZQPZ_ETFZL_XXPL_ETFGM_SEARCH_L&STAT_DATE={date}（TOT_VOL 万份；Referer: https://www.sse.com.cn/）",
+        "shares_szse": "https://fund.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=scsj_fund_jjgm&TABKEY=tab1&jjlb=ETF&txtStart={date}&txtEnd={date}（current_size；JSON 路径 /api/report/ShowReport/data 分页 20 条/页；Referer: https://fund.szse.cn/）",
+        "kline_sh": "https://yunhq.sse.com.cn:32042/v1/sh1/dayk/{code}?select=date,open,high,low,close,volume,amount&begin=-20&end=-1",
+        "kline_sz": "https://yunhq.sse.com.cn:32042/v1/sz1/dayk/{code}?select=date,open,high,low,close,volume,amount&begin=-20&end=-1",
+        "nav_sse": "https://query.sse.com.cn/commonQuery.do?sqlId=COMMON_SSE_CP_JJLB_ETFJJGK_GGSGSHQD_JBXX_C&FUNDID2={code}（NAV 带全角￥，须去符号；Referer: https://www.sse.com.cn/）",
+        "nav_szse": "https://fund.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1945&TABKEY=tab1（ETF列表+净值 xlsx；Referer: https://fund.szse.cn/）",
+        "quote_tencent": "https://qt.gtimg.cn/q={code}（09:15 前 T−1 截面，PITFALL-12）"
+      }
     }
   },
   "reliable_data_sources": [

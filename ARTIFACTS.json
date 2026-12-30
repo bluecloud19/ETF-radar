@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-30T00:07:32+08:00",
+  "generated_at": "2026-12-30T11:50:01+08:00",
   "data_date": "2026-12-25",
   "run_state_status": "NOT_RUN",
   "recheck_state_status": "NOT_RUN",
@@ -9,10 +9,10 @@
     {
       "path": "DECISIONS.md",
       "role": "SSOT-决策",
-      "sha256": "63abbda6c445db441ac8b2cc5cbe59975ff0cdf140f5d4bb8f98b709bcb54857",
-      "bytes": 48357,
-      "mtime": "2026-12-30 00:03:49",
-      "note": "最新决策 D-024"
+      "sha256": "864ef67db7be431f1fb959164acd119ca4de1b444d9725578a20535f1f10d38a",
+      "bytes": 51994,
+      "mtime": "2026-12-30 11:51:49",
+      "note": "最新决策 D-030"
     },
     {
       "path": "AGENT.md",
@@ -25,9 +25,9 @@
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "da2cf3d8e72d8dc05ad1c8f16fcd55d099a75a98bd165dc2126e436ab00ed803",
-      "bytes": 14082,
-      "mtime": "2026-12-30 00:04:40"
+      "sha256": "2f61c0724b9bb9af37572ae596b054678ab7b4c1eb99bcddd458cc62ef2a6592",
+      "bytes": 14296,
+      "mtime": "2026-12-30 11:50:20"
     },
     {
       "path": "ENVIRONMENT.json",
@@ -87,10 +87,10 @@
     {
       "path": "etf-watch/data/provenance.json",
       "role": "真相源-溯源契约",
-      "sha256": "581d375afe0d0080c54bf443881bd4b551472cfed555535f91c2e2672673d99f",
-      "bytes": 38849,
-      "mtime": "2026-12-30 00:04:09",
-      "note": "16 项 PITFALL"
+      "sha256": "1c3507e539c2e47f67ca7fa22468505e62bda7a63dcb1849e78a9c1bb3e1bebf",
+      "bytes": 40331,
+      "mtime": "2026-12-30 11:48:37",
+      "note": "18 项 PITFALL"
     },
     {
       "path": "etf-watch/data/run_state.json",
