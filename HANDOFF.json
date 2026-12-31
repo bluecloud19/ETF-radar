@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "checkpoint_id": "cp-037",
-  "checkpoint_at": "2026-12-31T01:37:11+08:00",
+  "checkpoint_id": "cp-038",
+  "checkpoint_at": "2026-12-31T11:05:00+08:00",
   "ssot_pointers": {
     "progress": "TaskList（会话外置快照见 task_snapshot；跨会话以资料库《续接提示词》+ 本文件共同重建）",
     "decisions": "DECISIONS.md",
@@ -57,6 +57,7 @@
     }
   ],
   "next_actions": [
+    "2026-12-31 收口（cp-038）：D-031 已推送并在真实 clone 子目录（/tmp/etf-radar-main）完整模拟 08:55 步骤 -2/-1/0，preflight --automation EXIT=0（工作区/依赖/文档版本 PASS，UNKNOWN 仅告警）、check_consistency EXIT=0、trading_calendar EXIT=0，确认脚本位置问题已解除；按 AGENT.md 第二条补同步 D-031 决定③遗漏的 5 处活跃文档「天勤升级新决策编号 D-031 起」→「D-032 起」（未解决问题总账/新会话环境核验清单/数据源稳定性试验方案×2/TODO.md；DECISIONS.md D-028 历史原文按 D-031 决定②保留不改）。下一次交易日 08:55 实跑验收 B3 闭环仍挂账",
     "2026-12-31 D-031 落地：preflight/refresh_artifacts/check_consistency/pack_handoff/push_remote 五脚本根路径改为自身位置推导（支持 --root / ETF_WATCH_ROOT），同步校正活跃契约文档中的过期绝对路径表述；修复 08:55 自动化在 clone 子目录被门禁误报 FAIL 的问题，ARTIFACTS.json 哈希基线已刷新，check_consistency 与 preflight --automation 验证通过；需 commit/push 回远端后下次 clone 生效",
     "2026-12-31 增量（cp-037）：反思「为何未先想到千亿 ETF 被动触线」后，把「流量→存量→监管阈值」固化为分析边界硬规则：AGENT.md 第五条新增第 4 项「存量后果检查」（条款数仍为七条），daily_anomaly.py 新增 stock_impact_check()/stock_impact_note() 与 anomaly.stock_impact 结构化字段，每笔异常必过四项检查（Δ份额存量后果、距 5% 缓冲与触线/临近/关注组数、同一管理人合计持股待人工核实、规则口径边界）；显式标注举牌线快照日期与扫描日是否一致，不作当日存量断言；fetch_exchange.py 主报 --write 软刷新 stake_line_monitor.json（失败不阻断主报）。术语校准：存量后果检查属 L1 事实延展，不与原「L2 因果断言」定义冲突",
     "2026-12-31 增量：举牌线缓冲监测已落地（raise_stake_monitor.py + data/stake_line_monitor.json + 日报/看板 PART V-c，纯 D-030 公开接口：上交所 PCF CREATION_REDEMPTION_UNIT/QUANTITY + TOT_VOL + 腾讯总市值反推持股数）；12-30 实测 6 只 ETF×280 组，已触线 9（588170 七只与上市公司公告名单逐一吻合，588000 源杰科技 5.785%/佰维存储 5.603%）、临近 12、关注 10；本机 RQData 逐日净值复核 588060 12-25 证据落 data/raw_shadow/ricequant/verify_588060_20261225.json 并补入 daily_anomaly.py 解读（D-028 本机维度，不改云端主源）。规则提示：2026-10-09 证监会征求意见稿拟豁免纯被动基金 5%–20% 权益披露，尚未落地",

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "task_id": "etf-watch-mainline",
-  "generated_at": "2026-12-31T10:50:48+08:00",
+  "generated_at": "2026-12-31T11:04:59+08:00",
   "data_date": "2026-12-29",
   "run_state_status": "OK",
   "recheck_state_status": "NOT_RUN",
@@ -11,7 +11,7 @@
       "role": "SSOT-决策",
       "sha256": "186171556955373676bc929f8505634744b69f1a7fa5dcaba3850c59d7fed5d7",
       "bytes": 58756,
-      "mtime": "2026-12-31 10:49:40",
+      "mtime": "2026-12-31 11:03:39",
       "note": "最新决策 D-031（D-029 载体转向 + D-030 主源 + D-031 根路径去硬编码正文已回写）"
     },
     {
@@ -19,29 +19,29 @@
       "role": "SSOT-硬规则",
       "sha256": "73eb08435f82f25a25adf9866497fa2845671767ab8051cbd71366f3effaa4b0",
       "bytes": 9844,
-      "mtime": "2026-12-31 10:47:21",
+      "mtime": "2026-12-31 11:03:39",
       "note": "7 条"
     },
     {
       "path": "HANDOFF.json",
       "role": "交接单",
-      "sha256": "162348d46671881d6fad791fde6b44e23402859ca87bd0532c4ebd84d0a2a99c",
-      "bytes": 20059,
-      "mtime": "2026-12-31 10:50:04"
+      "sha256": "335a7027d2b670bcda1be81814765e032b10c971b127b8049ca08ec4c6e5331b",
+      "bytes": 20740,
+      "mtime": "2026-12-31 11:04:53"
     },
     {
       "path": "ENVIRONMENT.json",
       "role": "环境声明",
       "sha256": "a9b87c6d5b07c3fc55c375cf4826607bf0c896caf45bdd8cc0198c739f07fc11",
       "bytes": 11727,
-      "mtime": "2026-12-31 10:45:57"
+      "mtime": "2026-12-31 11:03:39"
     },
     {
       "path": "requirements.lock",
       "role": "依赖锁",
       "sha256": "028aab80284b5c1ea4c93c95880c79627f31247b876c30f48d6c69ff4f674e49",
       "bytes": 959,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "只读"
     },
     {
@@ -49,7 +49,7 @@
       "role": "开工门禁",
       "sha256": "acfc07bf9d4b2b02c3e2f2c57d87a26ab1e2c6d123960b25e07bffec4315a6b7",
       "bytes": 8787,
-      "mtime": "2026-12-31 10:43:15",
+      "mtime": "2026-12-31 11:03:39",
       "note": "只读/无副作用/不联网"
     },
     {
@@ -57,15 +57,15 @@
       "role": "一致性扫描",
       "sha256": "7a7bd54d9e3c19b1c49663502d7b65e68c8b44efb6ea097b88e4e261349c7787",
       "bytes": 5273,
-      "mtime": "2026-12-31 10:43:39",
+      "mtime": "2026-12-31 11:03:39",
       "note": "本地+资料库"
     },
     {
       "path": "etf-watch/未解决问题总账.md",
       "role": "总账",
-      "sha256": "9185fb1621f27ff56bbb8b1234e38889eabdd6e55a66d2556c26d671bababb7c",
-      "bytes": 43846,
-      "mtime": "2026-12-31 10:48:58",
+      "sha256": "a0354080ff66aa744ddcfba7d33ca2dff39f73c5a173676b50a98c79aa132dc3",
+      "bytes": 43894,
+      "mtime": "2026-12-31 11:04:35",
       "note": "A29/B13/C1/D9 主汇总"
     },
     {
@@ -73,7 +73,7 @@
       "role": "真相源-标的池",
       "sha256": "d0bcad34b18f990e0ad95cb9bb31b6fdbc8d6d2bea319ed914ddf12cf882325b",
       "bytes": 6525,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "count=124, core=73"
     },
     {
@@ -81,7 +81,7 @@
       "role": "真相源-行情资金",
       "sha256": "e6bcd3493832c6a67c0d90fe44d5c65981b6489aa6ce0ea6846d293ccf2c3508",
       "bytes": 63488,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "meta.data_date=2026-12-25"
     },
     {
@@ -89,7 +89,7 @@
       "role": "真相源-溯源契约",
       "sha256": "632316b376dbff2842bb2c65f310a171e3f1a7113657afa9c28aada7c5ac0e70",
       "bytes": 41425,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "18 项 PITFALL"
     },
     {
@@ -97,7 +97,7 @@
       "role": "运行态",
       "sha256": "d0252e3348e12726ee2a20165348f21ad15e130794036a76f969b997d6322a74",
       "bytes": 453,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "status=NOT_RUN"
     },
     {
@@ -105,7 +105,7 @@
       "role": "复检态",
       "sha256": "46507f435e4bfc26f64fdf8ca8ac1f56c0464ffbc4daa2effa9a7ae9af2979f0",
       "bytes": 433,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "status=NOT_RUN"
     },
     {
@@ -113,7 +113,7 @@
       "role": "真相源-全市场参照",
       "sha256": "3db5fcea794557f84300783f0d6ecfc7c93e092598b76db9f2d04e39321f2522",
       "bytes": 18096,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "11 锚点 6A/4B/1D"
     },
     {
@@ -121,7 +121,7 @@
       "role": "真相源-研报回溯",
       "sha256": "172f6bea6b19f9cd429f5de41b9211f3cb74df9a3af9425ffe76d078ab8d15e3",
       "bytes": 35361,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "43 条 29A/14B/0C"
     },
     {
@@ -129,7 +129,7 @@
       "role": "真相源-交易日历",
       "sha256": "bb7ef6c0eb6b1ff81711e7533d483ea56f8f783ce53c9b270a0879c670e81c68",
       "bytes": 4821,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "note": "2026-2027"
     },
     {
@@ -137,7 +137,7 @@
       "role": "审计结果",
       "sha256": "4a811ad282342dca8f2a10d08b8dd5ff6d81604e0678e0bc24fa7beeb3eed83e",
       "bytes": 6371,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 01:36:55",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "17 SVG 全通过"
     }
@@ -148,7 +148,7 @@
       "role": "派生物-看板",
       "sha256": "a8f3919a7e038acc034049c321cba8a347886460670ac8ac0b93e1c6096b6916",
       "bytes": 255056,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 01:36:55",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "15 FIG"
     },
@@ -157,7 +157,7 @@
       "role": "派生物-日报",
       "sha256": "18ac613b8a728d78e663a256aaf19edecdce324f38e7a94983f71493a4ef9ee2",
       "bytes": 88309,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 01:36:55",
       "rebuild_cmd": "python3 etf-watch/render.py",
       "note": "含 124 只宽表"
     },
@@ -166,7 +166,7 @@
       "role": "派生物-量化检验",
       "sha256": "b302a55a5b8ba2947349c5b789ae4ca6ae41abdec229c307ef2abc31dbd69a0a",
       "bytes": 14554,
-      "mtime": "2026-12-31 10:48:48",
+      "mtime": "2026-12-31 11:03:39",
       "rebuild_cmd": "python3 etf-watch/quant_checks.py"
     },
     {
@@ -174,7 +174,7 @@
       "role": "派生物-溯源附录",
       "sha256": "79513c0d64ecb9d00d5e751f80a2fc4a1b602132c0766cb2abe742625a6784a2",
       "bytes": 60133,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "rebuild_cmd": "python3 etf-watch/provenance_check.py"
     },
     {
@@ -182,7 +182,7 @@
       "role": "派生物-周报",
       "sha256": "7a4c1cfbf2af5d355a3dd6be7a168ee53735c784d89c8a1929f41349a97ea919",
       "bytes": 16545,
-      "mtime": "2026-12-31 08:54:02",
+      "mtime": "2026-12-31 00:15:07",
       "rebuild_cmd": "python3 etf-watch/weekly_review.py"
     }
   ],
