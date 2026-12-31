@@ -17,7 +17,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path("/workspace")
+# 契约根目录跟随脚本自身定位（D-031）：clone 到任意目录均自洽；
+# 可用 --root 或 ETF_WATCH_ROOT 显式覆盖，不再硬编码 /workspace。
+ROOT = Path(os.environ.get("ETF_WATCH_ROOT") or Path(__file__).resolve().parents[1]).resolve()
 ETF = ROOT / "etf-watch"
 
 
@@ -101,7 +103,7 @@ def check_time_and_state():
         )
         return "UNKNOWN", (
             f"会话级副本陈旧：run_state={rs}, recheck_state={rcs}, latest.meta.data_date={data_date}；"
-            f"仅说明本会话 /workspace 未被自动化写入，不代表账号级自动化未运行；{account}；"
+            f"仅说明本会话工作区（{ROOT}）未被自动化写入，不代表账号级自动化未运行；{account}；"
             "禁止据会话级 NOT_RUN 或 resultPaths 元数据断言实跑成功/失败"
         )
     gen = run.get("generated_at") or ""
@@ -142,7 +144,13 @@ def main():
     ap = argparse.ArgumentParser(description="ETF 观察台开工前自检门禁（只读）")
     ap.add_argument("--json", action="store_true", help="输出机器可读 JSON")
     ap.add_argument("--automation", action="store_true", help="自动化前置模式：FAIL 阻断，UNKNOWN 仅告警")
+    ap.add_argument("--root", type=Path, help="显式指定契约根目录（默认由脚本位置推导，亦可用 ETF_WATCH_ROOT）")
     args = ap.parse_args()
+
+    global ROOT, ETF
+    if args.root is not None:
+        ROOT = args.root.resolve()
+        ETF = ROOT / "etf-watch"
 
     results = []
     for name, fn in CHECKS:
@@ -163,7 +171,7 @@ def main():
         "overall": overall,
         "mode": "automation" if args.automation else "manual",
         "checks": results,
-        "boundary_note": "会话级 /workspace 与每次自动化独立 runtime 不互通；automation_get.resultPaths 仅为账号级元数据线索，跨会话运行真相以资料库《ETF观察台_运行态_最新.md》为准（D-025 设计 / D-026 路径 A 人工回写兜底）",
+        "boundary_note": f"会话级工作区（{ROOT}）与每次自动化独立 runtime 不互通；automation_get.resultPaths 仅为账号级元数据线索，跨会话运行真相以资料库《ETF观察台_运行态_最新.md》为准（D-025 设计 / D-026 路径 A 人工回写兜底）",
     }
     if args.json:
         print(json.dumps(payload, ensure_ascii=False, indent=2))

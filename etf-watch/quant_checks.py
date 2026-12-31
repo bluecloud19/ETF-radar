@@ -419,7 +419,7 @@ def write_reports(res, base):
         "- **偏离度**：统一 `(收盘价 / 当日单位净值 − 1) × 100%`；已弃用 Wind 快照「贴水率」字段。",
         "- **事件序列**：`510300.OF` 与 `510300.SH` 数值重复已去重；自算偏离与该序列 Wind「IOPV溢折率」平均绝对差约 0.05pp。",
         "- **换手强度**：`Σ当日成交额 / Σ流通市值`；资金强度：`近3月净申赎 / 流通市值`，时间尺度不同，仅作横截面秩对照。",
-        "- **复算方式**：`python3.11 /workspace/etf-watch/render.py` 自动重跑 `quant_checks.py` 并刷新本报告与看板。",
+        "- **复算方式**：`python3.11 etf-watch/render.py` 自动重跑 `quant_checks.py` 并刷新本报告与看板。",
         "",
     ]
     (base / "quant_checks.md").write_text("\n".join(lines), encoding="utf-8")

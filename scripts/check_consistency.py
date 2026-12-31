@@ -7,12 +7,14 @@
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path("/workspace")
+# 契约根目录跟随脚本自身定位（D-031）；可用 --root 或 ETF_WATCH_ROOT 覆盖。
+ROOT = Path(os.environ.get("ETF_WATCH_ROOT") or Path(__file__).resolve().parents[1]).resolve()
 STALE_PATTERNS = [
     r"10 项口径陷阱", r"PITFALL-01～10", r"六条硬规则", r"AGENT\.md 六条",
     r"D-001～D-022", r"D-021（AGENT\.md 第七条）", r"12/28 08:55", r"P0/P1/P2",
@@ -33,7 +35,11 @@ def load_artifacts():
 def main():
     ap = argparse.ArgumentParser(description="ETF 观察台一致性扫描")
     ap.add_argument("--library", action="store_true", help="同时核对资料库续接提示词")
+    ap.add_argument("--root", type=Path, help="显式指定契约根目录（默认由脚本位置推导）")
     args = ap.parse_args()
+    global ROOT
+    if args.root is not None:
+        ROOT = args.root.resolve()
 
     issues = []
     handoff = json.loads((ROOT / "HANDOFF.json").read_text(encoding="utf-8"))

@@ -1,7 +1,7 @@
 # ETF 观察台 · 待办清单（下一交易日）
 
 > 固化时间：2026-12-30 收尾。三项任务均已核实背景，按优先级排列。
-> 续接入口：先跑 `python3 /workspace/scripts/preflight.py`（PASS 才动手），再逐项执行。
+> 续接入口：在仓库根先跑 `python3 scripts/preflight.py`（PASS 才动手），再逐项执行。
 
 ---
 

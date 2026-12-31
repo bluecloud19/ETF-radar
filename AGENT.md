@@ -1,16 +1,16 @@
 # AGENT.md · 跨项目治理硬规则（每轮任务生效）
 
-> 这是 `/workspace` 两个项目（ETF 观察台 / Statistical Thinking）**共用**的操作纪律，唯一权威。  
-> 决策依据见 `/workspace/DECISIONS.md`（D-003 / D-013 / D-015 / D-016 / D-017 / D-018 / D-023 / D-024）。本文件只放操作级硬规则，不长文；冲突时以 DECISIONS.md 为准。
+> 这是主线仓库根（clone 目录，D-031 起不限定为 `/workspace`）下两个项目（ETF 观察台 / Statistical Thinking）**共用**的操作纪律，唯一权威。  
+> 决策依据见仓库根 `DECISIONS.md`（D-003 / D-013 / D-015 / D-016 / D-017 / D-018 / D-023 / D-024）。本文件只放操作级硬规则，不长文；冲突时以 DECISIONS.md 为准。
 
 ## 一、单一事实来源（SSOT）指针
 
 | 事实类型      | 唯一权威位置                                                                                           |
 | --------- | ------------------------------------------------------------------------------------------------ |
 | 当前进度 / 待办 | **任务清单（TaskList）**                                                                               |
-| 关键决策 / 更正 | **`/workspace/DECISIONS.md`**（跨项目 ADR）                                                           |
+| 关键决策 / 更正 | **仓库根 `DECISIONS.md`**（跨项目 ADR）                                                              |
 | 内容结论      | 各项目唯一主手册（ETF：`etf-watch/`；Statistical Thinking：`statistical-thinking/library-suite-playbook.md`） |
-| 操作硬规则     | 本文件 `/workspace/AGENT.md`                                                                        |
+| 操作硬规则     | 本文件（仓库根 `AGENT.md`）                                                                         |
 
 其余文档是**可重建派生物，不承载实时状态**；派生物与权威冲突时，以权威为准并回写。
 
@@ -48,8 +48,8 @@
 
 ## 七、新会话环境核验与接口按需恢复（硬规则，D-023）
 
-1. **开工前第 -1 步**：新会话先做环境核验（查 `/workspace` 是否为空、查已挂载连接器与工具、查 `pip` 依赖、查凭据文件、查 `date` 与运行态、查 `DECISIONS.md` 最新编号与 `AGENT.md` 条款数是否一致），再读总账、核对任务与动手改文件。清单见 `etf-watch/新会话环境核验与接口恢复清单.md`。
-2. **会话级 vs 账号级边界**：`/workspace` 文件、`pip` 依赖、凭据文件与连接器挂载按会话隔离，须重新核验并**按本轮任务按需恢复**，不做全量重装；资料库文档与账号级自动化共享，不重复配置。
+1. **开工前第 -1 步**：新会话先做环境核验（查工作区是否已装载主线、查已挂载连接器与工具、查 `pip` 依赖、查凭据文件、查 `date` 与运行态、查 `DECISIONS.md` 最新编号与 `AGENT.md` 条款数是否一致），再读总账、核对任务与动手改文件。清单见 `etf-watch/新会话环境核验与接口恢复清单.md`。
+2. **会话级 vs 账号级边界**：工作区文件、`pip` 依赖、凭据文件与连接器挂载按会话隔离，须重新核验并**按本轮任务按需恢复**，不做全量重装；资料库文档与账号级自动化共享，不重复配置。
 3. **事实纪律**：不得把「本会话未挂载连接器/未装包」表述为「历史未安装」或「数据源缺陷」；自动化在账号级运行而本会话状态文件未同步时，如实标注「无法实证」，不把 `NOT_RUN` 当成实跑成功或失败；不得以降级源冒充主源，不得用凭据明文落盘（凭据通道按 D-020）。
 3.1 **连接器三层表述模板（硬约束，D-023 执行回写）**：凡涉及连接器/接口可用性，必须先跑 `scripts/preflight.py` 并分层表述，禁止把单层证据外推为全局结论——
   - **本会话层**：`list_installed_plugins` / `ToolSearch` / 工具调用只能证明「当前会话未挂载或未开放」，标准写法为「当前会话未挂载 X 连接器」；**禁用**「无 X 插件」「未安装 X」「连重连对象都没有」。
@@ -57,5 +57,5 @@
   - **历史 / 授权资源层**：历史是否安装、账号是否具备授权分属两件事，均须实证；若账号级运行报 `OAuth 17009` 且用户确认无账号，准确定性为「账号授权资源缺失（`BLOCKED_NO_ACCOUNT`，D-027）」，不得写成「接口未安装」或「数据源缺陷」。
   - 自检：若同一段文字既断言「无入口」又建议用户「去客户端确认入口」，即为违规，须改写为 `UNKNOWN`。
 4. **编号唯一性**：跨会话交接文档（如资料库《续接提示词》）与本地 `DECISIONS.md` 若各自分配决策 ID，须在开工第 -1 步核对最新编号；冲突时先裁决并同步全部引用点，不沿用双义 ID 续写。
-5. **机器门禁与五层契约（D-024）**：开工第 -1 步先跑 `python3 /workspace/scripts/preflight.py`（只读、无副作用、不联网：`FAIL` 禁止改文件/阻断自动化，`UNKNOWN` 如实报告不硬续）；收尾跑 `scripts/check_consistency.py --library`。交接以 `HANDOFF.json` / `ENVIRONMENT.json` / `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）/ `requirements.lock` 为准，依赖锁文件只读；远端 Git 已于 D-026 执行回写启用（`origin=https://github.com/bluecloud19/ETF-radar.git`，基线 `6b2acc4`），跨会话主线以远端为准，推送凭据走本机或云端单次进程安全通道、不落明文；远端 runtime clone 与 B3 闭环仍待下一交易日实证，不得提前宣称已通过。
-5.1 **云端沙箱直推机制（2026-12-29 实证，D-026 执行回写）**：账号级 GitHub OAuth 连接器（`github-connector` 的 `scripts/get_token.sh github`）实测仅含公开仓库读权限，对私有仓库 `bluecloud19/ETF-radar` 返回 `404` / `403 Write access to repository not granted`，解绑重连无效（OAuth 授权页无逐仓库勾选）。最小权限通道：用户在 GitHub 生成**单仓 Fine-grained PAT**（仅 `bluecloud19/ETF-radar`、仅 `Contents: Read and write`、90 天有效期），存成非空 `.txt` 上传至 `/root/uploads`（不贴对话）；沙箱在**单次进程内**读入上传文件为 `GH_TOKEN`（去空白），以 `git push "https://oauth2:${GH_TOKEN}@github.com/bluecloud19/ETF-radar.git" HEAD:master` 显式 URL 推送，输出须脱敏；**不改 `origin`、不写 `/workspace`、不进 Git 配置、不打印明文**，用完即释放。已实证云端直推 `56811ae..725389e`。PAT 到期前重新生成同范围凭据、仓库侧可随时 Revoke；自动化 runtime 是否持有该凭据仍属 `UNKNOWN`，不得据此宣称 B3 闭环已通过（凭据三层表述遵循第 3.1 项）。
+5. **机器门禁与五层契约（D-024 / D-031）**：开工第 -1 步在仓库根先跑 `python3 scripts/preflight.py`（只读、无副作用、不联网；脚本根目录由自身位置推导，支持 `--root` / `ETF_WATCH_ROOT` 覆盖，clone 到任意目录均可：`FAIL` 禁止改文件/阻断自动化，`UNKNOWN` 如实报告不硬续）；收尾跑 `scripts/check_consistency.py --library`。交接以 `HANDOFF.json` / `ENVIRONMENT.json` / `ARTIFACTS.json`（路径 + `sha256` + `rebuild_cmd`）/ `requirements.lock` 为准，依赖锁文件只读；远端 Git 已于 D-026 执行回写启用（`origin=https://github.com/bluecloud19/ETF-radar.git`，基线 `6b2acc4`），跨会话主线以远端为准，推送凭据走本机或云端单次进程安全通道、不落明文；远端 runtime clone 与 B3 闭环仍待下一交易日实证，不得提前宣称已通过。
+5.1 **云端沙箱直推机制（2026-12-29 实证，D-026 执行回写）**：账号级 GitHub OAuth 连接器（`github-connector` 的 `scripts/get_token.sh github`）实测仅含公开仓库读权限，对私有仓库 `bluecloud19/ETF-radar` 返回 `404` / `403 Write access to repository not granted`，解绑重连无效（OAuth 授权页无逐仓库勾选）。最小权限通道：用户在 GitHub 生成**单仓 Fine-grained PAT**（仅 `bluecloud19/ETF-radar`、仅 `Contents: Read and write`、90 天有效期），存成非空 `.txt` 上传至 `/root/uploads`（不贴对话）；沙箱在**单次进程内**读入上传文件为 `GH_TOKEN`（去空白），以 `git push "https://oauth2:${GH_TOKEN}@github.com/bluecloud19/ETF-radar.git" HEAD:master` 显式 URL 推送，输出须脱敏；**不改 `origin`、不写工作区文件、不进 Git 配置、不打印明文**，用完即释放。已实证云端直推 `56811ae..725389e`。PAT 到期前重新生成同范围凭据、仓库侧可随时 Revoke；自动化 runtime 是否持有该凭据仍属 `UNKNOWN`，不得据此宣称 B3 闭环已通过（凭据三层表述遵循第 3.1 项）。

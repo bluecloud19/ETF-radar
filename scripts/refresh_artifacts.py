@@ -3,14 +3,17 @@
 
 读取现有条目清单（truth_sources / derived_outputs），仅重算 sha256、bytes、mtime
 与顶层状态字段；不增删条目，避免误把临时文件或派生物登记为真相源。
-用法：编辑任何受控文件后执行 python3 /workspace/scripts/refresh_artifacts.py
+用法：编辑任何受控文件后执行 python3 scripts/refresh_artifacts.py（可在任一 clone 根目录执行）
 """
+import argparse
 import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 
-ROOT = Path("/workspace")
+# 契约根目录跟随脚本自身定位（D-031）；可用 --root 或 ETF_WATCH_ROOT 覆盖。
+ROOT = Path(os.environ.get("ETF_WATCH_ROOT") or Path(__file__).resolve().parents[1]).resolve()
 ART = ROOT / "ARTIFACTS.json"
 
 
@@ -19,6 +22,14 @@ def sha256(path):
 
 
 def main():
+    global ROOT, ART
+    ap = argparse.ArgumentParser(description="刷新 ARTIFACTS.json 哈希基线")
+    ap.add_argument("--root", type=Path, help="显式指定契约根目录（默认由脚本位置推导）")
+    args = ap.parse_args()
+    if args.root is not None:
+        ROOT = args.root.resolve()
+        ART = ROOT / "ARTIFACTS.json"
+
     obj = json.loads(ART.read_text(encoding="utf-8"))
     for section in ("truth_sources", "derived_outputs"):
         for item in obj.get(section, []):
